@@ -323,15 +323,18 @@
     "grupos": {
       "raca": "Raças",
       "classe": "Classes",
-      "antecedente": "Antecedentes"
+      "antecedente": "Antecedentes",
+      "equipamento": "Opções de equipamento"
     },
     "faltaEscolha": {
       "raca": "Escolha uma raça para continuar.",
       "classe": "Escolha uma classe para continuar.",
-      "antecedente": "Escolha um antecedente para continuar."
+      "antecedente": "Escolha um antecedente para continuar.",
+      "atributos": "Distribua os seis valores para continuar.",
+      "pericias": "Escolha {{quantidade}} perícias da classe para continuar.",
+      "equipamento": "Escolha uma das opções de equipamento para continuar."
     },
     "oQueMuda": "O que muda com {{nome}}",
-    "emConstrucao": "Este passo chega na próxima parte do protótipo.",
     "anterior": "Anterior",
     "proximo": "Próximo",
     "previa": {
@@ -340,6 +343,36 @@
       "nivel": "Nível 1",
       "vazio": "a escolher",
       "tracos": "Traços"
+    },
+    "criar": "Criar personagem",
+    "faltamPassos": "Ainda faltam estes passos:",
+    "precisaDaClasse": "Este passo depende da classe. Escolha uma classe primeiro.",
+    "irParaClasse": "Ir para o passo Classe",
+    "atributos": {
+      "explicacao": "Distribua os valores 15, 14, 13, 12, 10 e 8, um para cada atributo. O número ao lado é o modificador, que entra nas rolagens.",
+      "sugestao": "Usar a sugestão para {{classe}}",
+      "limpar": "Limpar",
+      "semValor": "—",
+      "modificador": "Modificador {{valor}}",
+      "bonus": "Os bônus de atributo do antecedente entram com as regras da Etapa 4."
+    },
+    "pericias": {
+      "doAntecedente": "Já vem do antecedente",
+      "talento": "Talento:",
+      "daClasse": "Escolha {{quantidade}} perícias da classe",
+      "contagem": "{{escolhidas}} de {{quantidade}} escolhidas",
+      "jaTem": "do antecedente"
+    },
+    "equipamento": {
+      "pacote": "Pacote da classe",
+      "ouro": "Ouro para comprar"
+    },
+    "historia": {
+      "nome": "Nome do personagem",
+      "aparencia": "Aparência",
+      "aparenciaAjuda": "Opcional. Cabelos, olhos, roupas, cicatrizes…",
+      "historia": "História",
+      "historiaAjuda": "Opcional. De onde vem e o que busca."
     }
   }
 }

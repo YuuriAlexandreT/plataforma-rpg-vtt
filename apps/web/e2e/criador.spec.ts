@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-/* Criador de personagem, passos 1 a 3 (issue #6, parte 1). */
+/* Criador de personagem (issue #6, partes 1 e 2). */
 
 async function semViolacoes(page: Page) {
   const resultado = await new AxeBuilder({ page })
@@ -60,4 +60,49 @@ test("cabe em 1280 px sem rolagem lateral", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+});
+
+test("cria um personagem do começo ao fim e ele aparece na seleção", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await abrirCriador(page);
+  const proximo = page.getByRole("button", { name: "Próximo" });
+
+  await page.getByRole("radio", { name: "Halfling" }).click();
+  await proximo.click();
+  await page.getByRole("radio", { name: "Ladino" }).click();
+  await proximo.click();
+  await page.getByRole("radio", { name: "Criminoso" }).click();
+  await proximo.click();
+
+  await page.getByRole("button", { name: "Usar a sugestão para Ladino" }).click();
+  await expect(page.getByRole("combobox", { name: "Destreza" })).toHaveValue("15");
+  await semViolacoes(page);
+  await expect(page).toHaveScreenshot("criador-atributos.png");
+  await proximo.click();
+
+  await expect(page.getByRole("checkbox", { name: "Furtividade" })).toBeDisabled();
+  for (const pericia of ["Acrobacia", "Enganação", "Investigação", "Percepção"]) {
+    await page.getByRole("checkbox", { name: pericia }).click();
+  }
+  await expect(page.getByRole("status").filter({ hasText: "escolhidas" })).toHaveText(
+    "4 de 4 escolhidas",
+  );
+  await semViolacoes(page);
+  await expect(page).toHaveScreenshot("criador-pericias.png");
+  await proximo.click();
+
+  await page.getByRole("radio", { name: "Pacote da classe" }).click();
+  await semViolacoes(page);
+  await proximo.click();
+
+  await page.getByLabel("Nome do personagem").fill("Pip Dedos-Leves");
+  await page
+    .getByRole("textbox", { name: "História", exact: true })
+    .fill("Cresceu nas docas de Brumaclara.");
+  await semViolacoes(page);
+  await expect(page).toHaveScreenshot("criador-historia.png");
+  await page.getByRole("button", { name: "Criar personagem" }).click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escolha seu personagem");
+  await expect(page.getByRole("heading", { name: "Pip Dedos-Leves" })).toBeVisible();
 });

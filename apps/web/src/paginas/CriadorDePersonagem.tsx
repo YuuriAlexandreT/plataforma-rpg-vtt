@@ -3,17 +3,28 @@ import { Botao, GrupoDeCartoes, Icone, Painel, cn } from "@vtt/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Fundo } from "../componentes/Fundo.tsx";
-import type { CampanhaDemo } from "../demo/campanhas.ts";
+import { useCampanhasDemo, type CampanhaDemo } from "../demo/campanhas.ts";
 import {
+  atributos,
   buscarOpcao,
   ehPassoDeEscolha,
   escolhaDoPasso,
+  montarPersonagem,
+  passoCompleto,
   passos,
+  periciasDaClasse,
   useRascunho,
   type OpcaoDeCriacao,
   type Passo,
   type PassoDeEscolha,
 } from "../demo/criacao.ts";
+import {
+  formatarModificador,
+  PassoDeAtributos,
+  PassoDeEquipamento,
+  PassoDeHistoria,
+  PassoDePericias,
+} from "./PassosDoCriador.tsx";
 
 interface Props {
   campanha: CampanhaDemo;
@@ -32,8 +43,8 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
   const proximo = passos[indice + 1];
 
   useEffect(() => {
-    rascunho.abrir(campanha.id);
-  }, [campanha.id, rascunho]);
+    useRascunho.getState().abrir(campanha.id);
+  }, [campanha.id]);
 
   // Ao trocar de passo, o foco vai para o título novo, para o leitor de tela anunciar onde está.
   const tituloDoPasso = useRef<HTMLHeadingElement>(null);
@@ -42,8 +53,9 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
     if (passo !== primeiroPasso.current) tituloDoPasso.current?.focus();
   }, [passo]);
 
-  const concluido = (item: Passo) =>
-    ehPassoDeEscolha(item) && rascunho[escolhaDoPasso[item].campo] !== undefined;
+  const concluido = (item: Passo) => passoCompleto(rascunho, item);
+  const faltando = passos.filter((item) => !concluido(item));
+  const adicionarPersonagem = useCampanhasDemo((estado) => estado.adicionarPersonagem);
 
   function irPara(destino: Passo) {
     void navegar({
@@ -54,12 +66,25 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
   }
 
   function avancar() {
-    if (ehPassoDeEscolha(passo) && !concluido(passo)) {
+    if (!concluido(passo)) {
       setAvisoNoPasso(passo);
       return;
     }
     if (proximo !== undefined) irPara(proximo);
   }
+
+  function criar() {
+    const personagem = montarPersonagem(rascunho, `personagem-${String(Date.now())}`);
+    if (personagem === null) {
+      setAvisoNoPasso(passo);
+      return;
+    }
+    adicionarPersonagem(campanha.id, personagem);
+    rascunho.descartar();
+    void navegar({ to: "/campanhas/$id", params: { id: campanha.id } });
+  }
+
+  const avisoAtivo = avisoNoPasso === passo;
 
   return (
     <Fundo>
@@ -145,12 +170,43 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
               </h2>
             </header>
 
-            {ehPassoDeEscolha(passo) ? (
-              <PassoDeEscolhaUnica passo={passo} faltaEscolha={avisoNoPasso === passo} />
-            ) : (
-              <Painel>
-                <p>{t("criador.emConstrucao")}</p>
-              </Painel>
+            {ehPassoDeEscolha(passo) && <PassoDeEscolhaUnica passo={passo} />}
+            {passo === "atributos" && <PassoDeAtributos />}
+            {passo === "pericias" && <PassoDePericias campanhaId={campanha.id} />}
+            {passo === "equipamento" && <PassoDeEquipamento campanhaId={campanha.id} />}
+            {passo === "historia" && (
+              <PassoDeHistoria erroNoNome={avisoAtivo && !concluido("historia")} />
+            )}
+
+            {avisoAtivo && !concluido(passo) && passo !== "historia" && (
+              <p role="alert" className="text-sm text-vida-clara">
+                {passo === "pericias" && rascunho.classe !== undefined
+                  ? t("criador.faltaEscolha.pericias", {
+                      quantidade: periciasDaClasse[rascunho.classe].quantidade,
+                    })
+                  : t(`criador.faltaEscolha.${passo}`)}
+              </p>
+            )}
+            {avisoAtivo && passo === "historia" && faltando.some((item) => item !== "historia") && (
+              <div role="alert" className="flex flex-col gap-2 text-sm text-vida-clara">
+                <p>{t("criador.faltamPassos")}</p>
+                <ul className="flex flex-wrap gap-3">
+                  {faltando
+                    .filter((item) => item !== "historia")
+                    .map((item) => (
+                      <li key={item}>
+                        <Link
+                          to="/campanhas/$id/novo-personagem"
+                          params={{ id: campanha.id }}
+                          search={{ passo: item }}
+                          className="text-ouro-claro underline"
+                        >
+                          {t(`criador.passos.${item}`)}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             )}
 
             <div className="flex flex-wrap gap-3 border-t border-ouro-escuro/60 pt-4">
@@ -164,7 +220,11 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
                   {t("criador.anterior")}
                 </Botao>
               )}
-              {proximo !== undefined && <Botao onClick={avancar}>{t("criador.proximo")}</Botao>}
+              {proximo === undefined ? (
+                <Botao onClick={criar}>{t("criador.criar")}</Botao>
+              ) : (
+                <Botao onClick={avancar}>{t("criador.proximo")}</Botao>
+              )}
             </div>
           </main>
 
@@ -175,13 +235,7 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
   );
 }
 
-function PassoDeEscolhaUnica({
-  passo,
-  faltaEscolha,
-}: {
-  passo: PassoDeEscolha;
-  faltaEscolha: boolean;
-}) {
+function PassoDeEscolhaUnica({ passo }: { passo: PassoDeEscolha }) {
   const { t } = useTranslation();
   const { campo, opcoes } = escolhaDoPasso[passo];
   const valor = useRascunho((estado) => estado[campo]);
@@ -206,11 +260,6 @@ function PassoDeEscolhaUnica({
           }}
         />
       </div>
-      {faltaEscolha && escolhida === undefined && (
-        <p role="alert" className="text-sm text-vida-clara">
-          {t(`criador.faltaEscolha.${passo}`)}
-        </p>
-      )}
       {escolhida !== undefined && (
         <Painel titulo={t("criador.oQueMuda", { nome: escolhida.nome })} nivelDoTitulo={3}>
           <Tracos opcao={escolhida} />
@@ -263,7 +312,13 @@ function Previa() {
             <Icone nome={retrato} className="size-14 text-ouro-claro" />
           </div>
           <div className="flex flex-col">
-            <p className="font-titulo text-lg text-pergaminho">{t("criador.previa.nome")}</p>
+            {rascunho.nome.trim() === "" ? (
+              <p className="font-titulo text-lg text-pergaminho">{t("criador.previa.nome")}</p>
+            ) : (
+              <p data-sem-traducao className="font-titulo text-lg text-pergaminho">
+                {rascunho.nome}
+              </p>
+            )}
             <p className="text-sm text-pergaminho-suave">{t("criador.previa.nivel")}</p>
           </div>
         </div>
@@ -283,6 +338,33 @@ function Previa() {
             </div>
           ))}
         </dl>
+        {Object.keys(rascunho.atributos).length > 0 && (
+          <ul
+            aria-label={t("criador.passos.atributos")}
+            className="grid grid-cols-6 gap-1 border-t border-ouro-escuro/60 pt-3 text-center"
+          >
+            {atributos.map(({ id, sigla, nome }) => {
+              const valor = rascunho.atributos[id];
+              return (
+                <li key={id} className="flex flex-col rounded-sm border border-ouro-escuro py-1">
+                  <abbr
+                    title={nome}
+                    data-sem-traducao
+                    className="text-[0.65rem] text-pergaminho-suave no-underline"
+                  >
+                    {sigla}
+                  </abbr>
+                  <span data-sem-traducao className="font-titulo text-ouro-claro">
+                    {valor ?? "–"}
+                  </span>
+                  <span data-sem-traducao className="text-[0.65rem] text-pergaminho-suave">
+                    {valor === undefined ? "" : formatarModificador(valor)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
         {tracos.length > 0 && (
           <div className="flex flex-col gap-2 border-t border-ouro-escuro/60 pt-3">
             <h3 className="text-sm font-semibold text-ouro">{t("criador.previa.tracos")}</h3>

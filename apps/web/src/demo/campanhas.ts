@@ -102,11 +102,21 @@ const campanhaDoConvite: CampanhaDemo = {
 interface EstadoDasCampanhas {
   campanhas: CampanhaDemo[];
   adicionar: (campanha: CampanhaDemo) => void;
+  adicionarPersonagem: (campanhaId: string, personagem: PersonagemDemo) => void;
   reiniciar: () => void;
 }
 
 export const useCampanhasDemo = create<EstadoDasCampanhas>((definir) => ({
   campanhas: campanhasIniciais,
+  adicionarPersonagem: (campanhaId, personagem) => {
+    definir((estado) => ({
+      campanhas: estado.campanhas.map((campanha) =>
+        campanha.id === campanhaId
+          ? { ...campanha, personagens: [...campanha.personagens, personagem] }
+          : campanha,
+      ),
+    }));
+  },
   adicionar: (campanha) => {
     definir((estado) => ({ campanhas: [...estado.campanhas, campanha] }));
   },

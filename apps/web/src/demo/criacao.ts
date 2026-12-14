@@ -1,5 +1,6 @@
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
+import type { PersonagemDemo } from "./campanhas.ts";
 
 /*
  * Opções da criação de personagem para o PROTÓTIPO. Os nomes vêm do SRD 5.2.1
@@ -231,12 +232,171 @@ export const passos = [
 ] as const;
 export type Passo = (typeof passos)[number];
 
+/* ---------- Passos 4 a 7 ---------- */
+
+export const atributos = [
+  { id: "forca", nome: "Força", sigla: "FOR" },
+  { id: "destreza", nome: "Destreza", sigla: "DES" },
+  { id: "constituicao", nome: "Constituição", sigla: "CON" },
+  { id: "inteligencia", nome: "Inteligência", sigla: "INT" },
+  { id: "sabedoria", nome: "Sabedoria", sigla: "SAB" },
+  { id: "carisma", nome: "Carisma", sigla: "CAR" },
+] as const;
+export type Atributo = (typeof atributos)[number]["id"];
+
+/** Os seis valores que o jogador distribui (o "conjunto padrão"). */
+export const valoresDosAtributos = [15, 14, 13, 12, 10, 8] as const;
+
+/** Modificador de um valor de atributo, como +2 para 15. */
+export function modificador(valor: number): number {
+  return Math.floor((valor - 10) / 2);
+}
+
+/** Distribuição sugerida por classe, para quem não quer pensar nisso agora. */
+export const sugestaoDeAtributos: Record<IdDaClasse, Record<Atributo, number>> = {
+  guerreiro: {
+    forca: 15,
+    constituicao: 14,
+    destreza: 13,
+    sabedoria: 12,
+    carisma: 10,
+    inteligencia: 8,
+  },
+  ladino: {
+    destreza: 15,
+    constituicao: 14,
+    inteligencia: 13,
+    sabedoria: 12,
+    carisma: 10,
+    forca: 8,
+  },
+  clerigo: {
+    sabedoria: 15,
+    constituicao: 14,
+    forca: 13,
+    carisma: 12,
+    inteligencia: 10,
+    destreza: 8,
+  },
+  mago: { inteligencia: 15, constituicao: 14, destreza: 13, sabedoria: 12, carisma: 10, forca: 8 },
+};
+
+/** Perícias que cada classe deixa escolher, e quantas. */
+export const periciasDaClasse: Record<
+  IdDaClasse,
+  { quantidade: number; opcoes: readonly string[] }
+> = {
+  guerreiro: {
+    quantidade: 2,
+    opcoes: [
+      "Acrobacia",
+      "Adestrar Animais",
+      "Atletismo",
+      "História",
+      "Intimidação",
+      "Intuição",
+      "Percepção",
+      "Persuasão",
+      "Sobrevivência",
+    ],
+  },
+  ladino: {
+    quantidade: 4,
+    opcoes: [
+      "Acrobacia",
+      "Atletismo",
+      "Atuação",
+      "Enganação",
+      "Furtividade",
+      "Intimidação",
+      "Intuição",
+      "Investigação",
+      "Percepção",
+      "Persuasão",
+      "Prestidigitação",
+    ],
+  },
+  clerigo: { quantidade: 2, opcoes: ["História", "Intuição", "Medicina", "Persuasão", "Religião"] },
+  mago: {
+    quantidade: 2,
+    opcoes: [
+      "Arcanismo",
+      "História",
+      "Intuição",
+      "Investigação",
+      "Medicina",
+      "Natureza",
+      "Religião",
+    ],
+  },
+};
+
+/** Perícias e talento que o antecedente já dá. */
+export const beneficiosDoAntecedente: Record<
+  IdDoAntecedente,
+  { pericias: readonly string[]; talento: string }
+> = {
+  acolito: { pericias: ["Intuição", "Religião"], talento: "Iniciado em magia (clérigo)" },
+  criminoso: { pericias: ["Furtividade", "Prestidigitação"], talento: "Alerta" },
+  sabio: { pericias: ["Arcanismo", "História"], talento: "Iniciado em magia (mago)" },
+  soldado: { pericias: ["Atletismo", "Intimidação"], talento: "Atacante selvagem" },
+};
+
+export type EscolhaDeEquipamento = "pacote" | "ouro";
+
+/** As duas opções de equipamento inicial de cada classe. */
+export const equipamentoDaClasse: Record<IdDaClasse, Record<EscolhaDeEquipamento, string>> = {
+  guerreiro: {
+    pacote: "Cota de malha, espada grande, mangual, 8 azagaias, pacote de aventureiro e 4 PO.",
+    ouro: "155 PO para comprar o que quiser.",
+  },
+  ladino: {
+    pacote:
+      "Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, ferramentas de ladrão e 8 PO.",
+    ouro: "100 PO para comprar o que quiser.",
+  },
+  clerigo: {
+    pacote: "Camisão de malha, escudo, maça, símbolo sagrado, pacote de sacerdote e 7 PO.",
+    ouro: "110 PO para comprar o que quiser.",
+  },
+  mago: {
+    pacote: "2 adagas, cajado arcano, túnica, grimório, pacote de estudioso e 5 PO.",
+    ouro: "55 PO para comprar o que quiser.",
+  },
+};
+
+/** Dado de vida de cada classe: os pontos de vida no nível 1 são o máximo dele + CON. */
+export const dadoDeVida: Record<IdDaClasse, number> = {
+  guerreiro: 10,
+  ladino: 8,
+  clerigo: 8,
+  mago: 6,
+};
+
 export interface Rascunho {
   campanhaId: string | null;
   raca?: IdDaRaca | undefined;
   classe?: IdDaClasse | undefined;
   antecedente?: IdDoAntecedente | undefined;
+  atributos: Partial<Record<Atributo, number>>;
+  pericias: readonly string[];
+  equipamento?: EscolhaDeEquipamento | undefined;
+  nome: string;
+  aparencia: string;
+  historia: string;
 }
+
+const rascunhoVazio: Omit<Rascunho, "campanhaId"> = {
+  raca: undefined,
+  classe: undefined,
+  antecedente: undefined,
+  atributos: {},
+  pericias: [],
+  equipamento: undefined,
+  nome: "",
+  aparencia: "",
+  historia: "",
+};
 
 interface EstadoDoRascunho extends Rascunho {
   /** Começa um rascunho novo se a campanha mudou; senão mantém as escolhas. */
@@ -247,18 +407,42 @@ interface EstadoDoRascunho extends Rascunho {
 
 export const useRascunho = create<EstadoDoRascunho>((definir, ler) => ({
   campanhaId: null,
+  ...rascunhoVazio,
   abrir: (campanhaId) => {
-    if (ler().campanhaId !== campanhaId) {
-      definir({ campanhaId, raca: undefined, classe: undefined, antecedente: undefined });
-    }
+    if (ler().campanhaId !== campanhaId) definir({ campanhaId, ...rascunhoVazio });
   },
   escolher: (mudancas) => {
-    definir(mudancas);
+    // Trocar de classe ou de antecedente muda as perícias possíveis: recomeça a escolha delas.
+    const limpaPericias = mudancas.classe !== undefined || mudancas.antecedente !== undefined;
+    definir(
+      limpaPericias && mudancas.pericias === undefined ? { ...mudancas, pericias: [] } : mudancas,
+    );
   },
   descartar: () => {
-    definir({ campanhaId: null, raca: undefined, classe: undefined, antecedente: undefined });
+    definir({ campanhaId: null, ...rascunhoVazio });
   },
 }));
+
+/** Cada passo está completo? Usado na navegação e para liberar "Criar personagem". */
+export function passoCompleto(rascunho: Rascunho, passo: Passo): boolean {
+  switch (passo) {
+    case "raca":
+    case "classe":
+    case "antecedente":
+      return rascunho[passo] !== undefined;
+    case "atributos":
+      return atributos.every(({ id }) => rascunho.atributos[id] !== undefined);
+    case "pericias":
+      return (
+        rascunho.classe !== undefined &&
+        rascunho.pericias.length === periciasDaClasse[rascunho.classe].quantidade
+      );
+    case "equipamento":
+      return rascunho.equipamento !== undefined;
+    case "historia":
+      return rascunho.nome.trim().length >= 2;
+  }
+}
 
 /** Passos 1 a 3: qual escolha cada um exige. */
 export const escolhaDoPasso = {
@@ -279,4 +463,27 @@ export function buscarOpcao(
 ): OpcaoDeCriacao | undefined {
   const lista: readonly OpcaoDeCriacao[] = escolhaDoPasso[passo].opcoes;
   return lista.find((opcao) => opcao.id === id);
+}
+
+/**
+ * Monta o personagem do protótipo a partir de um rascunho completo.
+ * Vida no nível 1: máximo do dado de vida + modificador de Constituição.
+ */
+export function montarPersonagem(rascunho: Rascunho, id: string): PersonagemDemo | null {
+  const raca = racas.find((item) => item.id === rascunho.raca);
+  const classe = classes.find((item) => item.id === rascunho.classe);
+  const constituicao = rascunho.atributos.constituicao;
+  if (!passos.every((passo) => passoCompleto(rascunho, passo))) return null;
+  if (raca === undefined || classe === undefined || constituicao === undefined) return null;
+  const vida = Math.max(1, dadoDeVida[classe.id] + modificador(constituicao));
+  return {
+    id,
+    nome: rascunho.nome.trim(),
+    raca: raca.nome,
+    classe: classe.nome,
+    nivel: 1,
+    vidaAtual: vida,
+    vidaMaxima: vida,
+    icone: classe.icone,
+  };
 }
