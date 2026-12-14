@@ -1,5 +1,13 @@
-import { Botao, Painel } from "@vtt/ui";
-import type { ReactNode } from "react";
+import {
+  BarraDeVida,
+  Botao,
+  Dica,
+  MenuContextual,
+  MenuDeAcoes,
+  Painel,
+  type GrupoDeMenu,
+} from "@vtt/ui";
+import { useId, useState, type ReactNode } from "react";
 
 /*
  * Catálogo dos componentes do tema. Serve para revisão visual,
@@ -33,7 +41,52 @@ const nomesDasVariantes: Record<(typeof variantes)[number], string> = {
   fantasma: "Fantasma",
 };
 
+function gruposDeExemplo(registrar: (acao: string) => void): GrupoDeMenu[] {
+  return [
+    {
+      id: "acoes",
+      titulo: "Ações",
+      itens: [
+        {
+          id: "atacar",
+          rotulo: "Atacar com espada longa",
+          detalhe: "1 ação",
+          perigo: true,
+          aoSelecionar: () => {
+            registrar("Atacar com espada longa");
+          },
+        },
+        {
+          id: "misseis",
+          rotulo: "Mísseis Mágicos",
+          detalhe: "1 ação",
+          desabilitado: true,
+          motivo: "Sem espaços de magia de 1º nível",
+          aoSelecionar: () => {
+            registrar("Mísseis Mágicos");
+          },
+        },
+      ],
+    },
+    {
+      id: "outros",
+      itens: [
+        {
+          id: "examinar",
+          rotulo: "Examinar",
+          aoSelecionar: () => {
+            registrar("Examinar");
+          },
+        },
+      ],
+    },
+  ];
+}
+
 export function Catalogo() {
+  const [ultimaAcao, setUltimaAcao] = useState<string | null>(null);
+  const grupos = gruposDeExemplo(setUltimaAcao);
+
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-8 p-8">
       <header className="flex flex-col gap-2">
@@ -105,6 +158,61 @@ export function Catalogo() {
         </div>
       </Secao>
 
+      <Secao titulo="Dicas">
+        <div className="flex flex-wrap items-center gap-3">
+          <Dica conteudo="Ataque corpo a corpo com a arma equipada.">
+            <Botao variante="secundario">Passe o mouse ou use Tab</Botao>
+          </Dica>
+          <Dica
+            lado="right"
+            conteudo={
+              <span className="flex flex-col gap-1">
+                <span className="font-titulo text-ouro">Mísseis Mágicos</span>
+                <span>3 dardos de força, 1d4 + 1 de dano cada. Sempre acertam.</span>
+              </span>
+            }
+          >
+            <Botao variante="secundario">Dica com título</Botao>
+          </Dica>
+        </div>
+      </Secao>
+
+      <Secao titulo="Menus">
+        <div className="flex flex-wrap items-center gap-6">
+          <MenuDeAcoes grupos={grupos} rotulo="Ações para Goblin">
+            <Botao variante="perigo">Goblin (clique)</Botao>
+          </MenuDeAcoes>
+          <MenuContextual grupos={grupos} rotulo="Ações para Baú">
+            <div
+              tabIndex={0}
+              className="rounded-sm border border-dashed border-ouro-escuro px-6 py-4 text-sm text-pergaminho-suave"
+            >
+              Baú (botão direito)
+            </div>
+          </MenuContextual>
+          <p role="status" className="text-sm text-pergaminho-suave">
+            {ultimaAcao === null ? "Nenhuma ação escolhida." : `Ação escolhida: ${ultimaAcao}`}
+          </p>
+        </div>
+      </Secao>
+
+      <Secao titulo="Barras de vida">
+        <div className="grid max-w-md gap-3">
+          <BarraDeVida atual={20} maximo={20} rotulo="Vida de Thorin (cheia)" />
+          <BarraDeVida atual={9} maximo={20} rotulo="Vida de Thorin (ferido)" />
+          <BarraDeVida atual={3} maximo={20} rotulo="Vida de Thorin (crítico)" />
+          <BarraDeVida
+            atual={14}
+            maximo={20}
+            temporarios={5}
+            rotulo="Vida de Thorin (com temporários)"
+          />
+          <BarraDeVida atual={0} maximo={20} rotulo="Vida de Thorin (caído)" />
+          <BarraDeVida atual={6} maximo={30} rotulo="Vida do Ogro" ocultarNumeros />
+          <BarraDeVida atual={7} maximo={12} rotulo="Vida pequena" tamanho="pequeno" />
+        </div>
+      </Secao>
+
       <Secao titulo="Painéis">
         <div className="grid gap-6 md:grid-cols-3">
           <Painel titulo="Couro">Janelas, cartões e menus usam a superfície de couro.</Painel>
@@ -127,9 +235,11 @@ export function Catalogo() {
 }
 
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
+  // Um id gerado: títulos com espaço quebrariam o aria-labelledby, que é uma lista de ids.
+  const idDoTitulo = useId();
   return (
-    <section aria-labelledby={`secao-${titulo}`} className="flex flex-col gap-4">
-      <h2 id={`secao-${titulo}`} className="font-titulo text-xl text-ouro">
+    <section aria-labelledby={idDoTitulo} className="flex flex-col gap-4">
+      <h2 id={idDoTitulo} className="font-titulo text-xl text-ouro">
         {titulo}
       </h2>
       {children}

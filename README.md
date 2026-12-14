@@ -3,7 +3,7 @@
 Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a quinta edição como se fosse um videogame tático. O Mestre conduz a história com controle total.
 
 > **Estado atual:** Etapa 2 (identidade visual e interface) em andamento.
-> O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o começo do tema visual (cores, fontes, botões e painéis), visível no catálogo de componentes.
+> O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o começo do tema visual (cores, fontes, botões, painéis, dicas, menus e barras de vida), visível no catálogo de componentes.
 > Ainda não há telas do jogo nem regras implementadas. Os módulos `api`, `game-server`, `rules-5e`, `protocol`, `content-srd`, `db` e `renderer` estão vazios (estado "estrutura").
 
 ## Princípios

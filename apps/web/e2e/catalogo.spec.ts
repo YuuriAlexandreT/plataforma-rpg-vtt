@@ -47,6 +47,44 @@ test("o foco continua visível sobre o pergaminho", async ({ page }) => {
   expect(cor).toBe("rgb(20, 17, 15)");
 });
 
+test("a dica aparece com o mouse e passa no axe", async ({ page }) => {
+  await page.getByRole("button", { name: "Passe o mouse ou use Tab" }).hover();
+  const dica = page.getByRole("tooltip");
+  await expect(dica).toContainText("Ataque corpo a corpo");
+  const resultado = await new AxeBuilder({ page })
+    .include("[data-radix-popper-content-wrapper]")
+    .analyze();
+  expect(resultado.violations.map((violacao) => violacao.id)).toEqual([]);
+});
+
+test("o menu de ações abre com clique, passa no axe e executa a ação", async ({ page }) => {
+  await page.getByRole("button", { name: "Goblin (clique)" }).click();
+  const menu = page.getByRole("menu", { name: "Ações para Goblin" });
+  await expect(menu).toBeVisible();
+  const resultado = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .include("[role='menu']")
+    .analyze();
+  expect(resultado.violations.map((violacao) => violacao.id)).toEqual([]);
+  await expect(menu).toHaveScreenshot("menu-de-acoes.png");
+
+  await menu.getByRole("menuitem", { name: /Atacar com espada longa/ }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("status")).toHaveText("Ação escolhida: Atacar com espada longa");
+});
+
+test("o menu contextual abre com o botão direito e com o teclado", async ({ page }) => {
+  const bau = page.getByText("Baú (botão direito)");
+  await bau.click({ button: "right" });
+  await expect(page.getByRole("menu", { name: "Ações para Baú" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toBeHidden();
+
+  await bau.focus();
+  await page.keyboard.press("Shift+F10");
+  await expect(page.getByRole("menu", { name: "Ações para Baú" })).toBeVisible();
+});
+
 test("regressão visual da página inteira", async ({ page }) => {
   await expect(page).toHaveScreenshot("catalogo.png", { fullPage: true });
 });
