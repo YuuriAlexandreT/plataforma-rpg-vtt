@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
@@ -13,9 +14,14 @@ export default defineConfig(
       globals: globals.node,
       parserOptions: {
         projectService: { allowDefaultProject: ["eslint.config.js"] },
-        tsconfigRootDir: new URL(".", import.meta.url).pathname,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
+  },
+  {
+    files: ["**/*.tsx"],
+    extends: [reactHooks.configs.flat.recommended],
+    languageOptions: { globals: globals.browser },
   },
   { files: ["eslint.config.js"], extends: [tseslint.configs.disableTypeChecked] },
   prettier,

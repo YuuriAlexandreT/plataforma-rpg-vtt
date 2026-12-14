@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@vtt/ui/tema.css";
+
+/* Os componentes do pacote ui ficam fora desta pasta; o Tailwind precisa lê-los. */
+@source "../../../packages/ui/src";

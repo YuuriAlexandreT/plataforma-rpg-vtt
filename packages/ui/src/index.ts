@@ -1,9 +1,3 @@
-import type { DescricaoDoModulo } from "./modulo.js";
-
-export type { DescricaoDoModulo } from "./modulo.js";
-
-export const modulo: DescricaoDoModulo = {
-  nome: "@vtt/ui",
-  descricao: "Componentes visuais do tema",
-  estado: "estrutura",
-};
+export { Botao, estilosDoBotao, type BotaoProps } from "./componentes/Botao.tsx";
+export { Painel, type PainelProps } from "./componentes/Painel.tsx";
+export { cn } from "./utilitarios.ts";

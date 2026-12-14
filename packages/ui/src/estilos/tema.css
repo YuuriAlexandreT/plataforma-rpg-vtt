@@ -1,0 +1,68 @@
+/*
+ * Tema "fantasia sombria e elegante" (seção 9 do plano da Etapa 1).
+ * Fundos de pedra e couro, molduras douradas finas, pergaminho para textos
+ * e cor reservada para significado: vida, magia, cura e perigo.
+ *
+ * Fontes sob SIL OFL 1.1, servidas pelo próprio projeto (sem CDN).
+ */
+@import "@fontsource-variable/cinzel";
+@import "@fontsource-variable/eb-garamond";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-titulo: "Cinzel Variable", "Cinzel", Georgia, serif;
+  --font-narrativa: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  --font-interface: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --color-pedra: #14110f;
+  --color-couro: #221c17;
+  --color-couro-claro: #2e261f;
+  --color-ouro: #c9a45c;
+  --color-ouro-claro: #e0c283;
+  --color-ouro-escuro: #8a6d35;
+  --color-pergaminho: #ede3d0;
+  --color-pergaminho-suave: #b9ad98;
+
+  --color-vida: #b23a3a;
+  --color-vida-clara: #d9615f;
+  --color-vida-intensa: #c44545;
+  --color-magia: #4f7dd1;
+  --color-magia-clara: #86a8e6;
+  --color-cura: #4c9a5b;
+  --color-cura-clara: #7cc28a;
+
+  --color-raridade-comum: #a8a29a;
+  --color-raridade-incomum: #5fb86f;
+  --color-raridade-raro: #5b8fe0;
+  --color-raridade-muito-raro: #a774e0;
+  --color-raridade-lendario: #e8913a;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-pedra);
+    color: var(--color-pergaminho);
+    font-family: var(--font-interface);
+  }
+
+  /*
+   * Contorno de foco com contraste de pelo menos 3:1 (WCAG 1.4.11).
+   * Sobre pergaminho o ouro claro teria só 1,35:1, então a superfície troca a cor.
+   */
+  :root {
+    --cor-do-foco: var(--color-ouro-claro);
+  }
+
+  [data-superficie="pergaminho"] {
+    --cor-do-foco: var(--color-pedra);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cor-do-foco);
+    outline-offset: 2px;
+  }
+}

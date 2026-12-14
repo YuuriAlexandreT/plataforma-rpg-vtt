@@ -5,11 +5,14 @@ const coberturaMinima = 70;
 
 export default defineConfig({
   test: {
-    include: ["src/**/*.test.ts"],
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["src/teste/preparar.ts"],
+    css: false,
     coverage: {
       provider: "v8",
-      include: ["src/**/*.ts"],
-      exclude: ["src/**/*.test.ts"],
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/teste/**"],
       thresholds: {
         lines: coberturaMinima,
         functions: coberturaMinima,

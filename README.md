@@ -3,8 +3,8 @@
 Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a quinta edição como se fosse um videogame tático. O Mestre conduz a história com controle total.
 
 > **Estado atual:** Etapa 2 (identidade visual e interface) em andamento.
-> O que funciona de verdade: a estrutura do monorepo, o CI e a verificação de licenças.
-> Os módulos em `apps/` e `packages/` ainda estão vazios (estado "estrutura"). Não há tela nem regra de jogo implementada.
+> O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o começo do tema visual (cores, fontes, botões e painéis), visível no catálogo de componentes.
+> Ainda não há telas do jogo nem regras implementadas. Os módulos `api`, `game-server`, `rules-5e`, `protocol`, `content-srd`, `db` e `renderer` estão vazios (estado "estrutura").
 
 ## Princípios
 
@@ -35,6 +35,20 @@ docker compose run --rm verificacao
 
 Esse comando copia o código para um contêiner limpo com Node 24, instala as dependências e roda a mesma verificação do CI: formatação, lint, tipos, testes com cobertura e licenças. No fim aparece "Todas as licenças estão de acordo com a política".
 
+Os testes de interface no navegador (acessibilidade, contraste, teclado e regressão visual das telas) rodam com:
+
+```bash
+docker compose run --rm interface
+```
+
+Quando uma tela muda de propósito, as capturas de referência precisam ser regravadas e revisadas no PR:
+
+```bash
+ATUALIZAR_CAPTURAS=1 docker compose run --rm interface
+```
+
+As capturas ficam em `apps/web/e2e/capturas`. Elas são sempre gravadas na imagem Docker oficial do Playwright, a mesma do CI, porque fontes renderizadas em outro sistema mudam alguns pixels.
+
 O banco PostgreSQL das próximas etapas já pode ser iniciado com:
 
 ```bash
@@ -51,6 +65,14 @@ pnpm install
 pnpm test          # testes de todos os módulos
 pnpm check         # tudo o que o CI verifica
 ```
+
+Para abrir o catálogo de componentes do tema no navegador:
+
+```bash
+pnpm --filter @vtt/web dev
+```
+
+e acesse o endereço que aparecer (normalmente http://localhost:5173).
 
 Outros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
 

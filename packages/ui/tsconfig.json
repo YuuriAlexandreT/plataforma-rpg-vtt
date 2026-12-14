@@ -1,7 +1,4 @@
 {
-  "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "noEmit": true
-  },
+  "extends": "../../tsconfig.react.json",
   "include": ["src", "vitest.config.ts"]
 }
