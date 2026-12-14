@@ -13,3 +13,6 @@
 | 14/12/2026 | TypeScript 6.0 em vez do 7.0 | O typescript-eslint ainda não aceita o TypeScript 7. Migrar quando aceitar |
 | 14/12/2026 | Verificação de licenças com o `pnpm licenses` e uma política própria em `tools/verificar-licencas` | Não exige dependência nova e entende o workspace do pnpm. A comparação está em docs/dependencias.md |
 | 14/12/2026 | Arquivos Markdown ficam fora do Prettier | Evita reformatar as tabelas dos documentos a cada alteração |
+| 14/12/2026 | Paleta da seção 9 do plano aprovada no teste de contraste WCAG AA (axe), com tons auxiliares claros e escuros | O teste roda no CI a cada PR sobre o catálogo de componentes |
+| 14/12/2026 | Capturas de referência gravadas só na imagem Docker oficial do Playwright | A renderização de fontes muda entre sistemas e causaria falsos erros |
+| 14/12/2026 | O pacote `ui` é publicado como código-fonte TypeScript, sem etapa de build | O Vite compila junto com o app; menos configuração |

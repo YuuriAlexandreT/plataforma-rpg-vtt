@@ -17,6 +17,31 @@ services:
         tar -C /fonte --exclude=node_modules --exclude=.turbo --exclude=coverage --exclude=dist -cf - . | tar -C /app -xf -
         && corepack enable && pnpm install --frozen-lockfile && pnpm check
 
+  # Testes de interface no navegador (acessibilidade, teclado e regressão visual).
+  # Usa a imagem oficial do Playwright, a mesma do CI, para as capturas baterem.
+  # Para regravar as capturas de referência: ATUALIZAR_CAPTURAS=1 docker compose run --rm interface
+  interface:
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    working_dir: /app
+    environment:
+      CI: "true"
+      TURBO_TELEMETRY_DISABLED: "1"
+      ATUALIZAR_CAPTURAS: ${ATUALIZAR_CAPTURAS:-0}
+    volumes:
+      - .:/fonte:ro
+      - ./apps/web/e2e/capturas:/capturas
+    command:
+      - sh
+      - -c
+      - >
+        tar -C /fonte --exclude=node_modules --exclude=.turbo --exclude=coverage --exclude=dist -cf - . | tar -C /app -xf -
+        && npm install -g --silent pnpm@10.34.10 && pnpm install --frozen-lockfile
+        && if [ "$$ATUALIZAR_CAPTURAS" = "1" ]; then
+             pnpm --filter @vtt/web e2e --update-snapshots && cp -r apps/web/e2e/capturas/. /capturas/;
+           else
+             pnpm --filter @vtt/web e2e;
+           fi
+
   # Banco de dados para as próximas issues (API e persistência).
   banco:
     image: postgres:18-alpine

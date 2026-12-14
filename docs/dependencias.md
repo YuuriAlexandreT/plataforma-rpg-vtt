@@ -11,13 +11,17 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | pixi-viewport | pixijs-userland/pixi-viewport | Câmera, zoom, pinça | MIT | 7.1.0 / 01/12/2026 | Adotar | Comunidade pequena | Aviso MIT |
 | pixi-filters | pixijs/filters | Efeitos visuais | MIT | 6.1.5 / 09/12/2026 | Adotar | Baixo | Aviso MIT |
 | @pixi/sound | pixijs/sound | Áudio | MIT | 6.2.0 / 11/12/2026 | Depois (Etapa 12) | Baixo | Aviso MIT |
-| React | facebook/react | Interface | MIT | 19.3.1 | Adotar | Baixo | Aviso MIT |
-| Vite | vitejs/vite | Build | MIT | 8.4.3 / 14/12/2026 | Adotar | Baixo | — |
+| React | facebook/react | Interface | MIT | 19.3.1 | Adotado | Baixo | Aviso MIT |
+| Vite | vitejs/vite | Build | MIT | 8.4.3 / 14/12/2026 | Adotado (com @vitejs/plugin-react 6.3.1, MIT) | Baixo | — |
 | TanStack Router | TanStack/router | Rotas | MIT | 1.171.0 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
 | Zustand | pmndrs/zustand | Estado do cliente | MIT | 5.1.0 / 07/12/2026 | Adotar | Baixo | Aviso MIT |
-| Tailwind CSS | tailwindlabs/tailwindcss | Estilos | MIT | 4.3.5 / 09/12/2026 | Adotar | Baixo | — |
-| Radix Primitives | radix-ui/primitives | Menus, diálogos e tooltips acessíveis | MIT | 13/12/2026 | Adotar | Baixo | Aviso MIT |
+| Tailwind CSS | tailwindlabs/tailwindcss | Estilos | MIT | 4.3.5 / 09/12/2026 | Adotado (com @tailwindcss/vite) | Baixo | — |
+| Radix Primitives | radix-ui/primitives | Menus, diálogos e tooltips acessíveis | MIT | pacote `radix-ui` 1.8.4 / 13/12/2026 | Adotado | Baixo | Aviso MIT |
 | shadcn/ui | shadcn-ui/ui | Componentes copiados para o projeto | MIT | 10/12/2026 | Adotar | Precisa de retematização | Aviso MIT |
+| class-variance-authority | joe-bell/cva | Variantes de estilo dos componentes (padrão do shadcn/ui) | Apache-2.0 | 0.7.1 / 14/12/2026 | Adotado | Ainda 0.x, mas estável há anos | Aviso Apache |
+| clsx | lukeed/clsx | Junta classes CSS | MIT | 2.1.1 / 03/12/2026 | Adotado | Baixo | Aviso MIT |
+| tailwind-merge | dcastil/tailwind-merge | Resolve conflitos entre classes do Tailwind | MIT | 3.7.3 / 08/12/2026 | Adotado | Baixo | Aviso MIT |
+| Fontsource (Cinzel, EB Garamond, Inter) | fontsource/fontsource | Fontes servidas pelo próprio projeto, sem CDN | Código MIT; fontes OFL-1.1 | 5.3.x / 14/12/2026 | Adotado | A OFL exige que a licença acompanhe as fontes: entra na página de créditos (próximo PR da issue #3) | Licença OFL |
 | Motion | motiondivision/motion | Animação da interface | MIT | 15.0.2 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
 | XState | statelyai/xstate | Máquinas de estado | MIT | 5.33.5 | Avaliar | Curva de aprendizado | Aviso MIT |
 | honeycomb-grid | flauwekeul/honeycomb | Grade hexagonal | MIT | 4.1.5 / 19/02/2026 | Depois | Pouca atividade | Aviso MIT |
@@ -46,10 +50,12 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | fast-check | Testes baseados em propriedades | MIT | 4.11.0 | Adotar |
 | Testcontainers | PostgreSQL real nos testes | MIT | 12.2.2 | Adotar |
 | @colyseus/testing | Testes das salas | MIT | 0.18.6 | Adotar |
-| Testing Library | Testes de interface | MIT | — | Adotar |
+| Testing Library (react, user-event, jest-dom) | Testes de interface | MIT | 16.3.3 / 14.6.15 / 8.0.0 | Adotado |
+| jsdom | DOM simulado nos testes | MIT | 31.3.0 | Adotado |
+| eslint-plugin-react-hooks | Regras dos hooks do React | MIT | 7.1.1 | Adotado |
 | MSW | Simulação de rede | MIT | 3.0.10 | Adotar |
-| Playwright | End-to-end | Apache-2.0 | 1.66.0 | Adotar |
-| @axe-core/playwright | Acessibilidade | MPL-2.0 | 4.14.1 | Adotar (só em teste) |
+| Playwright | End-to-end e regressão visual | Apache-2.0 | 1.66.0 | Adotado (roda na imagem Docker oficial `mcr.microsoft.com/playwright:v1.66.0-noble`) |
+| @axe-core/playwright | Acessibilidade e contraste WCAG AA | MPL-2.0 | 4.14.1 | Adotado (só em teste) |
 | k6 | Carga | AGPL-3.0 | — | Adotar (ferramenta externa) |
 | ESLint + @eslint/js | Lint | MIT | 10.17.0 / 10.0.1 | Adotado |
 | typescript-eslint | Regras de lint para TypeScript (modo estrito com tipos) | MIT | 8.76.0 | Adotado |
@@ -71,7 +77,7 @@ Opções comparadas em 14/12/2026:
 
 O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o pacote `tools/verificar-licencas` (cerca de 150 linhas, com testes) aplica a política de `tools/verificar-licencas/politica.json`:
 
-- **Produto** (`dependencies`): só licenças permissivas da lista. GPL, AGPL, LGPL, licenças desconhecidas ou ausentes fazem o CI falhar.
+- **Produto** (`dependencies`): só licenças permissivas da lista, mais a SIL OFL 1.1 das fontes (permite embutir as fontes em qualquer software, desde que a licença as acompanhe). GPL, AGPL, LGPL, licenças desconhecidas ou ausentes fazem o CI falhar.
 - **Desenvolvimento** (`devDependencies`): a mesma lista, mais MPL-2.0 e CC-BY-3.0.
 - **Exceções:** só com o nome do pacote, o motivo e uma linha neste inventário.
 

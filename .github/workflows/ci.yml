@@ -38,3 +38,24 @@ jobs:
         run: pnpm test:coverage
       - name: Verificação de licenças
         run: pnpm licenses:check
+
+  interface:
+    name: Interface no navegador (acessibilidade e regressão visual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # A mesma imagem usada para gravar as capturas de referência (veja compose.yaml).
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - name: Testes de interface
+        run: pnpm --filter @vtt/web e2e
+      - name: Relatório quando falhar
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-playwright
+          path: apps/web/playwright-report
+          retention-days: 7
