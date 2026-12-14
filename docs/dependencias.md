@@ -7,8 +7,8 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 
 | Nome | Repositório | Finalidade | Licença | Versão / última atividade | Decisão | Riscos | Atribuição |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PixiJS | pixijs/pixijs | Renderização 2D WebGL/WebGPU da mesa | MIT | 8.23.0 / 13/12/2026 | Adotar | Baixo | Aviso MIT |
-| pixi-viewport | pixijs-userland/pixi-viewport | Câmera, zoom, pinça | MIT | 7.1.0 / 01/12/2026 | Adotar | Comunidade pequena | Aviso MIT |
+| PixiJS | pixijs/pixijs | Renderização 2D WebGL/WebGPU da mesa | MIT | 8.23.0 / 13/12/2026 | Adotado | Baixo | Aviso MIT |
+| pixi-viewport | pixijs-userland/pixi-viewport | Câmera, zoom, pinça | MIT | 7.1.0 / 01/12/2026 | Adotado | Comunidade pequena | Aviso MIT |
 | pixi-filters | pixijs/filters | Efeitos visuais | MIT | 6.1.5 / 09/12/2026 | Adotar | Baixo | Aviso MIT |
 | @pixi/sound | pixijs/sound | Áudio | MIT | 6.2.0 / 11/12/2026 | Depois (Etapa 12) | Baixo | Aviso MIT |
 | React | facebook/react | Interface | MIT | 19.3.1 | Adotado | Baixo | Aviso MIT |

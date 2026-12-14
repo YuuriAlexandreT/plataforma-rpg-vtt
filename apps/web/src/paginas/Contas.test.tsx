@@ -75,6 +75,17 @@ describe("Entrar", () => {
     expect(await screen.findByRole("link", { name: "Entrar" })).toBeInTheDocument();
   });
 
+  it("o atalho de teste entra sem digitar nada", async () => {
+    const usuario = userEvent.setup();
+    const { roteador } = await renderizarRota("/entrar");
+    await usuario.click(screen.getByRole("button", { name: "Entrar com a conta de teste" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Salão das campanhas" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Boas-vindas, Ana!")).toBeInTheDocument();
+    expect(roteador.state.location.pathname).toBe("/campanhas");
+  });
+
   it("leva para recuperar a senha", async () => {
     const usuario = userEvent.setup();
     await renderizarRota("/entrar");

@@ -17,7 +17,7 @@ async function entrar(page: Page) {
   await page.goto("/entrar");
   await page.getByLabel("E-mail").fill("ana@exemplo.com");
   await page.getByLabel("Senha").fill("demo1234");
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Salão das campanhas");
   await page.evaluate(() => document.fonts.ready);
 }
@@ -59,7 +59,7 @@ test("o convite por código acusa erro e depois adiciona a campanha", async ({ p
   await expect(page.getByRole("heading", { name: "A Torre do Arquimago" })).toBeVisible();
 });
 
-test("o jogador escolhe o personagem e chega ao aviso da mesa", async ({ page }) => {
+test("o jogador escolhe o personagem e chega à mesa", async ({ page }) => {
   await entrar(page);
   await page.getByRole("link", { name: "Abrir Sombras sobre Valdoria" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escolha seu personagem");
@@ -67,9 +67,12 @@ test("o jogador escolhe o personagem e chega ao aviso da mesa", async ({ page })
   await expect(page).toHaveScreenshot("selecao-de-personagem.png");
 
   await page.getByRole("link", { name: "Jogar com Thorin Martelo-Rubro" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Em breve");
-  await semViolacoes(page);
-  await page.getByRole("link", { name: "Voltar ao salão" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mesa: Salão do Rei Goblin");
+  await page.getByRole("link", { name: "Sair da mesa" }).click();
+  await page
+    .getByRole("link", { name: /Voltar/ })
+    .first()
+    .click();
 
   await page.getByRole("link", { name: "Abrir A Cripta do Rei Esquecido" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

@@ -38,7 +38,7 @@ test("Entrar mostra o carregamento, o erro e depois entra", async ({ page }) => 
   await page.goto("/entrar");
   await page.getByLabel("E-mail").fill("ana@exemplo.com");
   await page.getByLabel("Senha").fill("errada");
-  const botao = page.getByRole("button", { name: "Entrar" });
+  const botao = page.getByRole("button", { name: "Entrar", exact: true });
   await botao.click();
   await expect(botao).toHaveAttribute("aria-busy", "true");
   await expect(page.getByRole("alert")).toHaveText("E-mail ou senha incorretos.");
@@ -71,6 +71,6 @@ for (const largura of [1280, 1440, 1920]) {
 
     await page.goto("/entrar");
     expect(await semRolagemLateral()).toBe(true);
-    await expect(page.getByRole("button", { name: "Entrar" })).toBeInViewport();
+    await expect(page.getByRole("button", { name: "Entrar", exact: true })).toBeInViewport();
   });
 }

@@ -53,5 +53,9 @@
   { "nome": "flechas", "autor": "lorc", "arquivo": "arrow-cluster" },
   { "nome": "tocha", "autor": "delapouite", "arquivo": "torch" },
   { "nome": "corda", "autor": "delapouite", "arquivo": "rope-coil" },
-  { "nome": "moedas", "autor": "delapouite", "arquivo": "two-coins" }
+  { "nome": "moedas", "autor": "delapouite", "arquivo": "two-coins" },
+  { "nome": "goblin", "autor": "delapouite", "arquivo": "goblin-head" },
+  { "nome": "lobo", "autor": "lorc", "arquivo": "wolf-head" },
+  { "nome": "esqueleto", "autor": "skoll", "arquivo": "skeleton" },
+  { "nome": "aranha", "autor": "carl-olsen", "arquivo": "spider-face" }
 ]

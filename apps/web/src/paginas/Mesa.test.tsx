@@ -1,0 +1,168 @@
+import { act, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+import { useMesa } from "../demo/mesa.ts";
+import { useSessao } from "../demo/sessao.ts";
+import { MotorDaMesa } from "../teste/motorFalso.ts";
+import { renderizarRota } from "../teste/renderizar.tsx";
+
+async function abrirMesa(personagem = "thorin") {
+  const resultado = await renderizarRota(`/campanhas/sombras-de-valdoria/mesa/${personagem}`);
+  await screen.findByRole("heading", { level: 1, name: "Mesa: Salão do Rei Goblin" });
+  await screen.findByRole("navigation", { name: "Ordem de iniciativa" });
+  return resultado;
+}
+
+function motor(): MotorDaMesa {
+  if (MotorDaMesa.ultimo === null) throw new Error("a mesa não foi criada");
+  return MotorDaMesa.ultimo;
+}
+
+describe("Mesa de jogo", () => {
+  beforeEach(() => {
+    MotorDaMesa.semWebgl = false;
+    useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
+  });
+
+  it("mostra iniciativa, grupo, barra de ações e registro", async () => {
+    await abrirMesa();
+    const iniciativa = screen.getByRole("navigation", { name: "Ordem de iniciativa" });
+    const botoes = within(iniciativa).getAllByRole("button");
+    expect(botoes).toHaveLength(6);
+    expect(botoes[0]).toHaveAccessibleName("Thorin Martelo-Rubro, iniciativa 16, vez atual");
+    expect(botoes[0]).toHaveAttribute("aria-current", "step");
+    expect(within(iniciativa).getByText("Rodada 1")).toBeInTheDocument();
+
+    const grupo = screen.getByRole("region", { name: "Grupo" });
+    expect(within(grupo).getAllByRole("button")).toHaveLength(3);
+
+    const barra = screen.getByRole("region", { name: "Barra de ações" });
+    expect(within(barra).getByText("Mov. 9/9 m")).toBeInTheDocument();
+    expect(within(barra).getByText("Ação")).toHaveTextContent("Ação disponível");
+    expect(screen.getByRole("log")).toHaveTextContent("O combate começou. É a sua vez.");
+    await aguardar(() => motor().chamadas.includes("alcance 6"));
+  });
+
+  it("clicar num inimigo abre o menu; Atacar fora de alcance avisa no registro", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-1");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 1" });
+    expect(
+      within(menu)
+        .getAllByRole("menuitem")
+        .map((item) => item.textContent),
+    ).toEqual(["Atacar", "Examinar", "Conversar"]);
+    expect(within(menu).getByRole("menuitem", { name: "Atacar" })).toHaveFocus();
+    await usuario.keyboard("{Enter}");
+    expect(screen.getByRole("log")).toHaveTextContent("O alvo está fora de alcance.");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("andar mostra o caminho, gasta movimento e permite atacar quem está ao lado", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    act(() => {
+      motor().opcoes.aoPassarNoChao({ x: 10, y: 7 });
+    });
+    expect(motor().chamadas).toContain("caminho 10,7 possível");
+    act(() => {
+      motor().opcoes.aoPassarNoChao({ x: 14, y: 7 });
+    });
+    expect(motor().chamadas).toContain("caminho 14,7 impossível");
+
+    act(() => {
+      motor().opcoes.aoClicarChao({ x: 10, y: 7 });
+    });
+    expect(screen.getByText("Mov. 0/9 m")).toBeInTheDocument();
+    expect(screen.getByRole("log")).toHaveTextContent("Thorin Martelo-Rubro anda 9 m.");
+
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-2");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 2" });
+    expect(menu).toHaveTextContent("Espada grande 50% 2d6 + 2");
+    await usuario.click(within(menu).getByRole("menuitem", { name: "Atacar" }));
+    expect(screen.getByRole("log")).toHaveTextContent(/ataca Goblin 2 com Espada grande/);
+    expect(motor().chamadas.some((chamada) => chamada.startsWith("número goblin-2"))).toBe(true);
+    expect(screen.getByText("Ação")).toHaveTextContent("Ação usada");
+
+    await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
+    expect(screen.getByText("Rodada 2")).toBeInTheDocument();
+    expect(screen.getByText("Mov. 9/9 m")).toBeInTheDocument();
+  });
+
+  it("Examinar e Conversar escrevem no registro; Esc fecha o menu", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    act(() => {
+      motor().opcoes.aoClicarToken("lobo");
+    });
+    await usuario.keyboard("{ArrowDown}{Enter}");
+    expect(screen.getByRole("log")).toHaveTextContent("Lobo: CA 12, vida 11/11.");
+    act(() => {
+      motor().opcoes.aoClicarToken("lobo");
+    });
+    await usuario.keyboard("{ArrowUp}{Enter}");
+    expect(screen.getByRole("log")).toHaveTextContent("Lobo rosna");
+    act(() => {
+      motor().opcoes.aoClicarToken("lobo");
+    });
+    await screen.findByRole("menu");
+    await usuario.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("o botão Atacar da barra mira: o próximo inimigo clicado é atacado", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    const atacar = screen.getByRole("button", { name: "Atacar" });
+    await usuario.click(atacar);
+    expect(atacar).toHaveAttribute("aria-pressed", "true");
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-1");
+    });
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.getByRole("log")).toHaveTextContent("O alvo está fora de alcance.");
+    expect(atacar).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("aliados centralizam a câmera; ações futuras avisam no registro", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    await usuario.click(
+      screen.getByRole("button", { name: "Lira Folha-de-Prata, centralizar no mapa" }),
+    );
+    expect(motor().chamadas).toContain("centralizar lira");
+    await usuario.click(screen.getByRole("button", { name: "Magias" }));
+    expect(screen.getByRole("log")).toHaveTextContent("Magias chega numa próxima etapa.");
+  });
+
+  it("sem WebGL, avisa e mantém o HUD", async () => {
+    MotorDaMesa.semWebgl = true;
+    await abrirMesa();
+    expect(
+      await screen.findByText(/Este navegador não conseguiu desenhar o mapa/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Barra de ações" })).toBeInTheDocument();
+  });
+
+  it("o link Jogar da campanha leva à mesa", async () => {
+    const usuario = userEvent.setup();
+    await renderizarRota("/campanhas/sombras-de-valdoria");
+    await usuario.click(await screen.findByRole("link", { name: "Jogar com Lira Folha-de-Prata" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Mesa: Salão do Rei Goblin" }),
+    ).toBeInTheDocument();
+    expect(useMesa.getState().meuToken).toBe("lira");
+  });
+});
+
+async function aguardar(condicao: () => boolean) {
+  const { waitFor } = await import("@testing-library/react");
+  await waitFor(() => {
+    expect(condicao()).toBe(true);
+  });
+}

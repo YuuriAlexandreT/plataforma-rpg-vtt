@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
+
+// O jsdom não tem WebGL: a mesa PixiJS dá lugar a um substituto que registra as chamadas.
+vi.mock("./mesa/MotorDaMesa.ts", () => import("./teste/motorFalso.ts"));
 
 // O jsdom não implementa algumas APIs que o Radix usa para posicionar menus e dicas.
 class ResizeObserverFalso {
@@ -31,6 +34,7 @@ const { useConfiguracoes } = await import("./demo/configuracoes.ts");
 const { useRascunho } = await import("./demo/criacao.ts");
 const { useInventario } = await import("./demo/inventario.ts");
 const { useMagias } = await import("./demo/magias.ts");
+const { useMesa } = await import("./demo/mesa.ts");
 definirAtrasoDaDemo(0);
 definirAtrasoDasCampanhas(0);
 afterEach(() => {
@@ -40,5 +44,6 @@ afterEach(() => {
   useRascunho.getState().descartar();
   useInventario.getState().reiniciar();
   useMagias.getState().reiniciar();
+  useMesa.setState({ cena: null, meuToken: null, registro: [] });
   localStorage.clear();
 });

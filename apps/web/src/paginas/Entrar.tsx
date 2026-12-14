@@ -13,6 +13,9 @@ import {
   type ChaveDeErro,
 } from "../formularios/esquemas.ts";
 
+/** Conta usada pelo atalho "Entrar com a conta de teste". */
+const EMAIL_DE_TESTE = "ana@exemplo.com";
+
 export function Entrar() {
   const { t } = useTranslation();
   const navegar = useNavigate();
@@ -31,9 +34,13 @@ export function Entrar() {
     const resultado = esquemaDeEntrada.safeParse(lerFormulario(evento.currentTarget));
     setErros(errosPorCampo(resultado));
     if (!resultado.success) return;
+    await entrarCom(resultado.data.email, resultado.data.senha);
+  }
+
+  async function entrarCom(email: string, senha: string) {
     setEnviando(true);
     try {
-      const conta = await entrarDemo(resultado.data.email, resultado.data.senha);
+      const conta = await entrarDemo(email, senha);
       entrarNaSessao(conta);
       await navegar({ to: "/campanhas" });
     } catch (falha) {
@@ -71,6 +78,15 @@ export function Entrar() {
         />
         <Botao type="submit" tamanho="grande" carregando={enviando}>
           {t("entrar.enviar")}
+        </Botao>
+        {/* Atalho só do protótipo: sai junto com as contas de demonstração. */}
+        <Botao
+          type="button"
+          variante="secundario"
+          disabled={enviando}
+          onClick={() => void entrarCom(EMAIL_DE_TESTE, SENHA_DEMO)}
+        >
+          {t("entrar.contaDeTeste")}
         </Botao>
         <div className="flex flex-col items-center gap-2 text-sm">
           <Link to="/recuperar-senha" className="text-ouro-claro underline">
