@@ -14,6 +14,7 @@ import {
   type IdDaRaca,
   type Rascunho,
 } from "./criacao.ts";
+import { espacos, type Espaco, type ItemDemo } from "./inventario.ts";
 
 /*
  * Cálculos da ficha do PROTÓTIPO. Seguem o SRD 5.2.1 só no que a ficha mostra,
@@ -28,6 +29,7 @@ export type ChaveDaParte =
   | "destreza"
   | "destrezaLimitada"
   | "escudo"
+  | "itemMagico"
   | "atributo"
   | "proficienciaDaClasse"
   | "proficienciaDoAntecedente"
@@ -85,27 +87,6 @@ export const resistenciasDaClasse: Record<IdDaClasse, readonly Atributo[]> = {
   ladino: ["destreza", "inteligencia"],
   clerigo: ["sabedoria", "carisma"],
   mago: ["inteligencia", "sabedoria"],
-};
-
-interface Armadura {
-  nome: string;
-  base: number;
-  /** Quanto da Destreza a armadura deixa somar: null é sem limite. */
-  destrezaMaxima: number | null;
-}
-
-/** Armadura do pacote inicial de cada classe; null é sem armadura. */
-const armaduraDoPacote: Record<IdDaClasse, { armadura: Armadura | null; escudo: boolean }> = {
-  guerreiro: { armadura: { nome: "Cota de malha", base: 16, destrezaMaxima: 0 }, escudo: false },
-  ladino: {
-    armadura: { nome: "Armadura de couro", base: 11, destrezaMaxima: null },
-    escudo: false,
-  },
-  clerigo: {
-    armadura: { nome: "Camisão de malha", base: 13, destrezaMaxima: 2 },
-    escudo: true,
-  },
-  mago: { armadura: null, escudo: false },
 };
 
 /** Deslocamento em metros: 9 m (30 pés), e o golias anda 10,5 m (35 pés). */
@@ -169,34 +150,44 @@ export function vidaMaxima(dados: {
   return { ...resultado, total: Math.max(1, resultado.total) };
 }
 
-export function classeDeArmadura(personagem: PersonagemDemo): ValorComOrigem {
+/** CA pelo que está equipado: armadura (ou 10), Destreza até o limite dela, escudo e itens mágicos. */
+export function classeDeArmadura(
+  personagem: PersonagemDemo,
+  equipados: Partial<Record<Espaco, ItemDemo>>,
+): ValorComOrigem {
   const destreza = modificador(personagem.atributos.destreza);
-  const { armadura, escudo } =
-    personagem.equipamento === "pacote"
-      ? armaduraDoPacote[personagem.idDaClasse]
-      : { armadura: null, escudo: false };
+  const armadura = equipados.corpo;
   const partes: Parte[] = [];
-  if (armadura === null) {
+  if (armadura?.ca === undefined) {
     partes.push({ chave: "semArmadura", valor: 10, absoluto: true });
     partes.push({ chave: "destreza", valor: destreza });
   } else {
     partes.push({
       chave: "armadura",
-      valor: armadura.base,
+      valor: armadura.ca,
       absoluto: true,
       params: { nome: armadura.nome },
     });
-    if (armadura.destrezaMaxima === null) {
+    const maximo = armadura.destrezaMaxima ?? null;
+    if (maximo === null) {
       partes.push({ chave: "destreza", valor: destreza });
-    } else if (armadura.destrezaMaxima > 0) {
+    } else if (maximo > 0) {
       partes.push({
         chave: "destrezaLimitada",
-        valor: Math.min(destreza, armadura.destrezaMaxima),
-        params: { maximo: armadura.destrezaMaxima },
+        valor: Math.min(destreza, maximo),
+        params: { maximo },
       });
     }
   }
-  if (escudo) partes.push({ chave: "escudo", valor: 2 });
+  for (const espaco of espacos) {
+    const item = equipados[espaco];
+    if (espaco === "corpo" || item?.ca === undefined) continue;
+    partes.push(
+      item.tipo === "escudo"
+        ? { chave: "escudo", valor: item.ca }
+        : { chave: "itemMagico", valor: item.ca, params: { nome: item.nome } },
+    );
+  }
   return somar(partes);
 }
 

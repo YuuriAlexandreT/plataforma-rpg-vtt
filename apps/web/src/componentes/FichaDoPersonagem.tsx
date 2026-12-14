@@ -24,6 +24,7 @@ import {
   type Parte,
   type ValorComOrigem,
 } from "../demo/ficha.ts";
+import { useInventarioDo } from "../demo/inventario.ts";
 
 /** +2, +0 ou −1 (com o sinal de menos tipográfico). */
 export function comSinal(valor: number): string {
@@ -48,7 +49,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
     nivel: personagem.nivel,
     constituicao: personagem.atributos.constituicao,
   });
-  const ca = classeDeArmadura(personagem);
+  const ca = classeDeArmadura(personagem, useInventarioDo(personagem).equipados);
   const andar = deslocamento(personagem);
 
   const destaques: {

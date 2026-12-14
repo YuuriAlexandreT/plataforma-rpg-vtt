@@ -36,5 +36,22 @@
   { "nome": "acolito", "autor": "lorc", "arquivo": "prayer" },
   { "nome": "criminoso", "autor": "delapouite", "arquivo": "robber-mask" },
   { "nome": "sabio", "autor": "lorc", "arquivo": "book-cover" },
-  { "nome": "soldado", "autor": "lorc", "arquivo": "barbute" }
+  { "nome": "soldado", "autor": "lorc", "arquivo": "barbute" },
+  { "nome": "espada-grande", "autor": "delapouite", "arquivo": "two-handed-sword" },
+  { "nome": "adaga", "autor": "lorc", "arquivo": "plain-dagger" },
+  { "nome": "maca", "autor": "lorc", "arquivo": "spiked-mace" },
+  { "nome": "cajado", "autor": "lorc", "arquivo": "wizard-staff" },
+  { "nome": "cota-de-malha", "autor": "lorc", "arquivo": "mail-shirt" },
+  { "nome": "armadura-de-couro", "autor": "lorc", "arquivo": "leather-vest" },
+  { "nome": "tunica", "autor": "lorc", "arquivo": "robe" },
+  { "nome": "capacete", "autor": "lorc", "arquivo": "crested-helmet" },
+  { "nome": "amuleto", "autor": "lorc", "arquivo": "gem-pendant" },
+  { "nome": "anel", "autor": "delapouite", "arquivo": "ring" },
+  { "nome": "botas", "autor": "lorc", "arquivo": "boots" },
+  { "nome": "luvas", "autor": "delapouite", "arquivo": "gloves" },
+  { "nome": "manto", "autor": "delapouite", "arquivo": "cape" },
+  { "nome": "flechas", "autor": "lorc", "arquivo": "arrow-cluster" },
+  { "nome": "tocha", "autor": "delapouite", "arquivo": "torch" },
+  { "nome": "corda", "autor": "delapouite", "arquivo": "rope-coil" },
+  { "nome": "moedas", "autor": "delapouite", "arquivo": "two-coins" }
 ]

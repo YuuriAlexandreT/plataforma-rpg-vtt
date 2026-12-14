@@ -49,7 +49,24 @@
     "acolito": "Acólito",
     "criminoso": "Criminoso",
     "sabio": "Sábio",
-    "soldado": "Soldado"
+    "soldado": "Soldado",
+    "espada-grande": "Espada grande",
+    "adaga": "Adaga",
+    "maca": "Maça",
+    "cajado": "Cajado",
+    "cota-de-malha": "Cota de malha",
+    "armadura-de-couro": "Armadura de couro",
+    "tunica": "Túnica",
+    "capacete": "Capacete",
+    "amuleto": "Amuleto",
+    "anel": "Anel",
+    "botas": "Botas",
+    "luvas": "Luvas",
+    "manto": "Manto",
+    "flechas": "Flechas",
+    "tocha": "Tocha",
+    "corda": "Corda",
+    "moedas": "Moedas"
   },
   "janela": {
     "fechar": "Fechar"

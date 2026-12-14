@@ -29,6 +29,7 @@ const { useSessao } = await import("./demo/sessao.ts");
 const { definirAtrasoDasCampanhas, useCampanhasDemo } = await import("./demo/campanhas.ts");
 const { useConfiguracoes } = await import("./demo/configuracoes.ts");
 const { useRascunho } = await import("./demo/criacao.ts");
+const { useInventario } = await import("./demo/inventario.ts");
 definirAtrasoDaDemo(0);
 definirAtrasoDasCampanhas(0);
 afterEach(() => {
@@ -36,5 +37,6 @@ afterEach(() => {
   useCampanhasDemo.getState().reiniciar();
   useConfiguracoes.getState().restaurarPadrao();
   useRascunho.getState().descartar();
+  useInventario.getState().reiniciar();
   localStorage.clear();
 });

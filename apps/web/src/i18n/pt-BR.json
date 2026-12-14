@@ -408,6 +408,7 @@
       "destreza": "Destreza",
       "destrezaLimitada": "Destreza (até +{{maximo}} com esta armadura)",
       "escudo": "Escudo",
+      "itemMagico": "{{nome}}",
       "atributo": "{{nome}}",
       "proficienciaDaClasse": "Proficiência ({{classe}})",
       "proficienciaDoAntecedente": "Proficiência ({{antecedente}})",
@@ -430,5 +431,84 @@
       "pericia": "{{nome}} {{atributo}} {{valor}}",
       "periciaProficiente": "{{nome}} {{atributo}} {{valor}}, proficiente"
     }
+  },
+  "personagem": {
+    "secoes": "Seções de {{nome}}",
+    "ficha": "Ficha",
+    "inventario": "Inventário"
+  },
+  "inventario": {
+    "carregando": "Carregando inventário…",
+    "demo": "Dados de exemplo: os itens e os números seguem o SRD de forma simplificada, e o que você mexer aqui some ao recarregar a página.",
+    "titulo": "Inventário",
+    "comoUsar": "Arraste um item para equipar, guardar ou passar para o baú do grupo. Pelo teclado ou com cliques: escolha o item e depois o lugar (Esc cancela). Duplo clique equipa ou guarda.",
+    "equipamento": "Equipamento",
+    "mochila": "Mochila",
+    "bau": "Baú do grupo",
+    "sobreOBau": "Itens que o grupo divide. Todos os personagens desta campanha veem o mesmo baú.",
+    "ouro": "Ouro",
+    "pecasDeOuro": "{{quantidade}} PO",
+    "carga": "Carga: {{carga}} kg de {{capacidade}} kg",
+    "celulaVazia": "{{lugar}} {{numero}}",
+    "vazio": "{{lugar}}, vazio",
+    "comQuantidade": "{{quantidade}} × {{item}}",
+    "selecionado": "selecionado",
+    "espacos": {
+      "cabeca": "Cabeça",
+      "pescoco": "Pescoço",
+      "capa": "Capa",
+      "corpo": "Armadura",
+      "maos": "Mãos",
+      "pes": "Pés",
+      "anel1": "Anel 1",
+      "anel2": "Anel 2",
+      "maoPrincipal": "Mão principal",
+      "maoSecundaria": "Mão secundária",
+      "distancia": "Arma à distância"
+    },
+    "raridades": {
+      "comum": "Comum",
+      "incomum": "Incomum",
+      "raro": "Raro",
+      "muitoRaro": "Muito raro",
+      "lendario": "Lendário"
+    },
+    "tipos": {
+      "arma": "Arma corpo a corpo",
+      "distancia": "Arma à distância",
+      "armadura": "Armadura",
+      "escudo": "Escudo",
+      "cabeca": "Elmo",
+      "pescoco": "Amuleto",
+      "capa": "Capa",
+      "maos": "Luvas",
+      "pes": "Botas",
+      "anel": "Anel",
+      "consumivel": "Consumível",
+      "equipamento": "Equipamento"
+    },
+    "dica": {
+      "equipado": "Equipado.",
+      "espacoVazio": "Iria para {{lugar}}, que está vazio.",
+      "comparado": "Comparado com {{item}}, equipado:",
+      "ca": "CA {{antes}} → {{depois}}",
+      "dano": "Dano médio {{antes}} → {{depois}}",
+      "danoDoItem": "Dano: {{dano}}",
+      "caBase": "CA base {{ca}}",
+      "bonusDeCa": "+{{ca}} na CA",
+      "duasMaos": "Duas mãos: libera a mão secundária.",
+      "peso": "{{peso}} kg"
+    },
+    "avisos": {
+      "selecionado": "{{item}} selecionado. Escolha onde colocar, ou Esc para cancelar.",
+      "cancelado": "Nada foi movido.",
+      "movido": "{{item}} foi para {{lugar}}.",
+      "trocou": "{{item}} ficou no lugar dele.",
+      "naoCabe": "{{item}} não cabe em {{lugar}}.",
+      "trocaNaoCabe": "Não dá para trocar: o item de {{lugar}} não cabe onde {{item}} estava.",
+      "semLugar": "Não há lugar livre para {{item}}."
+    },
+    "lista": "{{anterior}}, {{parte}}",
+    "ca": "CA"
   }
 }
