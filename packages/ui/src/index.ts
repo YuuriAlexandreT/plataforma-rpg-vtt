@@ -1,3 +1,4 @@
+export { AreaDeTexto, type AreaDeTextoProps } from "./componentes/AreaDeTexto.tsx";
 export {
   BarraDeVida,
   faixaDeVida,
@@ -5,6 +6,8 @@ export {
   type FaixaDeVida,
 } from "./componentes/BarraDeVida.tsx";
 export { Botao, estilosDoBotao, type BotaoProps } from "./componentes/Botao.tsx";
+export { CaixaDeMarcacao, type CaixaDeMarcacaoProps } from "./componentes/CaixaDeMarcacao.tsx";
+export { CampoDeSelecao, type CampoDeSelecaoProps } from "./componentes/CampoDeSelecao.tsx";
 export { CampoDeTexto, type CampoDeTextoProps } from "./componentes/CampoDeTexto.tsx";
 export { Deslizante, type DeslizanteProps } from "./componentes/Deslizante.tsx";
 export { Dica, ProvedorDeDicas, type DicaProps } from "./componentes/Dica.tsx";
