@@ -3,7 +3,7 @@
 Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a quinta edição como se fosse um videogame tático. O Mestre conduz a história com controle total.
 
 > **Estado atual:** Etapa 2 (identidade visual e interface) em andamento.
-> O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o começo do tema visual (cores, fontes, botões, painéis, dicas, menus e barras de vida), visível no catálogo de componentes.
+> O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o tema visual (cores, fontes, botões, painéis, dicas, menus, barras de vida e ícones), visível no catálogo de componentes, e a página "Créditos e licenças", gerada automaticamente.
 > Ainda não há telas do jogo nem regras implementadas. Os módulos `api`, `game-server`, `rules-5e`, `protocol`, `content-srd`, `db` e `renderer` estão vazios (estado "estrutura").
 
 ## Princípios
@@ -74,7 +74,7 @@ pnpm --filter @vtt/web dev
 
 e acesse o endereço que aparecer (normalmente http://localhost:5173).
 
-Outros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
+Outros comandos: `pnpm icones:gerar <pasta>` (importa ícones novos do game-icons, veja `docs/dependencias.md`), `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
 
 ## Arquitetura (resumo)
 

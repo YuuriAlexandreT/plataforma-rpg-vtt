@@ -2,8 +2,10 @@ import {
   BarraDeVida,
   Botao,
   Dica,
+  Icone,
   MenuContextual,
   MenuDeAcoes,
+  nomesDosIcones,
   Painel,
   type GrupoDeMenu,
 } from "@vtt/ui";
@@ -155,6 +157,37 @@ export function Catalogo() {
           <p className="text-sm text-pergaminho-suave">
             Para ver o estado de foco, navegue com a tecla Tab.
           </p>
+        </div>
+      </Secao>
+
+      <Secao titulo="Ícones">
+        <ul className="flex flex-wrap gap-3" aria-label="Ícones disponíveis">
+          {nomesDosIcones.map((nome) => (
+            <li key={nome}>
+              <Dica conteudo={nome}>
+                <span
+                  tabIndex={0}
+                  className="flex size-11 items-center justify-center rounded-sm border border-ouro-escuro bg-couro"
+                >
+                  <Icone nome={nome} rotulo={nome} className="size-7" />
+                </span>
+              </Dica>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-3">
+          <Botao variante="secundario">
+            <Icone nome="atacar" categoria="ataque" />
+            Atacar
+          </Botao>
+          <Botao variante="secundario">
+            <Icone nome="magia" categoria="magia" />
+            Magias
+          </Botao>
+          <Botao variante="secundario">
+            <Icone nome="pocao" categoria="item" />
+            Inventário
+          </Botao>
         </div>
       </Secao>
 

@@ -1,0 +1,23 @@
+[
+  { "nome": "atacar", "autor": "lorc", "arquivo": "crossed-swords" },
+  { "nome": "espada", "autor": "lorc", "arquivo": "broadsword" },
+  { "nome": "arco", "autor": "delapouite", "arquivo": "bow-arrow" },
+  { "nome": "escudo", "autor": "sbed", "arquivo": "shield" },
+  { "nome": "magia", "autor": "lorc", "arquivo": "magic-swirl" },
+  { "nome": "livro-de-magias", "autor": "delapouite", "arquivo": "spell-book" },
+  { "nome": "curar", "autor": "zeromancer", "arquivo": "heart-plus" },
+  { "nome": "pocao", "autor": "delapouite", "arquivo": "health-potion" },
+  { "nome": "mochila", "autor": "delapouite", "arquivo": "backpack" },
+  { "nome": "pergaminho", "autor": "lorc", "arquivo": "scroll-unfurled" },
+  { "nome": "bau", "autor": "skoll", "arquivo": "open-treasure-chest" },
+  { "nome": "examinar", "autor": "delapouite", "arquivo": "eye-target" },
+  { "nome": "interagir", "autor": "lorc", "arquivo": "hand" },
+  { "nome": "mover", "autor": "lorc", "arquivo": "footprint" },
+  { "nome": "disparada", "autor": "lorc", "arquivo": "sprint" },
+  { "nome": "esquivar", "autor": "felbrigg", "arquivo": "dodge" },
+  { "nome": "furtividade", "autor": "lorc", "arquivo": "cowled" },
+  { "nome": "arrombar", "autor": "delapouite", "arquivo": "lockpicks" },
+  { "nome": "descansar", "autor": "lorc", "arquivo": "campfire" },
+  { "nome": "dado", "autor": "delapouite", "arquivo": "dice-twenty-faces-twenty" },
+  { "nome": "caido", "autor": "sbed", "arquivo": "death-skull" }
+]

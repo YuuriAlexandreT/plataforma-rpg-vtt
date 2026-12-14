@@ -14,5 +14,19 @@ export {
   type MenuContextualProps,
   type MenuDeAcoesProps,
 } from "./componentes/Menu.tsx";
+export {
+  Icone,
+  nomesDosIcones,
+  type CategoriaDoIcone,
+  type IconeProps,
+} from "./componentes/Icone.tsx";
 export { Painel, type PainelProps } from "./componentes/Painel.tsx";
+export {
+  agruparIconesPorAutor,
+  creditosDeFontes,
+  type CreditoDeAutor,
+  type CreditoDeFonte,
+} from "./creditos.ts";
+export type { NomeDoIcone } from "./icones/gerados.ts";
+export type { DadosDoIcone } from "./icones/tipos.ts";
 export { cn } from "./utilitarios.ts";

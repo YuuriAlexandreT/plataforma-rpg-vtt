@@ -28,8 +28,12 @@ test("as fontes do tema são carregadas do próprio projeto", async ({ page }) =
 });
 
 test("o foco do teclado fica visível nos botões", async ({ page }) => {
-  await page.keyboard.press("Tab");
+  // Avança com Tab, como um jogador faria, até o primeiro botão do catálogo.
   const focado = page.locator(":focus");
+  for (let passo = 0; passo < 60; passo++) {
+    await page.keyboard.press("Tab");
+    if ((await focado.textContent()) === "Normal") break;
+  }
   await expect(focado).toHaveText("Normal");
   const contorno = await focado.evaluate((elemento) => getComputedStyle(elemento).outlineStyle);
   expect(contorno).toBe("solid");
@@ -83,6 +87,16 @@ test("o menu contextual abre com o botão direito e com o teclado", async ({ pag
   await bau.focus();
   await page.keyboard.press("Shift+F10");
   await expect(page.getByRole("menu", { name: "Ações para Baú" })).toBeVisible();
+});
+
+test("a página de créditos passa no axe e tem captura de referência", async ({ page }) => {
+  await page.getByRole("link", { name: "Créditos e licenças" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Créditos e licenças");
+  const resultado = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(resultado.violations.map((violacao) => violacao.id)).toEqual([]);
+  await expect(page).toHaveScreenshot("creditos.png", { fullPage: true });
 });
 
 test("regressão visual da página inteira", async ({ page }) => {
