@@ -6,17 +6,21 @@ export interface PainelProps extends Omit<ComponentProps<"section">, "title"> {
   titulo?: ReactNode;
   /** "couro" para janelas e cartões; "pergaminho" para textos longos de narrativa. */
   superficie?: "couro" | "pergaminho";
+  /** Nível do título. Use 1 quando o painel é o conteúdo principal da tela. */
+  nivelDoTitulo?: 1 | 2 | 3;
 }
 
 /** Janela com moldura dourada fina e cantos ornamentados. */
 export function Painel({
   titulo,
   superficie = "couro",
+  nivelDoTitulo = 2,
   className,
   children,
   ...props
 }: PainelProps) {
   const pergaminho = superficie === "pergaminho";
+  const Titulo = `h${String(nivelDoTitulo)}` as "h1" | "h2" | "h3";
   return (
     <section
       data-superficie={superficie}
@@ -31,14 +35,14 @@ export function Painel({
     >
       <Cantos />
       {titulo !== undefined && (
-        <h2
+        <Titulo
           className={cn(
             "mb-3 border-b pb-2 font-titulo text-lg font-semibold tracking-wide",
             pergaminho ? "border-ouro-escuro/50 text-pedra" : "border-ouro-escuro/60 text-ouro",
           )}
         >
           {titulo}
-        </h2>
+        </Titulo>
       )}
       {children}
     </section>

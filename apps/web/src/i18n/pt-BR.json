@@ -1,9 +1,8 @@
 {
   "app": {
     "titulo": "Plataforma de RPG digital",
-    "navegacao": "Páginas",
-    "catalogo": "Catálogo",
-    "creditos": "Créditos e licenças"
+    "demonstrativo": "Protótipo: as contas e os dados são de exemplo.",
+    "voltar": "Voltar"
   },
   "catalogo": {
     "titulo": "Catálogo de componentes",
@@ -19,13 +18,34 @@
       "paineis": "Painéis"
     },
     "cores": {
-      "pedra": { "nome": "Pedra", "uso": "Fundo do HUD" },
-      "couro": { "nome": "Couro", "uso": "Janelas e cartões" },
-      "ouro": { "nome": "Ouro", "uso": "Molduras e destaque" },
-      "pergaminho": { "nome": "Pergaminho", "uso": "Texto principal" },
-      "vida": { "nome": "Vida", "uso": "Pontos de vida e dano" },
-      "magia": { "nome": "Magia", "uso": "Espaços de magia e alcance" },
-      "cura": { "nome": "Cura", "uso": "Cura e sucesso" }
+      "pedra": {
+        "nome": "Pedra",
+        "uso": "Fundo do HUD"
+      },
+      "couro": {
+        "nome": "Couro",
+        "uso": "Janelas e cartões"
+      },
+      "ouro": {
+        "nome": "Ouro",
+        "uso": "Molduras e destaque"
+      },
+      "pergaminho": {
+        "nome": "Pergaminho",
+        "uso": "Texto principal"
+      },
+      "vida": {
+        "nome": "Vida",
+        "uso": "Pontos de vida e dano"
+      },
+      "magia": {
+        "nome": "Magia",
+        "uso": "Espaços de magia e alcance"
+      },
+      "cura": {
+        "nome": "Cura",
+        "uso": "Cura e sucesso"
+      }
     },
     "raridades": {
       "rotulo": "Raridades",
@@ -130,5 +150,64 @@
       "titulo": "Código",
       "texto": "A plataforma é software livre sob a licença GNU AGPL 3.0. As bibliotecas usadas e as licenças delas estão no inventário de dependências do repositório."
     }
+  },
+  "inicial": {
+    "titulo": "Plataforma de RPG digital",
+    "subtitulo": "Reúna o seu grupo, crie heróis e viva a campanha como num jogo.",
+    "entrar": "Entrar",
+    "criarConta": "Criar conta",
+    "rodape": "Rodapé",
+    "catalogo": "Catálogo de componentes",
+    "creditos": "Créditos e licenças"
+  },
+  "formularios": {
+    "email": "E-mail",
+    "senha": "Senha",
+    "erros": {
+      "emailInvalido": "Informe um e-mail válido, como ana@exemplo.com.",
+      "obrigatorio": "Preencha este campo.",
+      "senhaCurta": "A senha precisa de pelo menos 8 caracteres.",
+      "senhasDiferentes": "As senhas não são iguais.",
+      "nomeCurto": "O nome precisa de pelo menos 2 caracteres.",
+      "credenciais": "E-mail ou senha incorretos.",
+      "emailEmUso": "Já existe uma conta com este e-mail.",
+      "rede": "Não foi possível falar com o servidor. Tente de novo."
+    }
+  },
+  "entrar": {
+    "titulo": "Entrar",
+    "enviar": "Entrar",
+    "esqueci": "Esqueci minha senha",
+    "semConta": "Ainda não tem conta?",
+    "criarConta": "Criar conta",
+    "dicaDemo": "Demonstração: use qualquer e-mail e a senha {{senha}}."
+  },
+  "cadastro": {
+    "titulo": "Criar conta",
+    "nome": "Nome de exibição",
+    "nomeAjuda": "É assim que o grupo vai ver você na mesa.",
+    "senhaAjuda": "Pelo menos 8 caracteres.",
+    "confirmarSenha": "Confirmar senha",
+    "enviar": "Criar conta",
+    "jaTemConta": "Já tem conta?",
+    "entrar": "Entrar",
+    "dicaDemo": "Demonstração: o e-mail {{email}} simula uma conta que já existe."
+  },
+  "recuperar": {
+    "titulo": "Recuperar senha",
+    "explicacao": "Informe o e-mail da sua conta. Vamos enviar um link para criar uma senha nova.",
+    "enviar": "Enviar link",
+    "enviado": "Se existir uma conta com {{email}}, o link chega em alguns minutos.",
+    "voltarParaEntrar": "Voltar para Entrar"
+  },
+  "campanhas": {
+    "titulo": "Salão das campanhas",
+    "boasVindas": "Boas-vindas, {{nome}}!",
+    "emBreve": "Os cartões das campanhas chegam na próxima parte do protótipo.",
+    "sair": "Sair"
+  },
+  "naoEncontrada": {
+    "titulo": "Página não encontrada",
+    "voltar": "Ir para a tela inicial"
   }
 }

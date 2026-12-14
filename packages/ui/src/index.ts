@@ -5,6 +5,7 @@ export {
   type FaixaDeVida,
 } from "./componentes/BarraDeVida.tsx";
 export { Botao, estilosDoBotao, type BotaoProps } from "./componentes/Botao.tsx";
+export { CampoDeTexto, type CampoDeTextoProps } from "./componentes/CampoDeTexto.tsx";
 export { Dica, ProvedorDeDicas, type DicaProps } from "./componentes/Dica.tsx";
 export {
   MenuContextual,

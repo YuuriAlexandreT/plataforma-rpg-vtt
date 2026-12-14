@@ -3,6 +3,7 @@
 Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a quinta edição como se fosse um videogame tático. O Mestre conduz a história com controle total.
 
 > **Estado atual:** Etapa 2 (identidade visual e interface) em andamento.
+> **Protótipo navegável (dados de exemplo):** tela inicial, entrar, criar conta e recuperar senha. As contas são simuladas no navegador: qualquer e-mail com a senha `demo1234` entra, e `mestre@exemplo.com` simula um e-mail já cadastrado. O salão das campanhas ainda é provisório.
 > O que funciona de verdade: a estrutura do monorepo, o CI, a verificação de licenças e o tema visual (cores, fontes, botões, painéis, dicas, menus, barras de vida e ícones), visível no catálogo de componentes, e a página "Créditos e licenças", gerada automaticamente.
 > Ainda não há telas do jogo nem regras implementadas. Os módulos `api`, `game-server`, `rules-5e`, `protocol`, `content-srd`, `db` e `renderer` estão vazios (estado "estrutura").
 
@@ -66,13 +67,13 @@ pnpm test          # testes de todos os módulos
 pnpm check         # tudo o que o CI verifica
 ```
 
-Para abrir o catálogo de componentes do tema no navegador:
+Para abrir o protótipo no navegador:
 
 ```bash
 pnpm --filter @vtt/web dev
 ```
 
-e acesse o endereço que aparecer (normalmente http://localhost:5173).
+e acesse o endereço que aparecer (normalmente http://localhost:5173). O catálogo de componentes fica em `/catalogo` e os créditos em `/creditos`, com links no rodapé da tela inicial.
 
 Outros comandos: `pnpm icones:gerar <pasta>` (importa ícones novos do game-icons, veja `docs/dependencias.md`), `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
 

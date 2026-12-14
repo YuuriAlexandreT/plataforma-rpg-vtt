@@ -33,4 +33,13 @@ describe("Painel", () => {
     const { container } = render(<Painel>Texto</Painel>);
     expect(container.querySelector("[aria-hidden='true']")).toBeInTheDocument();
   });
+
+  it("pode usar o título como cabeçalho principal da tela", () => {
+    render(
+      <Painel titulo="Entrar" nivelDoTitulo={1}>
+        Formulário
+      </Painel>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Entrar" })).toBeInTheDocument();
+  });
 });
