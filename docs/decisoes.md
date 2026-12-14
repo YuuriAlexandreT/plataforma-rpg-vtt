@@ -1,0 +1,12 @@
+# Decisões registradas
+
+| Data | Decisão | Motivo |
+| --- | --- | --- |
+| 14/12/2026 | Regras base: SRD 5.2.1 (regras de 2024), licença CC-BY-4.0 | São as regras atuais e permitem uso comercial com atribuição |
+| 14/12/2026 | Escopo do MVP: Guerreiro, Ladino, Clérigo e Mago, níveis 1 a 20, com a subclasse do SRD de cada uma | Decisão do Yuri |
+| 14/12/2026 | Idioma: português do Brasil, com i18n desde o início | O público é brasileiro; outros idiomas ficam para depois |
+| 14/12/2026 | Plataforma: navegador em computador no MVP; tablet e celular depois | Prioridade para a mesa completa com mouse e teclado |
+| 14/12/2026 | Código aberto sob AGPL-3.0 | É aberto, mas quem hospedar uma versão modificada também precisa abrir o código |
+| 14/12/2026 | Dedicação: cerca de 6 h por semana do Yuri para testar, revisar e aprovar; o Claude escreve o código | As entregas vêm em partes pequenas, e cada uma pode ser revisada em até 1 hora |
+| 14/12/2026 | Stack: TypeScript, React + Vite, PixiJS 8, Colyseus, NestJS + Fastify, PostgreSQL + Prisma 7, Better Auth | A justificativa está na seção 5 do plano da Etapa 1 |
+| 14/12/2026 | Não usar VTTs open source como base de código | Os disponíveis são AGPL de outros projetos, desktop, ou sem licença comercial |
