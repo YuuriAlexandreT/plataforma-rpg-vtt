@@ -8,6 +8,13 @@ import { defineConfig, devices } from "@playwright/test";
  */
 const porta = 4173;
 
+const navegador = {
+  ...devices["Desktop Chrome"],
+  viewport: { width: 1440, height: 900 },
+  // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
+  launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+};
+
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
@@ -25,12 +32,17 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 1440, height: 900 },
-        // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
-        launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
-      },
+      testIgnore: /mesa\.spec\.ts/,
+      use: { ...navegador },
+    },
+    {
+      // A mesa desenha WebGL por software e ocupa a CPU: roda depois das outras,
+      // um teste por vez, para não atrasar capturas nem distorcer a medida de quadros.
+      name: "mesa",
+      testMatch: /mesa\.spec\.ts/,
+      dependencies: ["chromium"],
+      fullyParallel: false,
+      use: { ...navegador },
     },
   ],
   webServer: {
