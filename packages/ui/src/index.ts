@@ -44,7 +44,7 @@ export {
   type CreditoDeAutor,
   type CreditoDeFonte,
 } from "./creditos.ts";
-export type { NomeDoIcone } from "./icones/gerados.ts";
+export { icones, type NomeDoIcone } from "./icones/gerados.ts";
 export type { DadosDoIcone } from "./icones/tipos.ts";
 export { cn } from "./utilitarios.ts";
 export { NAMESPACE_UI, recursosDaUi, type TextosDaUi } from "./i18n/recursos.ts";

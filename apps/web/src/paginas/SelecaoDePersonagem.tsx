@@ -94,8 +94,9 @@ function CartaoDePersonagem({
         <div className="mt-1 flex flex-wrap gap-2">
           <Botao comoFilho tamanho="pequeno">
             <Link
-              to="/em-breve/$recurso"
-              params={{ recurso: "mesa" }}
+              to="/campanhas/$id/mesa/$personagemId"
+              params={{ id: campanhaId, personagemId: personagem.id }}
+              search={{ tokens: 0 }}
               aria-label={t("selecao.jogar", { nome: personagem.nome })}
             >
               {t("selecao.jogarCurto")}

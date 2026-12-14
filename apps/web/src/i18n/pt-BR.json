@@ -260,7 +260,6 @@
   },
   "emBreve": {
     "titulo": "Em breve",
-    "mesa": "A mesa de jogo chega no protótipo da issue #7.",
     "painel": "O painel do Mestre chega no protótipo da issue #7.",
     "voltar": "Voltar ao salão"
   },
@@ -555,6 +554,66 @@
       "despreparada": "{{nome}} não está mais preparada.",
       "limite": "Limite de {{limite}} magias preparadas atingido: desprepare uma para escolher outra.",
       "descanso": "Descanso longo: todos os espaços de magia voltaram."
+    }
+  },
+  "mesa": {
+    "demo": "Protótipo: o combate é de exemplo, os outros combatentes ainda não agem e nada é salvo.",
+    "titulo": "Mesa: {{cena}}",
+    "semWebgl": "Este navegador não conseguiu desenhar o mapa (WebGL indisponível). O restante da mesa continua funcionando.",
+    "sair": "Sair da mesa",
+    "iniciativa": "Ordem de iniciativa",
+    "naIniciativa": "{{nome}}, iniciativa {{valor}}",
+    "naIniciativaDaVez": "{{nome}}, iniciativa {{valor}}, vez atual",
+    "rodada": "Rodada {{rodada}}",
+    "grupo": "Grupo",
+    "centralizar": "{{nome}}, centralizar no mapa",
+    "errou": "Errou",
+    "barra": "Barra de ações",
+    "fimDoTurno": "Fim do turno",
+    "recursos": {
+      "acao": "Ação",
+      "bonus": "Bônus",
+      "reacao": "Reação",
+      "disponivel": "disponível",
+      "usada": "usada",
+      "movimento": "Mov. {{restante}}/{{total}} m"
+    },
+    "acoes": {
+      "rotulo": "Ações",
+      "atacar": "Atacar",
+      "disparada": "Disparada",
+      "esquivar": "Esquivar",
+      "magias": "Magias",
+      "itens": "Itens",
+      "descansar": "Descansar"
+    },
+    "menu": {
+      "rotulo": "Ações sobre {{nome}}",
+      "atacar": "Atacar",
+      "examinar": "Examinar",
+      "conversar": "Conversar",
+      "previsao": "{{arma}} {{chance}}% {{dano}}",
+      "longe": "Fora de alcance: aproxime-se primeiro"
+    },
+    "motivos": {
+      "semAcao": "Você já usou sua ação neste turno.",
+      "longe": "O alvo está fora de alcance.",
+      "caido": "O alvo já está caído.",
+      "naoEInimigo": "Escolha um inimigo como alvo.",
+      "emBreve": "{{acao}} chega numa próxima etapa."
+    },
+    "registro": {
+      "titulo": "Registro de ações",
+      "inicio": "O combate começou. É a sua vez.",
+      "acerto": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Acerta e causa {{dano}} de dano.",
+      "acertoECai": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Causa {{dano}} de dano e {{alvo}} cai.",
+      "erro": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Erra.",
+      "espera": "{{nome}} espera (no protótipo, só você age).",
+      "rodada": "Rodada {{rodada}}. É a sua vez de novo.",
+      "examinar": "{{nome}}: CA {{ca}}, vida {{vida}}/{{vidaMaxima}}.",
+      "conversar": "{{nome}} rosna e não parece disposto a conversar.",
+      "emBreve": "{{motivo}}",
+      "movimento": "{{nome}} anda {{metros}} m."
     }
   }
 }

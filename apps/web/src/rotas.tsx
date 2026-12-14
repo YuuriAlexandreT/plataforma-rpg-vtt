@@ -26,6 +26,7 @@ import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 import { Ficha } from "./paginas/Ficha.tsx";
 import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
+import { Mesa } from "./paginas/Mesa.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
@@ -188,6 +189,31 @@ const rotaDasMagias = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
+function TelaDaMesa(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const { campanha, personagem } = rotaDaMesa.useLoaderData({
+    select: (dados: DadosDaFicha) => dados,
+  });
+  const { tokens } = rotaDaMesa.useSearch({ select: (busca: { tokens: number }) => busca });
+  return <Mesa campanha={campanha} personagem={personagem} extras={tokens} />;
+}
+
+const rotaDaMesa = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/mesa/$personagemId",
+  // ?tokens=200 enche a cena de criaturas para medir o desempenho do mapa.
+  validateSearch: (busca: Record<string, unknown>): { tokens: number } => {
+    const tokens = Number(busca["tokens"]);
+    return { tokens: Number.isInteger(tokens) && tokens > 0 ? Math.min(tokens, 500) : 0 };
+  },
+  beforeLoad: exigirSessao,
+  loader: ({ params }) => carregarPersonagem(params),
+  component: TelaDaMesa,
+  pendingComponent: () => <TextoDeCarga chave="ficha.carregando" />,
+  notFoundComponent: PersonagemNaoEncontrado,
+  errorComponent: ErroDasCampanhas,
+});
+
 function ehRecursoEmBreve(valor: string): valor is RecursoEmBreve {
   return (recursosEmBreve as readonly string[]).includes(valor);
 }
@@ -258,6 +284,7 @@ const arvore = raiz.addChildren([
   rotaDaFicha,
   rotaDoInventario,
   rotaDasMagias,
+  rotaDaMesa,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),

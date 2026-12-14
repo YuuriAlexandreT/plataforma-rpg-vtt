@@ -127,12 +127,14 @@ describe("Seleção de personagem", () => {
     ).toHaveAttribute("aria-valuenow", "24");
   });
 
-  it("jogar leva ao aviso de em breve, que volta ao salão", async () => {
+  it("o painel do Mestre leva ao aviso de em breve, que volta ao salão", async () => {
     const usuario = userEvent.setup();
-    const { roteador } = await renderizarRota("/campanhas/sombras-de-valdoria");
-    await usuario.click(await screen.findByRole("link", { name: "Jogar com Lira Folha-de-Prata" }));
+    const { roteador } = await renderizarRota("/campanhas/cripta-do-rei");
+    await usuario.click(await screen.findByRole("link", { name: "Abrir o painel do Mestre" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Em breve" })).toBeInTheDocument();
-    expect(screen.getByText("A mesa de jogo chega no protótipo da issue #7.")).toBeInTheDocument();
+    expect(
+      screen.getByText("O painel do Mestre chega no protótipo da issue #7."),
+    ).toBeInTheDocument();
     await usuario.click(screen.getByRole("link", { name: "Voltar ao salão" }));
     expect(
       await screen.findByRole("heading", { level: 1, name: "Salão das campanhas" }),
