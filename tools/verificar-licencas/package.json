@@ -1,0 +1,14 @@
+{
+  "name": "@vtt/verificar-licencas",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Bloqueia dependências com licença não aprovada (ex.: GPL e AGPL de terceiros)",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

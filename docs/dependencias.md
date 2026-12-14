@@ -34,7 +34,9 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | Pino | pinojs/pino | Logs | MIT | 10.4.0 | Adotar | Baixo | Aviso MIT |
 | rpg-dice-roller | dice-roller/rpg-dice-roller | Notação de dados | MIT | 5.5.4 / 14/12/2026 | Adotar | Injetar RNG do servidor | Aviso MIT |
 | dice-box | 3d-dice/dice-box | Dados 3D (BabylonJS) | MIT | 1.1.4 / 21/10/2024 | Avaliar | Parado; pacote pesado | Aviso MIT |
-| Turborepo | vercel/turborepo | Monorepo | MIT | 2.11.14 | Adotar | Baixo | — |
+| Turborepo | vercel/turborepo | Monorepo | MIT | 2.11.14 | Adotado | Envia telemetria; desligada com `TURBO_TELEMETRY_DISABLED=1` no CI e no Docker | — |
+| pnpm | pnpm/pnpm | Gerenciador de pacotes e workspaces | MIT | 10.34.10 / 14/12/2026 | Adotado | Baixo | — |
+| TypeScript | microsoft/TypeScript | Linguagem | Apache-2.0 | 6.0.3 | Adotado | A 7.x ainda não é aceita pelo typescript-eslint (exige menos de 6.1); migrar quando for | — |
 
 ## Ferramentas de teste e CI (não distribuídas no produto)
 
@@ -49,6 +51,29 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | Playwright | End-to-end | Apache-2.0 | 1.66.0 | Adotar |
 | @axe-core/playwright | Acessibilidade | MPL-2.0 | 4.14.1 | Adotar (só em teste) |
 | k6 | Carga | AGPL-3.0 | — | Adotar (ferramenta externa) |
+| ESLint + @eslint/js | Lint | MIT | 10.17.0 / 10.0.1 | Adotado |
+| typescript-eslint | Regras de lint para TypeScript (modo estrito com tipos) | MIT | 8.76.0 | Adotado |
+| Prettier + eslint-config-prettier | Formatação | MIT | 3.10.3 / 10.2.0 | Adotado |
+| globals | Variáveis globais do Node para o ESLint | MIT | 17.15.0 | Adotado |
+| @vitest/coverage-v8 | Cobertura de testes | MIT | 5.1.2 | Adotado |
+| actions/checkout, actions/setup-node, pnpm/action-setup | GitHub Actions | MIT | v7, v7, v6 | Adotado |
+
+### Verificação de licenças (issue #2)
+
+Opções comparadas em 14/12/2026:
+
+| Opção | Licença | Situação | Avaliação |
+| --- | --- | --- | --- |
+| `pnpm licenses list` (embutido no pnpm) | MIT | Mantido junto com o pnpm | **Escolhido.** Lê o workspace do pnpm corretamente e separa dependências de produto e de desenvolvimento, sem instalar nada novo |
+| license-checker-rseidelsohn | BSD-3-Clause | Ativo (03/12/2026) | Bom, mas lê `node_modules` no formato do npm e tem problemas conhecidos com os links do pnpm |
+| license-checker (davglass) | BSD-3-Clause | Sem atualização desde 01/2024 | Não usar: parado |
+| LicenseFinder (Pivotal) | MIT | Arquivado em 2024 | Não usar: arquivado e exige Ruby |
+
+O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o pacote `tools/verificar-licencas` (cerca de 150 linhas, com testes) aplica a política de `tools/verificar-licencas/politica.json`:
+
+- **Produto** (`dependencies`): só licenças permissivas da lista. GPL, AGPL, LGPL, licenças desconhecidas ou ausentes fazem o CI falhar.
+- **Desenvolvimento** (`devDependencies`): a mesma lista, mais MPL-2.0 e CC-BY-3.0.
+- **Exceções:** só com o nome do pacote, o motivo e uma linha neste inventário.
 
 ## Dados de regras
 

@@ -2,8 +2,9 @@
 
 Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a quinta edição como se fosse um videogame tático. O Mestre conduz a história com controle total.
 
-> **Estado atual:** Etapa 1 (pesquisa, planejamento e arquitetura) concluída e validada em 14/12/2026.
-> Ainda não há código. A Etapa 2 (identidade visual e interface) é a próxima.
+> **Estado atual:** Etapa 2 (identidade visual e interface) em andamento.
+> O que funciona de verdade: a estrutura do monorepo, o CI e a verificação de licenças.
+> Os módulos em `apps/` e `packages/` ainda estão vazios (estado "estrutura"). Não há tela nem regra de jogo implementada.
 
 ## Princípios
 
@@ -21,6 +22,37 @@ Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a qui
 - [Decisões registradas](docs/decisoes.md)
 - [Inventário de dependências e recursos externos](docs/dependencias.md)
 - [Estados das funcionalidades e critérios de pronto](docs/processo.md)
+
+## Como rodar localmente
+
+### Com Docker Compose (recomendado para conferir)
+
+Só precisa do [Docker](https://docs.docker.com/get-docker/). Na pasta do projeto:
+
+```bash
+docker compose run --rm verificacao
+```
+
+Esse comando copia o código para um contêiner limpo com Node 24, instala as dependências e roda a mesma verificação do CI: formatação, lint, tipos, testes com cobertura e licenças. No fim aparece "Todas as licenças estão de acordo com a política".
+
+O banco PostgreSQL das próximas etapas já pode ser iniciado com:
+
+```bash
+docker compose --profile banco up -d banco
+```
+
+### Direto no computador
+
+Precisa do Node 22.12 ou mais novo (recomendado: 24) e do pnpm, que vem com o Node via Corepack:
+
+```bash
+corepack enable
+pnpm install
+pnpm test          # testes de todos os módulos
+pnpm check         # tudo o que o CI verifica
+```
+
+Outros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
 
 ## Arquitetura (resumo)
 
@@ -41,6 +73,7 @@ packages/content-srd  importador do SRD 5.2.1
 packages/db           esquema Prisma e migrações
 packages/ui           componentes visuais do tema
 packages/renderer     camada PixiJS
+tools/verificar-licencas  bloqueia dependências com licença fora da política
 ```
 
 ## Licenças
