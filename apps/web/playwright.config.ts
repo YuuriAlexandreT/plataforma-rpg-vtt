@@ -8,12 +8,7 @@ import { defineConfig, devices } from "@playwright/test";
  */
 const porta = 4173;
 
-const navegador = {
-  ...devices["Desktop Chrome"],
-  viewport: { width: 1440, height: 900 },
-  // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
-  launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
-};
+const navegador = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
 
 export default defineConfig({
   testDir: "e2e",
@@ -42,7 +37,12 @@ export default defineConfig({
       testMatch: /mesa\.spec\.ts/,
       dependencies: ["chromium"],
       fullyParallel: false,
-      use: { ...navegador },
+      use: {
+        ...navegador,
+        // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
+        // Só aqui: nas outras telas, deixa as capturas de página inteira lentas.
+        launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+      },
     },
   ],
   webServer: {
