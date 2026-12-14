@@ -25,6 +25,7 @@ import { Campanhas } from "./paginas/Campanhas.tsx";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 import { Ficha } from "./paginas/Ficha.tsx";
+import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
@@ -63,7 +64,11 @@ function TextoDeCarga({
   chave,
 }: {
   chave:
-    "campanhas.carregando" | "selecao.carregando" | "ficha.carregando" | "inventario.carregando";
+    | "campanhas.carregando"
+    | "selecao.carregando"
+    | "ficha.carregando"
+    | "inventario.carregando"
+    | "magias.carregando";
 }) {
   const { t } = useTranslation();
   return <Carregando mensagem={t(chave)} />;
@@ -166,6 +171,23 @@ const rotaDoInventario = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
+const rotaDasMagias = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/personagens/$personagemId/magias",
+  beforeLoad: exigirSessao,
+  loader: ({ params }) => carregarPersonagem(params),
+  component: function TelaDasMagias(): ReactElement {
+    // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+    const { campanha, personagem } = rotaDasMagias.useLoaderData({
+      select: (dados: DadosDaFicha) => dados,
+    });
+    return <PaginaDasMagias campanha={campanha} personagem={personagem} />;
+  },
+  pendingComponent: () => <TextoDeCarga chave="magias.carregando" />,
+  notFoundComponent: PersonagemNaoEncontrado,
+  errorComponent: ErroDasCampanhas,
+});
+
 function ehRecursoEmBreve(valor: string): valor is RecursoEmBreve {
   return (recursosEmBreve as readonly string[]).includes(valor);
 }
@@ -235,6 +257,7 @@ const arvore = raiz.addChildren([
   rotaDoCriador,
   rotaDaFicha,
   rotaDoInventario,
+  rotaDasMagias,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),

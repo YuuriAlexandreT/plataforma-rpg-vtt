@@ -120,7 +120,7 @@ describe("Seleção de personagem", () => {
     ).toBeInTheDocument();
     expect(roteador.state.location.pathname).toBe("/campanhas/sombras-de-valdoria");
     const lista = screen.getByRole("list", { name: "Seus personagens" });
-    expect(within(lista).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(lista).getAllByRole("listitem")).toHaveLength(3);
     expect(within(lista).getByText(/nível 3/)).toBeInTheDocument();
     expect(
       within(lista).getByRole("meter", { name: "Vida de Thorin Martelo-Rubro" }),

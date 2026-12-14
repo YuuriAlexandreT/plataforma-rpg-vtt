@@ -223,7 +223,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
 }
 
 /** Um botão que mostra a conta do número na dica, ao passar o mouse ou focar. */
-function NumeroComOrigem({
+export function NumeroComOrigem({
   rotulo,
   rotuloAcessivel,
   valor,
@@ -294,7 +294,9 @@ function ContaDoNumero({
 type Traduzir = ReturnType<typeof useTranslation>["t"];
 
 function rotuloDaParte(t: Traduzir, parte: Parte): string {
-  return t(`ficha.partes.${parte.chave}`, parte.params ?? {});
+  // A chave é montada em tempo de execução; os parâmetros variam por parte.
+  const traduzir = t as unknown as (chave: string, opcoes: object) => string;
+  return traduzir(`ficha.partes.${parte.chave}`, parte.params ?? {});
 }
 
 function Medalhao({

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { CampanhaDemo, PersonagemDemo } from "../demo/campanhas.ts";
+import { ehConjurador } from "../demo/magias.ts";
 import { Fundo } from "./Fundo.tsx";
 
 const abaAtiva =
@@ -51,6 +52,15 @@ export function MolduraDoPersonagem({
           >
             {t("personagem.inventario")}
           </Link>
+          {ehConjurador(personagem.idDaClasse) && (
+            <Link
+              to="/campanhas/$id/personagens/$personagemId/magias"
+              params={parametros}
+              className={estiloDaAba}
+            >
+              {t("personagem.magias")}
+            </Link>
+          )}
         </nav>
         <p className="mt-6 rounded-sm border border-magia/60 bg-magia/15 px-4 py-2 text-sm">
           {aviso}
