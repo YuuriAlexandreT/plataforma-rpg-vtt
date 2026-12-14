@@ -1,0 +1,100 @@
+import { Link } from "@tanstack/react-router";
+import { BarraDeVida, Botao, Icone, Painel } from "@vtt/ui";
+import { useTranslation } from "react-i18next";
+import { Fundo } from "../componentes/Fundo.tsx";
+import type { CampanhaDemo, PersonagemDemo } from "../demo/campanhas.ts";
+
+export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
+  const { t } = useTranslation();
+
+  return (
+    <Fundo>
+      <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-8">
+        <Link
+          to="/campanhas"
+          className="self-start text-sm text-pergaminho-suave underline hover:text-ouro-claro"
+        >
+          {t("selecao.voltar")}
+        </Link>
+        <header className="flex flex-col gap-1">
+          <p data-sem-traducao className="font-titulo text-ouro-claro">
+            {campanha.nome}
+          </p>
+          <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
+            {campanha.papel === "mestre" ? t("selecao.mestre") : t("selecao.titulo")}
+          </h1>
+        </header>
+
+        {campanha.papel === "mestre" ? (
+          <Botao comoFilho className="self-start">
+            <Link to="/em-breve/$recurso" params={{ recurso: "painel" }}>
+              {t("selecao.abrirPainel")}
+            </Link>
+          </Botao>
+        ) : (
+          <>
+            {campanha.personagens.length === 0 ? (
+              <Painel>
+                <p>{t("selecao.semPersonagem")}</p>
+              </Painel>
+            ) : (
+              <ul aria-label={t("selecao.lista")} className="grid gap-5 md:grid-cols-2">
+                {campanha.personagens.map((personagem) => (
+                  <li key={personagem.id}>
+                    <CartaoDePersonagem personagem={personagem} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Botao comoFilho variante="secundario" className="self-start">
+              <Link to="/em-breve/$recurso" params={{ recurso: "criador" }}>
+                {t("selecao.novoPersonagem")}
+              </Link>
+            </Botao>
+          </>
+        )}
+      </main>
+    </Fundo>
+  );
+}
+
+function CartaoDePersonagem({ personagem }: { personagem: PersonagemDemo }) {
+  const { t } = useTranslation();
+  return (
+    <article className="flex gap-4 rounded-sm border border-ouro-escuro bg-couro p-4 shadow-[0_8px_24px_rgb(0_0_0/0.45)] hover:border-ouro">
+      <div
+        aria-hidden="true"
+        className="flex size-20 shrink-0 items-center justify-center rounded-sm border border-ouro bg-pedra"
+      >
+        <Icone nome={personagem.icone} className="size-12 text-ouro-claro" />
+      </div>
+      <div className="flex flex-1 flex-col gap-2">
+        <h2 data-sem-traducao className="font-titulo text-lg font-semibold text-ouro">
+          {personagem.nome}
+        </h2>
+        <p className="text-sm text-pergaminho-suave">
+          <span data-sem-traducao>
+            {/* Espécie e classe virão do conteúdo do SRD na Etapa 4. */}
+            {personagem.especie} · {personagem.classe}
+          </span>{" "}
+          · {t("selecao.nivel", { nivel: personagem.nivel })}
+        </p>
+        <BarraDeVida
+          atual={personagem.vidaAtual}
+          maximo={personagem.vidaMaxima}
+          rotulo={t("selecao.vida", { nome: personagem.nome })}
+          tamanho="pequeno"
+        />
+        <Botao comoFilho className="mt-1 self-start" tamanho="pequeno">
+          <Link
+            to="/em-breve/$recurso"
+            params={{ recurso: "mesa" }}
+            aria-label={t("selecao.jogar", { nome: personagem.nome })}
+          >
+            {t("selecao.jogarCurto")}
+          </Link>
+        </Botao>
+      </div>
+    </article>
+  );
+}

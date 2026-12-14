@@ -1,5 +1,6 @@
 import { screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { useSessao } from "../demo/sessao.ts";
 import { renderizar, renderizarRota } from "../teste/renderizar.tsx";
 import { removerMarcados, textosSemTraducao } from "../teste/textos.ts";
 import ptBR from "./pt-BR.json";
@@ -10,12 +11,21 @@ import ptBR from "./pt-BR.json";
  * foi escrito direto no JSX.
  */
 describe("todos os textos visíveis vêm do arquivo de tradução", () => {
+  beforeEach(() => {
+    useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
+  });
+
   it.each([
     "/",
     "/entrar",
     "/cadastro",
     "/recuperar-senha",
     "/campanhas",
+    "/campanhas/sombras-de-valdoria",
+    "/campanhas/cripta-do-rei",
+    "/campanhas/farol-de-brumaclara",
+    "/campanhas/campanha-que-nao-existe",
+    "/em-breve/mesa",
     "/catalogo",
     "/creditos",
     "/pagina-que-nao-existe",

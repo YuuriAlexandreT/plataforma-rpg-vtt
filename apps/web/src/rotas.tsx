@@ -1,19 +1,27 @@
+import type { ReactElement } from "react";
 import {
   createRootRoute,
   createRoute,
   createRouter,
+  notFound,
   Outlet,
+  redirect,
   type RouterHistory,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
+import { buscarCampanhaDemo, listarCampanhasDemo } from "./demo/campanhas.ts";
+import { useSessao } from "./demo/sessao.ts";
 import { Cadastro } from "./paginas/Cadastro.tsx";
 import { Campanhas } from "./paginas/Campanhas.tsx";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
+import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Entrar } from "./paginas/Entrar.tsx";
 import { NaoEncontrada } from "./paginas/NaoEncontrada.tsx";
 import { RecuperarSenha } from "./paginas/RecuperarSenha.tsx";
+import { SelecaoDePersonagem } from "./paginas/SelecaoDePersonagem.tsx";
 import { TelaInicial } from "./paginas/TelaInicial.tsx";
 
 function Raiz() {
@@ -27,12 +35,87 @@ function Raiz() {
 
 const raiz = createRootRoute({ component: Raiz, notFoundComponent: NaoEncontrada });
 
+/** As telas de dentro só abrem com alguém conectado; sem sessão, vão para Entrar. */
+function exigirSessao() {
+  if (useSessao.getState().conta === null) {
+    // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador redireciona
+    throw redirect({ to: "/entrar" });
+  }
+}
+
+function TextoDeCarga({ chave }: { chave: "campanhas.carregando" | "selecao.carregando" }) {
+  const { t } = useTranslation();
+  return <Carregando mensagem={t(chave)} />;
+}
+
+function ErroDasCampanhas() {
+  const { t } = useTranslation();
+  return <ErroDeCarga mensagem={t("campanhas.erroAoCarregar")} />;
+}
+
+function CampanhaNaoEncontrada() {
+  const { t } = useTranslation();
+  return <ErroDeCarga mensagem={t("selecao.naoEncontrada")} />;
+}
+
+const rotaDasCampanhas = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas",
+  beforeLoad: exigirSessao,
+  loader: () => listarCampanhasDemo(),
+  component: function TelaDasCampanhas(): ReactElement {
+    return <Campanhas campanhas={rotaDasCampanhas.useLoaderData()} />;
+  },
+  pendingComponent: () => <TextoDeCarga chave="campanhas.carregando" />,
+  errorComponent: ErroDasCampanhas,
+});
+
+const rotaDaCampanha = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id",
+  beforeLoad: exigirSessao,
+  loader: async ({ params }) => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+    if (campanha === null) throw notFound();
+    return campanha;
+  },
+  component: function TelaDaCampanha(): ReactElement {
+    return <SelecaoDePersonagem campanha={rotaDaCampanha.useLoaderData()} />;
+  },
+  pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
+function ehRecursoEmBreve(valor: string): valor is RecursoEmBreve {
+  return (recursosEmBreve as readonly string[]).includes(valor);
+}
+
+const rotaEmBreve = createRoute({
+  getParentRoute: () => raiz,
+  path: "/em-breve/$recurso",
+  beforeLoad: exigirSessao,
+  loader: ({ params }): RecursoEmBreve => {
+    if (!ehRecursoEmBreve(params.recurso)) {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return params.recurso;
+  },
+  component: function TelaEmBreve(): ReactElement {
+    return <EmBreve recurso={rotaEmBreve.useLoaderData()} />;
+  },
+});
+
 const arvore = raiz.addChildren([
   createRoute({ getParentRoute: () => raiz, path: "/", component: TelaInicial }),
   createRoute({ getParentRoute: () => raiz, path: "/entrar", component: Entrar }),
   createRoute({ getParentRoute: () => raiz, path: "/cadastro", component: Cadastro }),
   createRoute({ getParentRoute: () => raiz, path: "/recuperar-senha", component: RecuperarSenha }),
-  createRoute({ getParentRoute: () => raiz, path: "/campanhas", component: Campanhas }),
+  rotaDasCampanhas,
+  rotaDaCampanha,
+  rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
   createRoute({ getParentRoute: () => raiz, path: "/creditos", component: Creditos }),
 ]);
@@ -41,6 +124,9 @@ const arvore = raiz.addChildren([
 export function criarRoteador(historico?: RouterHistory) {
   return createRouter({
     routeTree: arvore,
+    // Mostra o carregamento logo, para o protótipo exibir esse estado.
+    defaultPendingMs: 150,
+    defaultPendingMinMs: 300,
     ...(historico === undefined ? {} : { history: historico }),
   });
 }

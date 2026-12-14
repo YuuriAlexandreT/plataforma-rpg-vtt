@@ -1,0 +1,151 @@
+import { create } from "zustand";
+import type { NomeDoIcone } from "@vtt/ui";
+
+/*
+ * Campanhas e personagens de DEMONSTRAÇÃO, só na memória do navegador.
+ * Os dados reais vêm da API na Etapa 3 e as regras de personagem na Etapa 4.
+ */
+
+export type Papel = "mestre" | "jogador";
+
+export interface PersonagemDemo {
+  id: string;
+  nome: string;
+  especie: string;
+  classe: string;
+  nivel: number;
+  vidaAtual: number;
+  vidaMaxima: number;
+  icone: NomeDoIcone;
+}
+
+export interface CampanhaDemo {
+  id: string;
+  nome: string;
+  papel: Papel;
+  jogadores: number;
+  /** Data e hora da próxima sessão, ou null se não houver uma marcada. */
+  proximaSessao: Date | null;
+  icone: NomeDoIcone;
+  /** Cor do cartão, uma das cores de significado do tema. */
+  cor: "vida" | "magia" | "cura" | "ouro";
+  personagens: PersonagemDemo[];
+}
+
+export const CODIGO_DE_CONVITE_DEMO = "DRAGAO-42";
+
+const campanhasIniciais: CampanhaDemo[] = [
+  {
+    id: "sombras-de-valdoria",
+    nome: "Sombras sobre Valdoria",
+    papel: "jogador",
+    jogadores: 4,
+    proximaSessao: new Date(2026, 11, 19, 20, 0),
+    icone: "espada",
+    cor: "vida",
+    personagens: [
+      {
+        id: "thorin",
+        nome: "Thorin Martelo-Rubro",
+        especie: "Anão",
+        classe: "Guerreiro",
+        nivel: 3,
+        vidaAtual: 24,
+        vidaMaxima: 31,
+        icone: "escudo",
+      },
+      {
+        id: "lira",
+        nome: "Lira Folha-de-Prata",
+        especie: "Elfa",
+        classe: "Maga",
+        nivel: 1,
+        vidaAtual: 7,
+        vidaMaxima: 7,
+        icone: "livro-de-magias",
+      },
+    ],
+  },
+  {
+    id: "cripta-do-rei",
+    nome: "A Cripta do Rei Esquecido",
+    papel: "mestre",
+    jogadores: 3,
+    proximaSessao: new Date(2026, 11, 21, 19, 30),
+    icone: "caido",
+    cor: "ouro",
+    personagens: [],
+  },
+  {
+    id: "farol-de-brumaclara",
+    nome: "O Farol de Brumaclara",
+    papel: "jogador",
+    jogadores: 5,
+    proximaSessao: null,
+    icone: "magia",
+    cor: "magia",
+    personagens: [],
+  },
+];
+
+const campanhaDoConvite: CampanhaDemo = {
+  id: "torre-do-arquimago",
+  nome: "A Torre do Arquimago",
+  papel: "jogador",
+  jogadores: 2,
+  proximaSessao: null,
+  icone: "pergaminho",
+  cor: "cura",
+  personagens: [],
+};
+
+interface EstadoDasCampanhas {
+  campanhas: CampanhaDemo[];
+  adicionar: (campanha: CampanhaDemo) => void;
+  reiniciar: () => void;
+}
+
+export const useCampanhasDemo = create<EstadoDasCampanhas>((definir) => ({
+  campanhas: campanhasIniciais,
+  adicionar: (campanha) => {
+    definir((estado) => ({ campanhas: [...estado.campanhas, campanha] }));
+  },
+  reiniciar: () => {
+    definir({ campanhas: campanhasIniciais });
+  },
+}));
+
+let atrasoEmMs = 500;
+
+/** Os testes zeram o atraso para não esperar. */
+export function definirAtrasoDasCampanhas(ms: number): void {
+  atrasoEmMs = ms;
+}
+
+const esperar = () => new Promise((resolver) => setTimeout(resolver, atrasoEmMs));
+
+export async function listarCampanhasDemo(): Promise<CampanhaDemo[]> {
+  await esperar();
+  return useCampanhasDemo.getState().campanhas;
+}
+
+export async function buscarCampanhaDemo(id: string): Promise<CampanhaDemo | null> {
+  await esperar();
+  return useCampanhasDemo.getState().campanhas.find((campanha) => campanha.id === id) ?? null;
+}
+
+export type ErroDeConvite = "codigoInvalido" | "jaParticipa";
+
+/** Aceita o código de demonstração uma vez; depois avisa que você já participa. */
+export async function entrarComConviteDemo(
+  codigo: string,
+): Promise<{ campanha: CampanhaDemo } | { erro: ErroDeConvite }> {
+  await esperar();
+  if (codigo.trim().toUpperCase() !== CODIGO_DE_CONVITE_DEMO) return { erro: "codigoInvalido" };
+  const estado = useCampanhasDemo.getState();
+  if (estado.campanhas.some((campanha) => campanha.id === campanhaDoConvite.id)) {
+    return { erro: "jaParticipa" };
+  }
+  estado.adicionar(campanhaDoConvite);
+  return { campanha: campanhaDoConvite };
+}
