@@ -47,7 +47,7 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
               </ul>
             )}
             <Botao comoFilho variante="secundario" className="self-start">
-              <Link to="/em-breve/$recurso" params={{ recurso: "criador" }}>
+              <Link to="/campanhas/$id/novo-personagem" params={{ id: campanha.id }}>
                 {t("selecao.novoPersonagem")}
               </Link>
             </Botao>

@@ -126,6 +126,24 @@ export function Creditos() {
         </ul>
       </Painel>
 
+      <Painel titulo={t("creditos.srd.titulo")}>
+        <p className="mb-3">{t("creditos.srd.texto")}</p>
+        {/* Texto de atribuição exigido pela licença, mantido em inglês como no original. */}
+        <p data-sem-traducao lang="en" className="text-sm text-pergaminho-suave">
+          This work includes material from the System Reference Document 5.2.1 (&quot;SRD
+          5.2.1&quot;) by Wizards of the Coast LLC, available at{" "}
+          <a className={classeDoLink} href="https://www.dndbeyond.com/srd">
+            https://www.dndbeyond.com/srd
+          </a>
+          . The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International
+          License, available at{" "}
+          <a className={classeDoLink} href="https://creativecommons.org/licenses/by/4.0/legalcode">
+            https://creativecommons.org/licenses/by/4.0/legalcode
+          </a>
+          .
+        </p>
+      </Painel>
+
       <Painel titulo={t("creditos.codigo.titulo")}>
         <p>{t("creditos.codigo.texto")}</p>
       </Painel>

@@ -32,7 +32,24 @@
     "mochila": "Mochila",
     "mover": "Mover",
     "pergaminho": "Pergaminho",
-    "pocao": "Poção"
+    "pocao": "Poção",
+    "anao": "Anão",
+    "elfo": "Elfo",
+    "humano": "Humano",
+    "halfling": "Halfling",
+    "draconato": "Draconato",
+    "gnomo": "Gnomo",
+    "orc": "Orc",
+    "tiefling": "Tiefling",
+    "golias": "Golias",
+    "guerreiro": "Guerreiro",
+    "ladino": "Ladino",
+    "clerigo": "Clérigo",
+    "mago": "Mago",
+    "acolito": "Acólito",
+    "criminoso": "Criminoso",
+    "sabio": "Sábio",
+    "soldado": "Soldado"
   },
   "janela": {
     "fechar": "Fechar"

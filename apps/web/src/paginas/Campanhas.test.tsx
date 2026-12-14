@@ -147,7 +147,7 @@ describe("Seleção de personagem", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Criar personagem" })).toHaveAttribute(
       "href",
-      "/em-breve/criador",
+      "/campanhas/farol-de-brumaclara/novo-personagem",
     );
   });
 

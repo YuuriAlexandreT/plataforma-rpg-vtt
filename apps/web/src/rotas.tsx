@@ -11,8 +11,9 @@ import {
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
-import { buscarCampanhaDemo, listarCampanhasDemo } from "./demo/campanhas.ts";
+import { buscarCampanhaDemo, listarCampanhasDemo, type CampanhaDemo } from "./demo/campanhas.ts";
 import { aplicarNoDocumento, useConfiguracoes } from "./demo/configuracoes.ts";
+import { passos, type Passo } from "./demo/criacao.ts";
 import { useSessao } from "./demo/sessao.ts";
 import { Cadastro } from "./paginas/Cadastro.tsx";
 import { Campanhas } from "./paginas/Campanhas.tsx";
@@ -20,6 +21,7 @@ import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
+import { CriadorDePersonagem } from "./paginas/CriadorDePersonagem.tsx";
 import { Entrar } from "./paginas/Entrar.tsx";
 import { NaoEncontrada } from "./paginas/NaoEncontrada.tsx";
 import { RecuperarSenha } from "./paginas/RecuperarSenha.tsx";
@@ -115,6 +117,38 @@ const rotaEmBreve = createRoute({
   },
 });
 
+function ehPasso(valor: unknown): valor is Passo {
+  return typeof valor === "string" && (passos as readonly string[]).includes(valor);
+}
+
+function TelaDoCriador(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const campanha = rotaDoCriador.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  const { passo } = rotaDoCriador.useSearch({ select: (busca: { passo: Passo }) => busca });
+  return <CriadorDePersonagem campanha={campanha} passo={passo} />;
+}
+
+const rotaDoCriador = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/novo-personagem",
+  validateSearch: (busca: Record<string, unknown>): { passo: Passo } => ({
+    passo: ehPasso(busca["passo"]) ? busca["passo"] : "especie",
+  }),
+  beforeLoad: exigirSessao,
+  loader: async ({ params }): Promise<CampanhaDemo> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    if (campanha === null) {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return campanha;
+  },
+  component: TelaDoCriador,
+  pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
 const rotaDasConfiguracoes = createRoute({
   getParentRoute: () => raiz,
   path: "/configuracoes",
@@ -129,6 +163,7 @@ const arvore = raiz.addChildren([
   createRoute({ getParentRoute: () => raiz, path: "/recuperar-senha", component: RecuperarSenha }),
   rotaDasCampanhas,
   rotaDaCampanha,
+  rotaDoCriador,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),

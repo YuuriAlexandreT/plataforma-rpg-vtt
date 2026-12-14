@@ -3,7 +3,7 @@ import { Painel } from "@vtt/ui";
 import { useTranslation } from "react-i18next";
 import { Fundo } from "../componentes/Fundo.tsx";
 
-export const recursosEmBreve = ["mesa", "criador", "painel"] as const;
+export const recursosEmBreve = ["mesa", "painel"] as const;
 export type RecursoEmBreve = (typeof recursosEmBreve)[number];
 
 /** Aponta para telas que chegam nas próximas issues, sem deixar o jogador sem saída. */

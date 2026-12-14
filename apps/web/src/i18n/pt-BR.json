@@ -146,6 +146,10 @@
         "Inter": "Menus e números"
       }
     },
+    "srd": {
+      "titulo": "Regras de D&D",
+      "texto": "Os nomes de espécies, classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast."
+    },
     "codigo": {
       "titulo": "Código",
       "texto": "A plataforma é software livre sob a licença GNU AGPL 3.0. As bibliotecas usadas e as licenças delas estão no inventário de dependências do repositório."
@@ -255,7 +259,6 @@
   "emBreve": {
     "titulo": "Em breve",
     "mesa": "A mesa de jogo chega no protótipo da issue #7.",
-    "criador": "O criador de personagem chega no protótipo da issue #6.",
     "painel": "O painel do Mestre chega no protótipo da issue #7.",
     "voltar": "Voltar ao salão"
   },
@@ -291,5 +294,52 @@
       "volumeDosEfeitos": "Efeitos sonoros"
     },
     "restaurar": "Restaurar padrões"
+  },
+  "criador": {
+    "titulo": "Criar personagem",
+    "cancelar": "Cancelar e voltar",
+    "demo": "Dados de exemplo: as opções são do SRD, mas as regras e os números de verdade chegam na Etapa 4.",
+    "navegacao": "Passos da criação",
+    "passoConcluido": "{{passo}} (concluído)",
+    "passoAtual": "Passo {{numero}} de {{total}}",
+    "passos": {
+      "especie": "Espécie",
+      "classe": "Classe",
+      "antecedente": "Antecedente",
+      "atributos": "Atributos",
+      "pericias": "Perícias e talentos",
+      "equipamento": "Equipamento",
+      "historia": "Aparência e história"
+    },
+    "titulos": {
+      "especie": "Escolha a espécie",
+      "classe": "Escolha a classe",
+      "antecedente": "Escolha o antecedente",
+      "atributos": "Distribua os atributos",
+      "pericias": "Escolha perícias e talentos",
+      "equipamento": "Escolha o equipamento",
+      "historia": "Aparência e história"
+    },
+    "grupos": {
+      "especie": "Espécies",
+      "classe": "Classes",
+      "antecedente": "Antecedentes"
+    },
+    "faltaEscolha": {
+      "especie": "Escolha uma espécie para continuar.",
+      "classe": "Escolha uma classe para continuar.",
+      "antecedente": "Escolha um antecedente para continuar."
+    },
+    "oQueMuda": "O que muda com {{nome}}",
+    "emConstrucao": "Este passo chega na próxima parte do protótipo.",
+    "anterior": "Anterior",
+    "proximo": "Próximo",
+    "previa": {
+      "titulo": "Prévia do personagem",
+      "nome": "Novo personagem",
+      "nivel": "Nível 1",
+      "vazio": "a escolher",
+      "tracos": "Traços"
+    }
   }
 }

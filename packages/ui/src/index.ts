@@ -9,6 +9,11 @@ export { CampoDeTexto, type CampoDeTextoProps } from "./componentes/CampoDeTexto
 export { Deslizante, type DeslizanteProps } from "./componentes/Deslizante.tsx";
 export { Dica, ProvedorDeDicas, type DicaProps } from "./componentes/Dica.tsx";
 export {
+  GrupoDeCartoes,
+  type CartaoDeOpcao,
+  type GrupoDeCartoesProps,
+} from "./componentes/GrupoDeCartoes.tsx";
+export {
   GrupoDeOpcoes,
   type GrupoDeOpcoesProps,
   type OpcaoDoGrupo,
