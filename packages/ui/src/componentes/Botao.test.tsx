@@ -86,4 +86,15 @@ describe("Botao", () => {
     expect(link).toHaveAttribute("href", "/campanhas");
     expect(link).toHaveClass("bg-couro");
   });
+
+  it("com comoFilho e carregando, marca o link como ocupado e indisponível", () => {
+    render(
+      <Botao comoFilho carregando>
+        <a href="/campanhas">Campanhas</a>
+      </Botao>,
+    );
+    const link = screen.getByRole("link", { name: "Campanhas" });
+    expect(link).toHaveAttribute("aria-busy", "true");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+  });
 });

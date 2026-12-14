@@ -36,6 +36,17 @@ test("o foco do teclado fica visível nos botões", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Botões" })).toHaveScreenshot("botao-em-foco.png");
 });
 
+test("o foco continua visível sobre o pergaminho", async ({ page }) => {
+  const botao = page.getByRole("button", { name: "Ler o diário" });
+  await botao.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(botao).toBeFocused();
+  const cor = await botao.evaluate((elemento) => getComputedStyle(elemento).outlineColor);
+  // Pedra (#14110f) sobre pergaminho tem contraste de 14,8:1.
+  expect(cor).toBe("rgb(20, 17, 15)");
+});
+
 test("regressão visual da página inteira", async ({ page }) => {
   await expect(page).toHaveScreenshot("catalogo.png", { fullPage: true });
 });

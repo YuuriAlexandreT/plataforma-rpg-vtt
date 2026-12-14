@@ -109,7 +109,10 @@ export function Catalogo() {
         <div className="grid gap-6 md:grid-cols-3">
           <Painel titulo="Couro">Janelas, cartões e menus usam a superfície de couro.</Painel>
           <Painel titulo="Pergaminho" superficie="pergaminho">
-            O diário e os textos narrativos usam pergaminho.
+            <p>O diário e os textos narrativos usam pergaminho.</p>
+            <Botao variante="secundario" tamanho="pequeno" className="mt-3">
+              Ler o diário
+            </Botao>
           </Painel>
           <Painel titulo="Erro" role="alert" className="border-vida-clara">
             <p className="text-vida-clara">Não foi possível carregar a campanha.</p>

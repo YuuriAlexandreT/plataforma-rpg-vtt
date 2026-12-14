@@ -14,7 +14,7 @@ export default defineConfig(
       globals: globals.node,
       parserOptions: {
         projectService: { allowDefaultProject: ["eslint.config.js"] },
-        tsconfigRootDir: new URL(".", import.meta.url).pathname,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
   },

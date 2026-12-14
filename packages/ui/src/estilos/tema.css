@@ -25,6 +25,7 @@
 
   --color-vida: #b23a3a;
   --color-vida-clara: #d9615f;
+  --color-vida-intensa: #c44545;
   --color-magia: #4f7dd1;
   --color-magia-clara: #86a8e6;
   --color-cura: #4c9a5b;
@@ -48,8 +49,20 @@
     font-family: var(--font-interface);
   }
 
+  /*
+   * Contorno de foco com contraste de pelo menos 3:1 (WCAG 1.4.11).
+   * Sobre pergaminho o ouro claro teria só 1,35:1, então a superfície troca a cor.
+   */
+  :root {
+    --cor-do-foco: var(--color-ouro-claro);
+  }
+
+  [data-superficie="pergaminho"] {
+    --cor-do-foco: var(--color-pedra);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-ouro-claro);
+    outline: 2px solid var(--cor-do-foco);
     outline-offset: 2px;
   }
 }

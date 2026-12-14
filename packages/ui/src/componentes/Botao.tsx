@@ -17,7 +17,7 @@ export const estilosDoBotao = cva(
           "border-ouro-claro bg-ouro text-pedra shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] hover:bg-ouro-claro",
         secundario:
           "border-ouro-escuro bg-couro text-pergaminho hover:border-ouro hover:bg-couro-claro",
-        perigo: "border-vida-clara bg-vida text-white hover:bg-[#c44545]",
+        perigo: "border-vida-clara bg-vida text-white hover:bg-vida-intensa",
         fantasma:
           "border-transparent bg-transparent text-pergaminho hover:border-ouro-escuro hover:bg-couro",
       },
@@ -53,7 +53,13 @@ export function Botao({
 
   if (comoFilho) {
     return (
-      <Slot.Root className={classes} {...props}>
+      // Um link não aceita "disabled"; usamos os atributos ARIA equivalentes.
+      <Slot.Root
+        className={classes}
+        aria-busy={carregando || undefined}
+        aria-disabled={disabled === true || carregando || undefined}
+        {...props}
+      >
         {children}
       </Slot.Root>
     );
