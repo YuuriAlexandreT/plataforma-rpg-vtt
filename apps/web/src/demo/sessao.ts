@@ -6,6 +6,7 @@ interface EstadoDaSessao {
   conta: ContaDemo | null;
   entrar: (conta: ContaDemo) => void;
   sair: () => void;
+  renomear: (nome: string) => void;
 }
 
 export const useSessao = create<EstadoDaSessao>((definir) => ({
@@ -15,5 +16,8 @@ export const useSessao = create<EstadoDaSessao>((definir) => ({
   },
   sair: () => {
     definir({ conta: null });
+  },
+  renomear: (nome) => {
+    definir((estado) => (estado.conta === null ? estado : { conta: { ...estado.conta, nome } }));
   },
 }));

@@ -37,6 +37,9 @@ export function Campanhas({ campanhas }: { campanhas: readonly CampanhaDemo[] })
           </div>
           <div className="flex gap-3">
             <JanelaDeConvite />
+            <Botao comoFilho variante="secundario">
+              <Link to="/configuracoes">{t("campanhas.configuracoes")}</Link>
+            </Botao>
             <Botao comoFilho variante="fantasma">
               <Link to="/" onClick={sair}>
                 {t("campanhas.sair")}

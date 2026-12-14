@@ -6,7 +6,14 @@ export {
 } from "./componentes/BarraDeVida.tsx";
 export { Botao, estilosDoBotao, type BotaoProps } from "./componentes/Botao.tsx";
 export { CampoDeTexto, type CampoDeTextoProps } from "./componentes/CampoDeTexto.tsx";
+export { Deslizante, type DeslizanteProps } from "./componentes/Deslizante.tsx";
 export { Dica, ProvedorDeDicas, type DicaProps } from "./componentes/Dica.tsx";
+export {
+  GrupoDeOpcoes,
+  type GrupoDeOpcoesProps,
+  type OpcaoDoGrupo,
+} from "./componentes/GrupoDeOpcoes.tsx";
+export { Interruptor, type InterruptorProps } from "./componentes/Interruptor.tsx";
 export {
   MenuContextual,
   MenuDeAcoes,
