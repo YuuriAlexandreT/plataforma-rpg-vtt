@@ -12,12 +12,14 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
 import { buscarCampanhaDemo, listarCampanhasDemo } from "./demo/campanhas.ts";
+import { aplicarNoDocumento, useConfiguracoes } from "./demo/configuracoes.ts";
 import { useSessao } from "./demo/sessao.ts";
 import { Cadastro } from "./paginas/Cadastro.tsx";
 import { Campanhas } from "./paginas/Campanhas.tsx";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
+import { Configuracoes } from "./paginas/Configuracoes.tsx";
 import { Entrar } from "./paginas/Entrar.tsx";
 import { NaoEncontrada } from "./paginas/NaoEncontrada.tsx";
 import { RecuperarSenha } from "./paginas/RecuperarSenha.tsx";
@@ -30,6 +32,11 @@ function Raiz() {
   useEffect(() => {
     document.title = titulo;
   }, [titulo]);
+  const tamanhoDoTexto = useConfiguracoes((estado) => estado.tamanhoDoTexto);
+  const reduzirAnimacoes = useConfiguracoes((estado) => estado.reduzirAnimacoes);
+  useEffect(() => {
+    aplicarNoDocumento({ tamanhoDoTexto, reduzirAnimacoes });
+  }, [tamanhoDoTexto, reduzirAnimacoes]);
   return <Outlet />;
 }
 
@@ -108,6 +115,13 @@ const rotaEmBreve = createRoute({
   },
 });
 
+const rotaDasConfiguracoes = createRoute({
+  getParentRoute: () => raiz,
+  path: "/configuracoes",
+  beforeLoad: exigirSessao,
+  component: Configuracoes,
+});
+
 const arvore = raiz.addChildren([
   createRoute({ getParentRoute: () => raiz, path: "/", component: TelaInicial }),
   createRoute({ getParentRoute: () => raiz, path: "/entrar", component: Entrar }),
@@ -115,6 +129,7 @@ const arvore = raiz.addChildren([
   createRoute({ getParentRoute: () => raiz, path: "/recuperar-senha", component: RecuperarSenha }),
   rotaDasCampanhas,
   rotaDaCampanha,
+  rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
   createRoute({ getParentRoute: () => raiz, path: "/creditos", component: Creditos }),

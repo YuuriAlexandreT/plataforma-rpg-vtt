@@ -15,9 +15,11 @@ export const esquemaDeEntrada = z.object({
   senha: z.string().min(1, "obrigatorio"),
 });
 
+const nome = z.string().trim().min(1, "obrigatorio").min(2, "nomeCurto");
+
 export const esquemaDeCadastro = z
   .object({
-    nome: z.string().trim().min(1, "obrigatorio").min(2, "nomeCurto"),
+    nome,
     email,
     senha: z.string().min(1, "obrigatorio").min(8, "senhaCurta"),
     confirmacao: z.string().min(1, "obrigatorio"),
@@ -28,6 +30,8 @@ export const esquemaDeCadastro = z
   });
 
 export const esquemaDeRecuperacao = z.object({ email });
+
+export const esquemaDoNome = z.object({ nome });
 
 /** Primeiro erro de cada campo, como chave de tradução. */
 export function errosPorCampo(

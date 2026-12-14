@@ -66,3 +66,35 @@
     outline-offset: 2px;
   }
 }
+
+/*
+ * Preferências de acessibilidade, ligadas pela tela de configurações
+ * (atributos no <html>) ou pelo sistema operacional.
+ */
+@layer base {
+  html[data-tamanho-do-texto="grande"] {
+    font-size: 112.5%;
+  }
+
+  html[data-tamanho-do-texto="muito-grande"] {
+    font-size: 125%;
+  }
+
+  html[data-reduzir-animacoes] *,
+  html[data-reduzir-animacoes] *::before,
+  html[data-reduzir-animacoes] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

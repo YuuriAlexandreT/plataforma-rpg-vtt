@@ -26,6 +26,7 @@ describe("todos os textos visíveis vêm do arquivo de tradução", () => {
     "/campanhas/farol-de-brumaclara",
     "/campanhas/campanha-que-nao-existe",
     "/em-breve/mesa",
+    "/configuracoes",
     "/catalogo",
     "/creditos",
     "/pagina-que-nao-existe",
