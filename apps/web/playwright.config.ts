@@ -36,7 +36,8 @@ export default defineConfig({
       name: "mesa",
       testMatch: /(mesa|editor)\.spec\.ts/,
       dependencies: ["chromium"],
-      fullyParallel: false,
+      // Um worker só: duas telas com WebGL por software ao mesmo tempo esgotam a CPU do CI.
+      workers: 1,
       use: {
         ...navegador,
         // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
