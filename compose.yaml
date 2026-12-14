@@ -1,0 +1,38 @@
+# Ambiente local. Veja a seção "Como rodar localmente" do README.
+services:
+  # Roda a verificação completa em uma máquina limpa, como no CI.
+  # O código é copiado sem node_modules, então nada do computador local interfere.
+  verificacao:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    environment:
+      CI: "true"
+      TURBO_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/fonte:ro
+    command:
+      - sh
+      - -c
+      - >
+        tar -C /fonte --exclude=node_modules --exclude=.turbo --exclude=coverage --exclude=dist -cf - . | tar -C /app -xf -
+        && corepack enable && pnpm install --frozen-lockfile && pnpm check
+
+  # Banco de dados para as próximas issues (API e persistência).
+  banco:
+    image: postgres:18-alpine
+    profiles: ["banco"]
+    environment:
+      POSTGRES_USER: vtt
+      POSTGRES_PASSWORD: vtt_local
+      POSTGRES_DB: vtt
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vtt -d vtt"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  dados_postgres:
