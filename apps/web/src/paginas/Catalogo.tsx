@@ -9,256 +9,249 @@ import {
   Painel,
   type GrupoDeMenu,
 } from "@vtt/ui";
+import type { TFunction } from "i18next";
 import { useId, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 /*
  * Catálogo dos componentes do tema. Serve para revisão visual,
  * para o teste de contraste (axe) e para a regressão de capturas de tela.
- * Os textos ainda estão fixos aqui; a issue #4 os move para o arquivo de tradução.
+ * Todos os textos vêm de src/i18n/pt-BR.json.
  */
 
 const cores = [
-  { nome: "Pedra", classe: "bg-pedra", uso: "Fundo do HUD" },
-  { nome: "Couro", classe: "bg-couro", uso: "Janelas e cartões" },
-  { nome: "Ouro", classe: "bg-ouro", uso: "Molduras e destaque" },
-  { nome: "Pergaminho", classe: "bg-pergaminho", uso: "Texto principal" },
-  { nome: "Vida", classe: "bg-vida", uso: "Pontos de vida e dano" },
-  { nome: "Magia", classe: "bg-magia", uso: "Espaços de magia e alcance" },
-  { nome: "Cura", classe: "bg-cura", uso: "Cura e sucesso" },
+  { chave: "pedra", classe: "bg-pedra" },
+  { chave: "couro", classe: "bg-couro" },
+  { chave: "ouro", classe: "bg-ouro" },
+  { chave: "pergaminho", classe: "bg-pergaminho" },
+  { chave: "vida", classe: "bg-vida" },
+  { chave: "magia", classe: "bg-magia" },
+  { chave: "cura", classe: "bg-cura" },
 ] as const;
 
 const raridades = [
-  { nome: "Comum", classe: "text-raridade-comum" },
-  { nome: "Incomum", classe: "text-raridade-incomum" },
-  { nome: "Raro", classe: "text-raridade-raro" },
-  { nome: "Muito raro", classe: "text-raridade-muito-raro" },
-  { nome: "Lendário", classe: "text-raridade-lendario" },
+  { chave: "comum", classe: "text-raridade-comum" },
+  { chave: "incomum", classe: "text-raridade-incomum" },
+  { chave: "raro", classe: "text-raridade-raro" },
+  { chave: "muitoRaro", classe: "text-raridade-muito-raro" },
+  { chave: "lendario", classe: "text-raridade-lendario" },
 ] as const;
 
 const variantes = ["primario", "secundario", "perigo", "fantasma"] as const;
-const nomesDasVariantes: Record<(typeof variantes)[number], string> = {
-  primario: "Primário",
-  secundario: "Secundário",
-  perigo: "Perigo",
-  fantasma: "Fantasma",
-};
 
-function gruposDeExemplo(registrar: (acao: string) => void): GrupoDeMenu[] {
+function gruposDeExemplo(t: TFunction, registrar: (acao: string) => void): GrupoDeMenu[] {
+  const item = (id: string, rotulo: string) => ({
+    id,
+    rotulo,
+    aoSelecionar: () => {
+      registrar(rotulo);
+    },
+  });
   return [
     {
       id: "acoes",
-      titulo: "Ações",
+      titulo: t("catalogo.menus.grupoAcoes"),
       itens: [
         {
-          id: "atacar",
-          rotulo: "Atacar com espada longa",
-          detalhe: "1 ação",
+          ...item("atacar", t("catalogo.menus.atacar")),
+          detalhe: t("catalogo.menus.umaAcao"),
           perigo: true,
-          aoSelecionar: () => {
-            registrar("Atacar com espada longa");
-          },
         },
         {
-          id: "misseis",
-          rotulo: "Mísseis Mágicos",
-          detalhe: "1 ação",
+          ...item("misseis", t("catalogo.menus.misseis")),
+          detalhe: t("catalogo.menus.umaAcao"),
           desabilitado: true,
-          motivo: "Sem espaços de magia de 1º nível",
-          aoSelecionar: () => {
-            registrar("Mísseis Mágicos");
-          },
+          motivo: t("catalogo.menus.semEspacos"),
         },
       ],
     },
-    {
-      id: "outros",
-      itens: [
-        {
-          id: "examinar",
-          rotulo: "Examinar",
-          aoSelecionar: () => {
-            registrar("Examinar");
-          },
-        },
-      ],
-    },
+    { id: "outros", itens: [item("examinar", t("catalogo.menus.examinar"))] },
   ];
 }
 
 export function Catalogo() {
+  const { t } = useTranslation();
   const [ultimaAcao, setUltimaAcao] = useState<string | null>(null);
-  const grupos = gruposDeExemplo(setUltimaAcao);
+  const grupos = gruposDeExemplo(t, setUltimaAcao);
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-8 p-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
-          Catálogo de componentes
+          {t("catalogo.titulo")}
         </h1>
-        <p className="text-pergaminho-suave">
-          Tema visual da plataforma. Página de revisão, sem dados de jogo.
-        </p>
+        <p className="text-pergaminho-suave">{t("catalogo.subtitulo")}</p>
       </header>
 
-      <Secao titulo="Cores">
+      <Secao titulo={t("catalogo.secoes.cores")}>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {cores.map((cor) => (
-            <li key={cor.nome} className="flex flex-col gap-1">
+            <li key={cor.chave} className="flex flex-col gap-1">
               <span
                 aria-hidden="true"
                 className={`h-14 rounded-sm border border-ouro-escuro ${cor.classe}`}
               />
-              <span className="font-semibold">{cor.nome}</span>
-              <span className="text-xs text-pergaminho-suave">{cor.uso}</span>
+              <span className="font-semibold">{t(`catalogo.cores.${cor.chave}.nome`)}</span>
+              <span className="text-xs text-pergaminho-suave">
+                {t(`catalogo.cores.${cor.chave}.uso`)}
+              </span>
             </li>
           ))}
         </ul>
-        <ul className="mt-4 flex flex-wrap gap-6" aria-label="Raridades">
+        <ul className="mt-4 flex flex-wrap gap-6" aria-label={t("catalogo.raridades.rotulo")}>
           {raridades.map((raridade) => (
-            <li key={raridade.nome} className={`font-titulo font-semibold ${raridade.classe}`}>
-              {raridade.nome}
+            <li key={raridade.chave} className={`font-titulo font-semibold ${raridade.classe}`}>
+              {t(`catalogo.raridades.${raridade.chave}`)}
             </li>
           ))}
         </ul>
       </Secao>
 
-      <Secao titulo="Tipografia">
+      <Secao titulo={t("catalogo.secoes.tipografia")}>
         <div className="flex flex-col gap-3">
-          <p className="font-titulo text-2xl text-ouro">Cinzel: títulos e nomes</p>
-          <p className="font-narrativa text-xl">
-            EB Garamond: a porta range e revela uma cripta coberta de poeira.
-          </p>
-          <p className="font-interface text-sm">Inter: menus, números e rótulos. 12 PV · CA 16</p>
+          <p className="font-titulo text-2xl text-ouro">{t("catalogo.tipografia.titulo")}</p>
+          <p className="font-narrativa text-xl">{t("catalogo.tipografia.narrativa")}</p>
+          <p className="font-interface text-sm">{t("catalogo.tipografia.interface")}</p>
         </div>
       </Secao>
 
-      <Secao titulo="Botões">
+      <Secao titulo={t("catalogo.secoes.botoes")}>
         <div className="flex flex-col gap-4">
           {variantes.map((variante) => (
             <div key={variante} className="flex flex-wrap items-center gap-3">
               <span className="w-28 text-sm text-pergaminho-suave">
-                {nomesDasVariantes[variante]}
+                {t(`catalogo.botoes.variantes.${variante}`)}
               </span>
-              <Botao variante={variante}>Normal</Botao>
+              <Botao variante={variante}>{t("catalogo.botoes.normal")}</Botao>
               <Botao variante={variante} disabled>
-                Desabilitado
+                {t("catalogo.botoes.desabilitado")}
               </Botao>
               <Botao variante={variante} carregando>
-                Carregando
+                {t("catalogo.botoes.carregando")}
               </Botao>
             </div>
           ))}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="w-28 text-sm text-pergaminho-suave">Tamanhos</span>
-            <Botao tamanho="pequeno">Pequeno</Botao>
-            <Botao tamanho="medio">Médio</Botao>
-            <Botao tamanho="grande">Grande</Botao>
+            <span className="w-28 text-sm text-pergaminho-suave">
+              {t("catalogo.botoes.tamanhos")}
+            </span>
+            <Botao tamanho="pequeno">{t("catalogo.botoes.pequeno")}</Botao>
+            <Botao tamanho="medio">{t("catalogo.botoes.medio")}</Botao>
+            <Botao tamanho="grande">{t("catalogo.botoes.grande")}</Botao>
           </div>
-          <p className="text-sm text-pergaminho-suave">
-            Para ver o estado de foco, navegue com a tecla Tab.
-          </p>
+          <p className="text-sm text-pergaminho-suave">{t("catalogo.botoes.dicaDeFoco")}</p>
         </div>
       </Secao>
 
-      <Secao titulo="Ícones">
-        <ul className="flex flex-wrap gap-3" aria-label="Ícones disponíveis">
-          {nomesDosIcones.map((nome) => (
-            <li key={nome}>
-              <Dica conteudo={nome}>
-                <span
-                  tabIndex={0}
-                  className="flex size-11 items-center justify-center rounded-sm border border-ouro-escuro bg-couro"
-                >
-                  <Icone nome={nome} rotulo={nome} className="size-7" />
-                </span>
-              </Dica>
-            </li>
-          ))}
+      <Secao titulo={t("catalogo.secoes.icones")}>
+        <ul className="flex flex-wrap gap-3" aria-label={t("catalogo.icones.rotulo")}>
+          {nomesDosIcones.map((nome) => {
+            const rotulo = t(`icones.${nome}`, { ns: "ui" });
+            return (
+              <li key={nome}>
+                <Dica conteudo={rotulo}>
+                  <span
+                    tabIndex={0}
+                    className="flex size-11 items-center justify-center rounded-sm border border-ouro-escuro bg-couro"
+                  >
+                    <Icone nome={nome} rotulo={rotulo} className="size-7" />
+                  </span>
+                </Dica>
+              </li>
+            );
+          })}
         </ul>
         <div className="flex flex-wrap items-center gap-3">
           <Botao variante="secundario">
             <Icone nome="atacar" categoria="ataque" />
-            Atacar
+            {t("catalogo.icones.atacar")}
           </Botao>
           <Botao variante="secundario">
             <Icone nome="magia" categoria="magia" />
-            Magias
+            {t("catalogo.icones.magias")}
           </Botao>
           <Botao variante="secundario">
             <Icone nome="pocao" categoria="item" />
-            Inventário
+            {t("catalogo.icones.inventario")}
           </Botao>
         </div>
       </Secao>
 
-      <Secao titulo="Dicas">
+      <Secao titulo={t("catalogo.secoes.dicas")}>
         <div className="flex flex-wrap items-center gap-3">
-          <Dica conteudo="Ataque corpo a corpo com a arma equipada.">
-            <Botao variante="secundario">Passe o mouse ou use Tab</Botao>
+          <Dica conteudo={t("catalogo.dicas.simplesConteudo")}>
+            <Botao variante="secundario">{t("catalogo.dicas.simples")}</Botao>
           </Dica>
           <Dica
             lado="right"
             conteudo={
               <span className="flex flex-col gap-1">
-                <span className="font-titulo text-ouro">Mísseis Mágicos</span>
-                <span>3 dardos de força, 1d4 + 1 de dano cada. Sempre acertam.</span>
+                <span className="font-titulo text-ouro">{t("catalogo.dicas.magiaNome")}</span>
+                <span>{t("catalogo.dicas.magiaDescricao")}</span>
               </span>
             }
           >
-            <Botao variante="secundario">Dica com título</Botao>
+            <Botao variante="secundario">{t("catalogo.dicas.comTitulo")}</Botao>
           </Dica>
         </div>
       </Secao>
 
-      <Secao titulo="Menus">
+      <Secao titulo={t("catalogo.secoes.menus")}>
         <div className="flex flex-wrap items-center gap-6">
-          <MenuDeAcoes grupos={grupos} rotulo="Ações para Goblin">
-            <Botao variante="perigo">Goblin (clique)</Botao>
+          <MenuDeAcoes grupos={grupos} rotulo={t("catalogo.menus.acoesGoblin")}>
+            <Botao variante="perigo">{t("catalogo.menus.goblin")}</Botao>
           </MenuDeAcoes>
-          <MenuContextual grupos={grupos} rotulo="Ações para Baú">
+          <MenuContextual grupos={grupos} rotulo={t("catalogo.menus.acoesBau")}>
             <div
               tabIndex={0}
               className="rounded-sm border border-dashed border-ouro-escuro px-6 py-4 text-sm text-pergaminho-suave"
             >
-              Baú (botão direito)
+              {t("catalogo.menus.bau")}
             </div>
           </MenuContextual>
           <p role="status" className="text-sm text-pergaminho-suave">
-            {ultimaAcao === null ? "Nenhuma ação escolhida." : `Ação escolhida: ${ultimaAcao}`}
+            {ultimaAcao === null
+              ? t("catalogo.menus.nenhumaAcao")
+              : t("catalogo.menus.acaoEscolhida", { acao: ultimaAcao })}
           </p>
         </div>
       </Secao>
 
-      <Secao titulo="Barras de vida">
+      <Secao titulo={t("catalogo.secoes.barrasDeVida")}>
         <div className="grid max-w-md gap-3">
-          <BarraDeVida atual={20} maximo={20} rotulo="Vida de Thorin (cheia)" />
-          <BarraDeVida atual={9} maximo={20} rotulo="Vida de Thorin (ferido)" />
-          <BarraDeVida atual={3} maximo={20} rotulo="Vida de Thorin (crítico)" />
+          <BarraDeVida atual={20} maximo={20} rotulo={t("catalogo.barras.cheia")} />
+          <BarraDeVida atual={9} maximo={20} rotulo={t("catalogo.barras.ferido")} />
+          <BarraDeVida atual={3} maximo={20} rotulo={t("catalogo.barras.critico")} />
           <BarraDeVida
             atual={14}
             maximo={20}
             temporarios={5}
-            rotulo="Vida de Thorin (com temporários)"
+            rotulo={t("catalogo.barras.temporarios")}
           />
-          <BarraDeVida atual={0} maximo={20} rotulo="Vida de Thorin (caído)" />
-          <BarraDeVida atual={6} maximo={30} rotulo="Vida do Ogro" ocultarNumeros />
-          <BarraDeVida atual={7} maximo={12} rotulo="Vida pequena" tamanho="pequeno" />
+          <BarraDeVida atual={0} maximo={20} rotulo={t("catalogo.barras.caido")} />
+          <BarraDeVida atual={6} maximo={30} rotulo={t("catalogo.barras.ogro")} ocultarNumeros />
+          <BarraDeVida
+            atual={7}
+            maximo={12}
+            rotulo={t("catalogo.barras.pequena")}
+            tamanho="pequeno"
+          />
         </div>
       </Secao>
 
-      <Secao titulo="Painéis">
+      <Secao titulo={t("catalogo.secoes.paineis")}>
         <div className="grid gap-6 md:grid-cols-3">
-          <Painel titulo="Couro">Janelas, cartões e menus usam a superfície de couro.</Painel>
-          <Painel titulo="Pergaminho" superficie="pergaminho">
-            <p>O diário e os textos narrativos usam pergaminho.</p>
+          <Painel titulo={t("catalogo.paineis.couro")}>{t("catalogo.paineis.couroTexto")}</Painel>
+          <Painel titulo={t("catalogo.paineis.pergaminho")} superficie="pergaminho">
+            <p>{t("catalogo.paineis.pergaminhoTexto")}</p>
             <Botao variante="secundario" tamanho="pequeno" className="mt-3">
-              Ler o diário
+              {t("catalogo.paineis.lerDiario")}
             </Botao>
           </Painel>
-          <Painel titulo="Erro" role="alert" className="border-vida-clara">
-            <p className="text-vida-clara">Não foi possível carregar a campanha.</p>
+          <Painel titulo={t("catalogo.paineis.erro")} role="alert" className="border-vida-clara">
+            <p className="text-vida-clara">{t("catalogo.paineis.erroTexto")}</p>
             <Botao variante="secundario" tamanho="pequeno" className="mt-3">
-              Tentar de novo
+              {t("catalogo.paineis.tentarDeNovo")}
             </Botao>
           </Painel>
         </div>

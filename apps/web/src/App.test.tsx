@@ -1,7 +1,7 @@
-import { act, render, screen } from "@testing-library/react";
-import { ProvedorDeDicas } from "@vtt/ui";
+import { act, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./App.tsx";
+import { renderizar } from "./teste/renderizar.tsx";
 
 function irPara(ancora: string) {
   act(() => {
@@ -15,12 +15,8 @@ afterEach(() => {
 });
 
 describe("App", () => {
-  it("abre no catálogo e troca para os créditos pela navegação", () => {
-    render(
-      <ProvedorDeDicas>
-        <App />
-      </ProvedorDeDicas>,
-    );
+  it("abre no catálogo e troca para os créditos pela navegação", async () => {
+    await renderizar(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Catálogo de componentes");
     expect(screen.getByRole("link", { name: "Catálogo" })).toHaveAttribute("aria-current", "page");
 

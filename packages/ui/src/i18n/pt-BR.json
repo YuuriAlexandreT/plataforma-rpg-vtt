@@ -1,0 +1,37 @@
+{
+  "barraDeVida": {
+    "valor": "{{atual}} / {{maximo}}",
+    "valorComTemporarios": "{{atual}} + {{temporarios}} / {{maximo}}",
+    "descricao": "{{atual}} de {{maximo}} pontos de vida, {{faixa}}",
+    "descricaoComTemporarios": "{{atual}} de {{maximo}} pontos de vida, mais {{temporarios}} temporários, {{faixa}}",
+    "faixa": {
+      "saudavel": "saudável",
+      "ferido": "ferido",
+      "critico": "em estado crítico",
+      "caido": "caído"
+    }
+  },
+  "icones": {
+    "arco": "Arco",
+    "arrombar": "Arrombar",
+    "atacar": "Atacar",
+    "bau": "Baú",
+    "caido": "Caído",
+    "curar": "Curar",
+    "dado": "Dado",
+    "descansar": "Descansar",
+    "disparada": "Disparada",
+    "escudo": "Escudo",
+    "espada": "Espada",
+    "esquivar": "Esquivar",
+    "examinar": "Examinar",
+    "furtividade": "Furtividade",
+    "interagir": "Interagir",
+    "livro-de-magias": "Livro de magias",
+    "magia": "Magia",
+    "mochila": "Mochila",
+    "mover": "Mover",
+    "pergaminho": "Pergaminho",
+    "pocao": "Poção"
+  }
+}

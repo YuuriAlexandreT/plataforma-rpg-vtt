@@ -22,6 +22,7 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | clsx | lukeed/clsx | Junta classes CSS | MIT | 2.1.1 / 03/12/2026 | Adotado | Baixo | Aviso MIT |
 | tailwind-merge | dcastil/tailwind-merge | Resolve conflitos entre classes do Tailwind | MIT | 3.7.3 / 08/12/2026 | Adotado | Baixo | Aviso MIT |
 | Fontsource (Cinzel, EB Garamond, Inter) | fontsource/fontsource | Fontes servidas pelo próprio projeto, sem CDN | Código MIT; fontes OFL-1.1 | 5.3.x / 14/12/2026 | Adotado | A OFL exige que a licença acompanhe as fontes: entra na página de créditos (próximo PR da issue #3) | Licença OFL |
+| i18next + react-i18next | i18next/i18next, i18next/react-i18next | Tradução da interface (issue #4) | MIT | 27.2.12 / 18.0.3, 13/12/2026 | Adotado | Baixo | Aviso MIT |
 | Motion | motiondivision/motion | Animação da interface | MIT | 15.0.2 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
 | XState | statelyai/xstate | Máquinas de estado | MIT | 5.33.5 | Avaliar | Curva de aprendizado | Aviso MIT |
 | honeycomb-grid | flauwekeul/honeycomb | Grade hexagonal | MIT | 4.1.5 / 19/02/2026 | Depois | Pouca atividade | Aviso MIT |
@@ -75,6 +76,17 @@ Opções comparadas em 14/12/2026:
 | react-icons (conjunto gi) | MIT no código; ícones CC BY 3.0 | Mesmo problema: não informa o autor de cada ícone |
 
 O `tools/icones` lê o SVG de cada ícone selecionado, tira o fundo preto, recusa SVGs com elementos que não sejam caminhos e grava `packages/ui/src/icones/gerados.ts` com o autor, a licença e o endereço de origem. Para adicionar ícones: incluir no `selecao.json`, clonar github.com/game-icons/icons e rodar `pnpm icones:gerar <pasta do clone>`.
+
+### Biblioteca de tradução (issue #4)
+
+Opções comparadas em 14/12/2026:
+
+| Opção | Licença | Situação | Avaliação |
+| --- | --- | --- | --- |
+| i18next + react-i18next | MIT | Ativos (13/12/2026), cerca de 10 mil estrelas | **Escolhido.** Não precisa de etapa de compilação, tipa as chaves a partir do JSON, tem plural, interpolação e o componente `Trans` para textos com links. Permite um pós-processador, usado no teste que acha textos fora da tradução |
+| Lingui | MIT | Ativo | Bom, mas exige macro e compilação dos catálogos no build |
+| react-intl (FormatJS) | BSD-3-Clause | Ativo | Mensagens ICU completas, porém mais verboso e sem tipagem das chaves sem ferramentas extras |
+| typesafe-i18n | MIT | Sem atividade recente | Não usar |
 
 ### Verificação de licenças (issue #2)
 
