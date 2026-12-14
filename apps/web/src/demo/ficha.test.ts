@@ -12,6 +12,19 @@ import {
   testeDeResistencia,
   vidaMaxima,
 } from "./ficha.ts";
+import { inventarioInicial, type ItemDemo } from "./inventario.ts";
+
+function item(nome: string): ItemDemo {
+  return {
+    id: nome,
+    nome,
+    icone: "manto",
+    raridade: "incomum",
+    tipo: "capa",
+    peso: 0,
+    descricao: "",
+  };
+}
 
 function personagemDeExemplo(id: string): PersonagemDemo {
   const personagem = useCampanhasDemo
@@ -58,30 +71,50 @@ describe("vida máxima", () => {
 });
 
 describe("classe de armadura", () => {
-  const com = (mudancas: Partial<PersonagemDemo>): PersonagemDemo => ({ ...thorin, ...mudancas });
+  // Um personagem novo usa o pacote inicial da classe.
+  const novo = (mudancas: Partial<PersonagemDemo>): PersonagemDemo => ({
+    ...thorin,
+    id: "novo",
+    ...mudancas,
+  });
+  const caDe = (personagem: PersonagemDemo) =>
+    classeDeArmadura(personagem, inventarioInicial(personagem).equipados);
 
   it("cota de malha não soma Destreza", () => {
-    expect(classeDeArmadura(thorin).total).toBe(16);
+    expect(caDe(thorin).total).toBe(16);
   });
 
   it("sem armadura é 10 + Destreza", () => {
-    expect(classeDeArmadura(lira).total).toBe(12);
-    expect(classeDeArmadura(com({ equipamento: "ouro" })).total).toBe(11);
+    expect(caDe(lira).total).toBe(12);
+    expect(caDe(novo({ equipamento: "ouro" })).total).toBe(11);
   });
 
   it("couro soma a Destreza inteira", () => {
-    const ladino = com({ idDaClasse: "ladino", atributos: { ...thorin.atributos, destreza: 18 } });
-    expect(classeDeArmadura(ladino).total).toBe(15);
+    const ladino = novo({ idDaClasse: "ladino", atributos: { ...thorin.atributos, destreza: 18 } });
+    expect(caDe(ladino).total).toBe(15);
   });
 
   it("camisão de malha soma até +2 de Destreza, e o escudo mais 2", () => {
-    const agil = com({ idDaClasse: "clerigo", atributos: { ...thorin.atributos, destreza: 18 } });
-    expect(classeDeArmadura(agil).total).toBe(17);
-    const desajeitado = com({
+    const agil = novo({ idDaClasse: "clerigo", atributos: { ...thorin.atributos, destreza: 18 } });
+    expect(caDe(agil).total).toBe(17);
+    const desajeitado = novo({
       idDaClasse: "clerigo",
       atributos: { ...thorin.atributos, destreza: 8 },
     });
-    expect(classeDeArmadura(desajeitado).total).toBe(14);
+    expect(caDe(desajeitado).total).toBe(14);
+  });
+
+  it("itens mágicos equipados somam e aparecem na conta", () => {
+    const equipados = {
+      ...inventarioInicial(thorin).equipados,
+      capa: { ...item("Manto de proteção"), ca: 1 },
+    };
+    const ca = classeDeArmadura(thorin, equipados);
+    expect(ca.total).toBe(17);
+    expect(ca.partes.at(-1)).toMatchObject({
+      chave: "itemMagico",
+      params: { nome: "Manto de proteção" },
+    });
   });
 });
 

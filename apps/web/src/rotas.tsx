@@ -25,6 +25,7 @@ import { Campanhas } from "./paginas/Campanhas.tsx";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 import { Ficha } from "./paginas/Ficha.tsx";
+import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
 import { CriadorDePersonagem } from "./paginas/CriadorDePersonagem.tsx";
@@ -61,7 +62,8 @@ function exigirSessao() {
 function TextoDeCarga({
   chave,
 }: {
-  chave: "campanhas.carregando" | "selecao.carregando" | "ficha.carregando";
+  chave:
+    "campanhas.carregando" | "selecao.carregando" | "ficha.carregando" | "inventario.carregando";
 }) {
   const { t } = useTranslation();
   return <Carregando mensagem={t(chave)} />;
@@ -117,19 +119,24 @@ interface DadosDaFicha {
   personagem: PersonagemDemo;
 }
 
+async function carregarPersonagem(params: {
+  id: string;
+  personagemId: string;
+}): Promise<DadosDaFicha> {
+  const campanha = await buscarCampanhaDemo(params.id);
+  const personagem = campanha?.personagens.find((item) => item.id === params.personagemId);
+  if (campanha === null || personagem === undefined) {
+    // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+    throw notFound();
+  }
+  return { campanha, personagem };
+}
+
 const rotaDaFicha = createRoute({
   getParentRoute: () => raiz,
   path: "/campanhas/$id/personagens/$personagemId",
   beforeLoad: exigirSessao,
-  loader: async ({ params }): Promise<DadosDaFicha> => {
-    const campanha = await buscarCampanhaDemo(params.id);
-    const personagem = campanha?.personagens.find((item) => item.id === params.personagemId);
-    if (campanha === null || personagem === undefined) {
-      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
-      throw notFound();
-    }
-    return { campanha, personagem };
-  },
+  loader: ({ params }) => carregarPersonagem(params),
   component: function TelaDaFicha(): ReactElement {
     // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
     const { campanha, personagem } = rotaDaFicha.useLoaderData({
@@ -138,6 +145,23 @@ const rotaDaFicha = createRoute({
     return <Ficha campanha={campanha} personagem={personagem} />;
   },
   pendingComponent: () => <TextoDeCarga chave="ficha.carregando" />,
+  notFoundComponent: PersonagemNaoEncontrado,
+  errorComponent: ErroDasCampanhas,
+});
+
+const rotaDoInventario = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/personagens/$personagemId/inventario",
+  beforeLoad: exigirSessao,
+  loader: ({ params }) => carregarPersonagem(params),
+  component: function TelaDoInventario(): ReactElement {
+    // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+    const { campanha, personagem } = rotaDoInventario.useLoaderData({
+      select: (dados: DadosDaFicha) => dados,
+    });
+    return <PaginaDoInventario campanha={campanha} personagem={personagem} />;
+  },
+  pendingComponent: () => <TextoDeCarga chave="inventario.carregando" />,
   notFoundComponent: PersonagemNaoEncontrado,
   errorComponent: ErroDasCampanhas,
 });
@@ -210,6 +234,7 @@ const arvore = raiz.addChildren([
   rotaDaCampanha,
   rotaDoCriador,
   rotaDaFicha,
+  rotaDoInventario,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
