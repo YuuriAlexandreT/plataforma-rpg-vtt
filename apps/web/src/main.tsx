@@ -1,3 +1,4 @@
+import { ProvedorDeDicas } from "@vtt/ui";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Catalogo } from "./paginas/Catalogo.tsx";
@@ -8,6 +9,8 @@ if (raiz === null) throw new Error("Elemento #raiz não encontrado em index.html
 
 createRoot(raiz).render(
   <StrictMode>
-    <Catalogo />
+    <ProvedorDeDicas>
+      <Catalogo />
+    </ProvedorDeDicas>
   </StrictMode>,
 );
