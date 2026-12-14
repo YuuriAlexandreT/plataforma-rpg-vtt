@@ -57,5 +57,10 @@
   { "nome": "goblin", "autor": "delapouite", "arquivo": "goblin-head" },
   { "nome": "lobo", "autor": "lorc", "arquivo": "wolf-head" },
   { "nome": "esqueleto", "autor": "skoll", "arquivo": "skeleton" },
-  { "nome": "aranha", "autor": "carl-olsen", "arquivo": "spider-face" }
+  { "nome": "aranha", "autor": "carl-olsen", "arquivo": "spider-face" },
+  { "nome": "selecionar", "autor": "lorc", "arquivo": "pointing" },
+  { "nome": "parede", "autor": "delapouite", "arquivo": "brick-wall" },
+  { "nome": "porta", "autor": "delapouite", "arquivo": "door" },
+  { "nome": "luz", "autor": "lorc", "arquivo": "candle-light" },
+  { "nome": "nevoa", "autor": "delapouite", "arquivo": "fog" }
 ]

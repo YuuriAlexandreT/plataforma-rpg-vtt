@@ -1,6 +1,12 @@
-import { icones, type NomeDoIcone } from "@vtt/ui";
-import { Application, Container, Graphics, GraphicsContext, Sprite, Text, Texture } from "pixi.js";
+import { Application, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { Viewport } from "pixi-viewport";
+import {
+  cores,
+  criarAplicacao,
+  esperarPrimeiroQuadro,
+  TAMANHO_DO_QUADRADO,
+  TexturasDeIcones,
+} from "./comum.ts";
 import type { CenaDemo, Quadrado, TokenDemo } from "../demo/mesa.ts";
 
 /*
@@ -9,23 +15,7 @@ import type { CenaDemo, Quadrado, TokenDemo } from "../demo/mesa.ts";
  * do mouse. Na Etapa 5 ganha paredes de verdade, visão e névoa.
  */
 
-export const TAMANHO_DO_QUADRADO = 64;
-/** Lado, em pixels, da textura de cada token (nítida até o zoom máximo). */
-const TAMANHO_DA_TEXTURA = 128;
-
-const cores = {
-  fundo: 0x0b0908,
-  chao: 0x2a231d,
-  chaoAlternado: 0x2e2620,
-  grade: 0x8a6d35,
-  parede: 0x5a4630,
-  grupo: 0x4c9a5b,
-  inimigo: 0xb23a3a,
-  ouro: 0xc9a45c,
-  ouroClaro: 0xe0c283,
-  magia: 0x4f7dd1,
-  pedra: 0x14110f,
-};
+export { TAMANHO_DO_QUADRADO } from "./comum.ts";
 
 export interface OpcoesDaMesa {
   aoClicarToken: (id: string) => void;
@@ -49,7 +39,7 @@ export class MotorDaMesa {
   private readonly camadaDosTokens = new Container();
   private readonly camadaDeEfeitos = new Container();
   private readonly tokens = new Map<string, DesenhoDoToken>();
-  private readonly texturasDosTokens = new Map<string, Texture>();
+  private readonly texturas: TexturasDeIcones;
   /** Um só anel dourado, que acompanha o token selecionado. */
   private readonly anel = new Graphics();
   private selecionado: string | null = null;
@@ -61,6 +51,7 @@ export class MotorDaMesa {
     private readonly opcoes: OpcoesDaMesa,
   ) {
     this.app = app;
+    this.texturas = new TexturasDeIcones(app.renderer);
     this.anel
       .circle(0, 0, TAMANHO_DO_QUADRADO * 0.5)
       .stroke({ width: 3, color: cores.ouroClaro, alpha: 0.9 });
@@ -141,29 +132,10 @@ export class MotorDaMesa {
     cena: CenaDemo,
     opcoes: OpcoesDaMesa,
   ): Promise<MotorDaMesa | null> {
-    const app = new Application();
-    try {
-      await app.init({
-        resizeTo: elemento,
-        background: cores.fundo,
-        antialias: true,
-        autoDensity: true,
-        resolution: Math.min(window.devicePixelRatio, 2),
-        preference: "webgl",
-      });
-    } catch {
-      return null;
-    }
-    app.canvas.setAttribute("aria-hidden", "true");
-    elemento.appendChild(app.canvas);
+    const app = await criarAplicacao(elemento);
+    if (app === null) return null;
     const motor = new MotorDaMesa(app, elemento, cena, opcoes);
-    // Espera o primeiro quadro, já no tamanho final, antes de anunciar a mesa pronta.
-    await new Promise<void>((resolver) => {
-      app.ticker.addOnce(() => {
-        resolver();
-      });
-    });
-    app.resize();
+    await esperarPrimeiroQuadro(app);
     motor.publicarPosicoes();
     elemento.dataset["pronta"] = "sim";
     return motor;
@@ -210,37 +182,6 @@ export class MotorDaMesa {
     return { x: Math.floor(x / TAMANHO_DO_QUADRADO), y: Math.floor(y / TAMANHO_DO_QUADRADO) };
   }
 
-  /**
-   * Cada aparência de token (ícone e lado) vira uma textura uma única vez: com
-   * centenas de tokens, desenhar sprites é muito mais leve do que redesenhar
-   * círculos e caminhos vetoriais a cada quadro.
-   */
-  private texturaDoToken(nome: NomeDoIcone, lado: TokenDemo["lado"]): Texture {
-    const chave = `${nome}|${lado}`;
-    const existente = this.texturasDosTokens.get(chave);
-    if (existente !== undefined) return existente;
-    const r = TAMANHO_DA_TEXTURA / 2;
-    const caminhos = icones[nome].caminhos.map((d) => `<path d="${d}" fill="#e0c283"/>`).join("");
-    const contexto = new GraphicsContext().svg(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${caminhos}</svg>`,
-    );
-    const desenho = new Container();
-    const base = new Graphics()
-      .circle(r, r, r - 4)
-      .fill(cores.pedra)
-      .stroke({ width: 7, color: lado === "grupo" ? cores.grupo : cores.inimigo });
-    const icone = new Graphics(contexto);
-    const ladoDoIcone = TAMANHO_DA_TEXTURA * 0.66;
-    icone.scale.set(ladoDoIcone / 512);
-    icone.position.set(r - ladoDoIcone / 2, r - ladoDoIcone / 2 - 2);
-    desenho.addChild(base, icone);
-    const textura = this.app.renderer.generateTexture({ target: desenho, antialias: true });
-    desenho.destroy({ children: true });
-    contexto.destroy();
-    this.texturasDosTokens.set(chave, textura);
-    return textura;
-  }
-
   /** Desenha os tokens novos, move os que andaram e atualiza a vida. */
   atualizarTokens(tokens: readonly TokenDemo[]): void {
     const q = TAMANHO_DO_QUADRADO;
@@ -274,7 +215,9 @@ export class MotorDaMesa {
   private criarToken(token: TokenDemo): DesenhoDoToken {
     const q = TAMANHO_DO_QUADRADO;
     const raiz = new Container();
-    const corpo = new Sprite(this.texturaDoToken(token.icone, token.lado));
+    const corpo = new Sprite(
+      this.texturas.token(token.icone, token.lado === "grupo" ? cores.grupo : cores.inimigo),
+    );
     corpo.anchor.set(0.5);
     corpo.width = q * 0.88;
     corpo.height = q * 0.88;
@@ -404,7 +347,7 @@ export class MotorDaMesa {
   }
 
   destruir(): void {
-    for (const textura of this.texturasDosTokens.values()) textura.destroy(true);
+    this.texturas.destruir();
     this.app.destroy(true, { children: true });
   }
 }

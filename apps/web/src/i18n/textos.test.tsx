@@ -37,6 +37,7 @@ describe("todos os textos visíveis vêm do arquivo de tradução", () => {
     "/campanhas/sombras-de-valdoria/personagens/lira/magias",
     "/campanhas/sombras-de-valdoria/personagens/thorin/magias",
     "/campanhas/sombras-de-valdoria/mesa/thorin",
+    "/campanhas/cripta-do-rei/editor",
     "/catalogo",
     "/creditos",
     "/pagina-que-nao-existe",

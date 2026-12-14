@@ -26,11 +26,18 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
         </header>
 
         {campanha.papel === "mestre" ? (
-          <Botao comoFilho className="self-start">
-            <Link to="/em-breve/$recurso" params={{ recurso: "painel" }}>
-              {t("selecao.abrirPainel")}
-            </Link>
-          </Botao>
+          <div className="flex flex-wrap gap-3">
+            <Botao comoFilho>
+              <Link to="/campanhas/$id/editor" params={{ id: campanha.id }}>
+                {t("selecao.abrirEditor")}
+              </Link>
+            </Botao>
+            <Botao comoFilho variante="secundario">
+              <Link to="/em-breve/$recurso" params={{ recurso: "painel" }}>
+                {t("selecao.abrirPainel")}
+              </Link>
+            </Botao>
+          </div>
         ) : (
           <>
             {campanha.personagens.length === 0 ? (
