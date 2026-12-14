@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { useTranslation } from "react-i18next";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
 
@@ -14,11 +15,16 @@ function assinar(aoMudar: () => void) {
 }
 
 export function App() {
+  const { t } = useTranslation();
   const ancora = useSyncExternalStore(assinar, () => window.location.hash);
   const pagina = ancora === "#/creditos" ? "creditos" : "catalogo";
+  const titulo = t("app.titulo");
+  useEffect(() => {
+    document.title = titulo;
+  }, [titulo]);
   return (
     <>
-      <nav aria-label="Páginas" className="border-b border-ouro-escuro/50 bg-couro">
+      <nav aria-label={t("app.navegacao")} className="border-b border-ouro-escuro/50 bg-couro">
         <ul className="mx-auto flex max-w-6xl gap-6 px-8 py-3 text-sm">
           <li>
             <a
@@ -26,7 +32,7 @@ export function App() {
               aria-current={pagina === "catalogo" ? "page" : undefined}
               className="text-pergaminho-suave hover:text-ouro-claro aria-[current=page]:text-ouro"
             >
-              Catálogo
+              {t("app.catalogo")}
             </a>
           </li>
           <li>
@@ -35,7 +41,7 @@ export function App() {
               aria-current={pagina === "creditos" ? "page" : undefined}
               className="text-pergaminho-suave hover:text-ouro-claro aria-[current=page]:text-ouro"
             >
-              Créditos e licenças
+              {t("app.creditos")}
             </a>
           </li>
         </ul>

@@ -76,6 +76,15 @@ e acesse o endereço que aparecer (normalmente http://localhost:5173).
 
 Outros comandos: `pnpm icones:gerar <pasta>` (importa ícones novos do game-icons, veja `docs/dependencias.md`), `pnpm lint`, `pnpm typecheck`, `pnpm format` (formata o código) e `pnpm licenses:check`.
 
+## Textos e tradução
+
+Nenhum texto da interface fica no código. Os textos ficam em:
+
+- `apps/web/src/i18n/pt-BR.json`: telas do app.
+- `packages/ui/src/i18n/pt-BR.json`: textos internos dos componentes, como a descrição das barras de vida e os nomes dos ícones.
+
+Um teste renderiza cada tela com todos os textos traduzidos marcados entre ⟦ ⟧ e falha se aparecer qualquer texto sem a marca. Dados que não são interface, como nomes de autores e textos de licença, ficam num elemento com `data-sem-traducao`.
+
 ## Arquitetura (resumo)
 
 - **Cliente:** React 19, Vite, PixiJS 8 com pixi-viewport, Zustand, Tailwind e Radix.

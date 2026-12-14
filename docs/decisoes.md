@@ -18,3 +18,5 @@
 | 14/12/2026 | O pacote `ui` é publicado como código-fonte TypeScript, sem etapa de build | O Vite compila junto com o app; menos configuração |
 | 14/12/2026 | Ícones do game-icons importados por um script próprio, com o autor de cada ícone | A licença CC BY 3.0 exige crédito por autor, e os pacotes prontos não trazem essa informação |
 | 14/12/2026 | Navegação por âncora (#/creditos) só até a issue #5 | O TanStack Router entra junto com as telas de verdade |
+| 14/12/2026 | Tradução com i18next: o app tem o namespace `web` e o pacote `ui` tem o namespace `ui` | Cada pacote mantém seus textos; o app junta os dois |
+| 14/12/2026 | Teste de i18n por marcação: em modo de verificação, todo texto traduzido aparece entre ⟦ ⟧ e o teste acusa qualquer texto visível ou atributo acessível sem a marca | Pega texto fixo de verdade, inclusive `aria-label`, sem depender de regra de lint |

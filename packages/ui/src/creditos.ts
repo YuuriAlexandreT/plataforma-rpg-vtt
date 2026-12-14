@@ -5,22 +5,17 @@ import { icones } from "./icones/gerados.ts";
 import type { DadosDoIcone } from "./icones/tipos.ts";
 
 export interface CreditoDeFonte {
-  nome: string;
-  uso: string;
+  /** O uso de cada fonte é descrito pelo app, no arquivo de tradução. */
+  nome: "Cinzel" | "EB Garamond" | "Inter";
   licenca: "OFL-1.1";
   /** Texto completo da licença, que a OFL exige que acompanhe as fontes. */
   textoDaLicenca: string;
 }
 
 export const creditosDeFontes: readonly CreditoDeFonte[] = [
-  { nome: "Cinzel", uso: "Títulos e nomes", licenca: "OFL-1.1", textoDaLicenca: licencaCinzel },
-  {
-    nome: "EB Garamond",
-    uso: "Textos narrativos",
-    licenca: "OFL-1.1",
-    textoDaLicenca: licencaGaramond,
-  },
-  { nome: "Inter", uso: "Menus e números", licenca: "OFL-1.1", textoDaLicenca: licencaInter },
+  { nome: "Cinzel", licenca: "OFL-1.1", textoDaLicenca: licencaCinzel },
+  { nome: "EB Garamond", licenca: "OFL-1.1", textoDaLicenca: licencaGaramond },
+  { nome: "Inter", licenca: "OFL-1.1", textoDaLicenca: licencaInter },
 ];
 
 export interface CreditoDeAutor {

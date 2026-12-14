@@ -1,4 +1,5 @@
 import { agruparIconesPorAutor, creditosDeFontes, Icone, Painel, type NomeDoIcone } from "@vtt/ui";
+import { Trans, useTranslation } from "react-i18next";
 
 /*
  * Créditos e licenças. Gerada a partir dos dados dos ícones e das fontes,
@@ -11,56 +12,69 @@ const enderecoDaLicenca = {
   "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
 } as const;
 
-const nomeDaLicenca = {
-  "CC-BY-3.0": "CC BY 3.0",
-  "CC0-1.0": "CC0 (domínio público)",
-} as const;
-
 /** O título da obra original, tirado do endereço: ".../lorc/crossed-swords.html" -> "crossed-swords". */
 function tituloOriginal(origem: string): string {
   return origem.slice(origem.lastIndexOf("/") + 1).replace(/\.html$/, "");
 }
 
+const classeDoLink = "text-ouro-claro underline";
+
+/*
+ * Nomes de autores, títulos originais e textos de licença são dados, não textos
+ * da interface: ficam marcados com data-sem-traducao para o teste de i18n.
+ */
 export function Creditos() {
+  const { t } = useTranslation();
   const autores = agruparIconesPorAutor();
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 p-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
-          Créditos e licenças
+          {t("creditos.titulo")}
         </h1>
-        <p className="text-pergaminho-suave">
-          Recursos gratuitos usados na plataforma e as licenças de cada um.
-        </p>
+        <p className="text-pergaminho-suave">{t("creditos.subtitulo")}</p>
       </header>
 
-      <Painel titulo="Ícones">
+      <Painel titulo={t("creditos.icones.titulo")}>
         <p className="mb-4">
-          Ícones de{" "}
-          <a className="text-ouro-claro underline" href="https://game-icons.net">
-            game-icons.net
-          </a>
-          , adaptados pela plataforma (fundo removido e cores trocadas pelas do tema).
+          <Trans
+            i18nKey="creditos.icones.introducao"
+            components={{
+              site: <a className={classeDoLink} href="https://game-icons.net" />,
+            }}
+          />
         </p>
         <ul className="flex flex-col gap-4">
           {autores.map((credito) => (
             <li key={`${credito.autor}-${credito.licenca}`} className="flex flex-col gap-2">
               <p>
-                Ícones feitos por{" "}
-                {credito.site === undefined ? (
-                  <strong>{credito.autor}</strong>
-                ) : (
-                  <a className="font-semibold text-ouro-claro underline" href={credito.site}>
-                    {credito.autor}
-                  </a>
-                )}
-                , licença{" "}
-                <a className="text-ouro-claro underline" href={enderecoDaLicenca[credito.licenca]}>
-                  {nomeDaLicenca[credito.licenca]}
-                </a>
-                :
+                <Trans
+                  i18nKey="creditos.icones.autor"
+                  values={{
+                    autor: credito.autor,
+                    licenca: t(`creditos.icones.licencas.${credito.licenca}`),
+                  }}
+                  components={{
+                    autor:
+                      credito.site === undefined ? (
+                        <strong data-sem-traducao />
+                      ) : (
+                        <a
+                          data-sem-traducao
+                          className="font-semibold text-ouro-claro underline"
+                          href={credito.site}
+                        />
+                      ),
+                    licenca: (
+                      <a className={classeDoLink} href={enderecoDaLicenca[credito.licenca]} />
+                    ),
+                  }}
+                />
               </p>
-              <ul className="flex flex-wrap gap-2" aria-label={`Ícones de ${credito.autor}`}>
+              <ul
+                className="flex flex-wrap gap-2"
+                aria-label={t("creditos.icones.listaDoAutor", { autor: credito.autor })}
+              >
                 {credito.icones.map((icone) => (
                   <li key={icone.nome}>
                     <a
@@ -68,7 +82,7 @@ export function Creditos() {
                       className="flex items-center gap-1.5 rounded-sm border border-ouro-escuro/60 px-2 py-1 text-sm hover:border-ouro"
                     >
                       <Icone nome={icone.nome as NomeDoIcone} />
-                      {tituloOriginal(icone.origem)}
+                      <span data-sem-traducao>{tituloOriginal(icone.origem)}</span>
                     </a>
                   </li>
                 ))}
@@ -78,18 +92,25 @@ export function Creditos() {
         </ul>
       </Painel>
 
-      <Painel titulo="Fontes">
+      <Painel titulo={t("creditos.fontes.titulo")}>
         <ul className="flex flex-col gap-3">
           {creditosDeFontes.map((fonte) => (
             <li key={fonte.nome}>
               <p>
-                <strong>{fonte.nome}</strong> ({fonte.uso}), SIL Open Font License 1.1.
+                <Trans
+                  i18nKey="creditos.fontes.fonte"
+                  values={{ nome: fonte.nome, uso: t(`creditos.fontes.usos.${fonte.nome}`) }}
+                  components={{ nome: <strong data-sem-traducao /> }}
+                />
               </p>
               <details className="mt-1">
                 <summary className="cursor-pointer text-sm text-ouro-claro">
-                  Ler a licença de {fonte.nome}
+                  {t("creditos.fontes.lerLicenca", { nome: fonte.nome })}
                 </summary>
-                <pre className="mt-2 max-h-64 overflow-auto rounded-sm bg-pedra p-3 text-xs whitespace-pre-wrap text-pergaminho-suave">
+                <pre
+                  data-sem-traducao
+                  className="mt-2 max-h-64 overflow-auto rounded-sm bg-pedra p-3 text-xs whitespace-pre-wrap text-pergaminho-suave"
+                >
                   {fonte.textoDaLicenca}
                 </pre>
               </details>
@@ -98,11 +119,8 @@ export function Creditos() {
         </ul>
       </Painel>
 
-      <Painel titulo="Código">
-        <p>
-          A plataforma é software livre sob a licença GNU AGPL 3.0. As bibliotecas usadas e as
-          licenças delas estão no inventário de dependências do repositório.
-        </p>
+      <Painel titulo={t("creditos.codigo.titulo")}>
+        <p>{t("creditos.codigo.texto")}</p>
       </Painel>
     </main>
   );

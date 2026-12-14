@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { NAMESPACE_UI } from "../i18n/recursos.ts";
 import { cn } from "../utilitarios.ts";
 
 export interface BarraDeVidaProps {
@@ -24,13 +26,6 @@ export function faixaDeVida(atual: number, maximo: number): FaixaDeVida {
   return "saudavel";
 }
 
-const nomeDaFaixa: Record<FaixaDeVida, string> = {
-  saudavel: "saudável",
-  ferido: "ferido",
-  critico: "em estado crítico",
-  caido: "caído",
-};
-
 const corDaFaixa: Record<FaixaDeVida, string> = {
   saudavel: "bg-cura",
   ferido: "bg-raridade-lendario",
@@ -51,6 +46,7 @@ export function BarraDeVida({
   ocultarNumeros = false,
   className,
 }: BarraDeVidaProps) {
+  const { t } = useTranslation(NAMESPACE_UI);
   const maximoSeguro = Math.max(0, Math.floor(maximo));
   const atualSeguro = limitar(Math.floor(atual), 0, maximoSeguro);
   const temporariosSeguros = Math.max(0, Math.floor(temporarios));
@@ -60,13 +56,22 @@ export function BarraDeVida({
   const larguraVida = (atualSeguro / escala) * 100;
   const larguraTemporarios = (temporariosSeguros / escala) * 100;
 
-  const textoTemporarios = temporariosSeguros > 0 ? ` + ${String(temporariosSeguros)}` : "";
-  const textoVisivel = `${String(atualSeguro)}${textoTemporarios} / ${String(maximoSeguro)}`;
-  const textoAcessivel = ocultarNumeros
-    ? nomeDaFaixa[faixa]
-    : `${String(atualSeguro)} de ${String(maximoSeguro)} pontos de vida${
-        temporariosSeguros > 0 ? `, mais ${String(temporariosSeguros)} temporários` : ""
-      }, ${nomeDaFaixa[faixa]}`;
+  const valores = {
+    atual: atualSeguro,
+    maximo: maximoSeguro,
+    temporarios: temporariosSeguros,
+    faixa: t(`barraDeVida.faixa.${faixa}`),
+  };
+  const comTemporarios = temporariosSeguros > 0;
+  const textoVisivel = comTemporarios
+    ? t("barraDeVida.valorComTemporarios", valores)
+    : t("barraDeVida.valor", valores);
+  let textoAcessivel = valores.faixa;
+  if (!ocultarNumeros) {
+    textoAcessivel = comTemporarios
+      ? t("barraDeVida.descricaoComTemporarios", valores)
+      : t("barraDeVida.descricao", valores);
+  }
 
   return (
     <div
