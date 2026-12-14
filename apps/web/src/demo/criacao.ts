@@ -1,6 +1,5 @@
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
-import type { PersonagemDemo } from "./campanhas.ts";
 
 /*
  * Opções da criação de personagem para o PROTÓTIPO. Os nomes vêm do SRD 5.2.1
@@ -463,27 +462,4 @@ export function buscarOpcao(
 ): OpcaoDeCriacao | undefined {
   const lista: readonly OpcaoDeCriacao[] = escolhaDoPasso[passo].opcoes;
   return lista.find((opcao) => opcao.id === id);
-}
-
-/**
- * Monta o personagem do protótipo a partir de um rascunho completo.
- * Vida no nível 1: máximo do dado de vida + modificador de Constituição.
- */
-export function montarPersonagem(rascunho: Rascunho, id: string): PersonagemDemo | null {
-  const raca = racas.find((item) => item.id === rascunho.raca);
-  const classe = classes.find((item) => item.id === rascunho.classe);
-  const constituicao = rascunho.atributos.constituicao;
-  if (!passos.every((passo) => passoCompleto(rascunho, passo))) return null;
-  if (raca === undefined || classe === undefined || constituicao === undefined) return null;
-  const vida = Math.max(1, dadoDeVida[classe.id] + modificador(constituicao));
-  return {
-    id,
-    nome: rascunho.nome.trim(),
-    raca: raca.nome,
-    classe: classe.nome,
-    nivel: 1,
-    vidaAtual: vida,
-    vidaMaxima: vida,
-    icone: classe.icone,
-  };
 }

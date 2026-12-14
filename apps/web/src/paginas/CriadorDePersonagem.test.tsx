@@ -205,10 +205,10 @@ describe("Criador de personagem, passos 4 a 7", () => {
     ).toBeInTheDocument();
     expect(roteador.state.location.pathname).toBe("/campanhas/farol-de-brumaclara");
     expect(screen.getByRole("heading", { name: "Brana Pedra-Funda" })).toBeInTheDocument();
-    // Guerreiro: d10 + modificador de Constituição (+2) = 12 PV no nível 1.
+    // Anão guerreiro: d10 + Constituição (+2) + Robustez anã (+1) = 13 PV no nível 1.
     expect(screen.getByRole("meter", { name: "Vida de Brana Pedra-Funda" })).toHaveAttribute(
       "aria-valuemax",
-      "12",
+      "13",
     );
     expect(useRascunho.getState().campanhaId).toBeNull();
   });

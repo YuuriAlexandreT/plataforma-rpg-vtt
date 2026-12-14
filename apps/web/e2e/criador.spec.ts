@@ -105,4 +105,11 @@ test("cria um personagem do começo ao fim e ele aparece na seleção", async ({
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escolha seu personagem");
   await expect(page.getByRole("heading", { name: "Pip Dedos-Leves" })).toBeVisible();
+
+  // A ficha usa as escolhas: couro + DES, e o talento Alerta do Criminoso na iniciativa.
+  await page.getByRole("link", { name: "Ver ficha de Pip Dedos-Leves" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pip Dedos-Leves");
+  await expect(page.getByRole("button", { name: "13 Classe de Armadura" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "+4 Iniciativa" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Furtividade DES +4, proficiente" })).toBeVisible();
 });

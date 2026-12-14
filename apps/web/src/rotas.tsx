@@ -11,7 +11,12 @@ import {
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
-import { buscarCampanhaDemo, listarCampanhasDemo, type CampanhaDemo } from "./demo/campanhas.ts";
+import {
+  buscarCampanhaDemo,
+  listarCampanhasDemo,
+  type CampanhaDemo,
+  type PersonagemDemo,
+} from "./demo/campanhas.ts";
 import { aplicarNoDocumento, useConfiguracoes } from "./demo/configuracoes.ts";
 import { passos, type Passo } from "./demo/criacao.ts";
 import { useSessao } from "./demo/sessao.ts";
@@ -19,6 +24,7 @@ import { Cadastro } from "./paginas/Cadastro.tsx";
 import { Campanhas } from "./paginas/Campanhas.tsx";
 import { Catalogo } from "./paginas/Catalogo.tsx";
 import { Creditos } from "./paginas/Creditos.tsx";
+import { Ficha } from "./paginas/Ficha.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
 import { CriadorDePersonagem } from "./paginas/CriadorDePersonagem.tsx";
@@ -52,7 +58,11 @@ function exigirSessao() {
   }
 }
 
-function TextoDeCarga({ chave }: { chave: "campanhas.carregando" | "selecao.carregando" }) {
+function TextoDeCarga({
+  chave,
+}: {
+  chave: "campanhas.carregando" | "selecao.carregando" | "ficha.carregando";
+}) {
   const { t } = useTranslation();
   return <Carregando mensagem={t(chave)} />;
 }
@@ -94,6 +104,41 @@ const rotaDaCampanha = createRoute({
   },
   pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
   notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
+function PersonagemNaoEncontrado() {
+  const { t } = useTranslation();
+  return <ErroDeCarga mensagem={t("ficha.naoEncontrado")} />;
+}
+
+interface DadosDaFicha {
+  campanha: CampanhaDemo;
+  personagem: PersonagemDemo;
+}
+
+const rotaDaFicha = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/personagens/$personagemId",
+  beforeLoad: exigirSessao,
+  loader: async ({ params }): Promise<DadosDaFicha> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    const personagem = campanha?.personagens.find((item) => item.id === params.personagemId);
+    if (campanha === null || personagem === undefined) {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return { campanha, personagem };
+  },
+  component: function TelaDaFicha(): ReactElement {
+    // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+    const { campanha, personagem } = rotaDaFicha.useLoaderData({
+      select: (dados: DadosDaFicha) => dados,
+    });
+    return <Ficha campanha={campanha} personagem={personagem} />;
+  },
+  pendingComponent: () => <TextoDeCarga chave="ficha.carregando" />,
+  notFoundComponent: PersonagemNaoEncontrado,
   errorComponent: ErroDasCampanhas,
 });
 
@@ -164,6 +209,7 @@ const arvore = raiz.addChildren([
   rotaDasCampanhas,
   rotaDaCampanha,
   rotaDoCriador,
+  rotaDaFicha,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
