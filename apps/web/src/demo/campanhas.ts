@@ -1,5 +1,12 @@
 import { create } from "zustand";
 import type { NomeDoIcone } from "@vtt/ui";
+import type {
+  Atributo,
+  EscolhaDeEquipamento,
+  IdDaClasse,
+  IdDaRaca,
+  IdDoAntecedente,
+} from "./criacao.ts";
 
 /*
  * Campanhas e personagens de DEMONSTRAÇÃO, só na memória do navegador.
@@ -17,6 +24,13 @@ export interface PersonagemDemo {
   vidaAtual: number;
   vidaMaxima: number;
   icone: NomeDoIcone;
+  idDaRaca: IdDaRaca;
+  idDaClasse: IdDaClasse;
+  idDoAntecedente: IdDoAntecedente;
+  atributos: Record<Atributo, number>;
+  /** Perícias escolhidas na classe; as do antecedente vêm dele. */
+  pericias: readonly string[];
+  equipamento: EscolhaDeEquipamento;
 }
 
 export interface CampanhaDemo {
@@ -53,6 +67,19 @@ const campanhasIniciais: CampanhaDemo[] = [
         vidaAtual: 24,
         vidaMaxima: 31,
         icone: "escudo",
+        idDaRaca: "anao",
+        idDaClasse: "guerreiro",
+        idDoAntecedente: "soldado",
+        atributos: {
+          forca: 15,
+          destreza: 13,
+          constituicao: 14,
+          inteligencia: 8,
+          sabedoria: 12,
+          carisma: 10,
+        },
+        pericias: ["Percepção", "Sobrevivência"],
+        equipamento: "pacote",
       },
       {
         id: "lira",
@@ -63,6 +90,19 @@ const campanhasIniciais: CampanhaDemo[] = [
         vidaAtual: 7,
         vidaMaxima: 7,
         icone: "livro-de-magias",
+        idDaRaca: "elfo",
+        idDaClasse: "mago",
+        idDoAntecedente: "sabio",
+        atributos: {
+          forca: 8,
+          destreza: 14,
+          constituicao: 13,
+          inteligencia: 15,
+          sabedoria: 12,
+          carisma: 10,
+        },
+        pericias: ["Investigação", "Medicina"],
+        equipamento: "pacote",
       },
     ],
   },

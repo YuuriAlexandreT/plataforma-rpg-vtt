@@ -9,7 +9,6 @@ import {
   buscarOpcao,
   ehPassoDeEscolha,
   escolhaDoPasso,
-  montarPersonagem,
   passoCompleto,
   passos,
   periciasDaClasse,
@@ -18,6 +17,7 @@ import {
   type Passo,
   type PassoDeEscolha,
 } from "../demo/criacao.ts";
+import { montarPersonagem } from "../demo/ficha.ts";
 import {
   formatarModificador,
   PassoDeAtributos,

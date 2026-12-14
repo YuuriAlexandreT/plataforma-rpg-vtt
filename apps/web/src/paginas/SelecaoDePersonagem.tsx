@@ -41,7 +41,7 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
               <ul aria-label={t("selecao.lista")} className="grid gap-5 md:grid-cols-2">
                 {campanha.personagens.map((personagem) => (
                   <li key={personagem.id}>
-                    <CartaoDePersonagem personagem={personagem} />
+                    <CartaoDePersonagem campanhaId={campanha.id} personagem={personagem} />
                   </li>
                 ))}
               </ul>
@@ -58,7 +58,13 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
   );
 }
 
-function CartaoDePersonagem({ personagem }: { personagem: PersonagemDemo }) {
+function CartaoDePersonagem({
+  campanhaId,
+  personagem,
+}: {
+  campanhaId: string;
+  personagem: PersonagemDemo;
+}) {
   const { t } = useTranslation();
   return (
     <article className="flex gap-4 rounded-sm border border-ouro-escuro bg-couro p-4 shadow-[0_8px_24px_rgb(0_0_0/0.45)] hover:border-ouro">
@@ -85,15 +91,26 @@ function CartaoDePersonagem({ personagem }: { personagem: PersonagemDemo }) {
           rotulo={t("selecao.vida", { nome: personagem.nome })}
           tamanho="pequeno"
         />
-        <Botao comoFilho className="mt-1 self-start" tamanho="pequeno">
-          <Link
-            to="/em-breve/$recurso"
-            params={{ recurso: "mesa" }}
-            aria-label={t("selecao.jogar", { nome: personagem.nome })}
-          >
-            {t("selecao.jogarCurto")}
-          </Link>
-        </Botao>
+        <div className="mt-1 flex flex-wrap gap-2">
+          <Botao comoFilho tamanho="pequeno">
+            <Link
+              to="/em-breve/$recurso"
+              params={{ recurso: "mesa" }}
+              aria-label={t("selecao.jogar", { nome: personagem.nome })}
+            >
+              {t("selecao.jogarCurto")}
+            </Link>
+          </Botao>
+          <Botao comoFilho tamanho="pequeno" variante="secundario">
+            <Link
+              to="/campanhas/$id/personagens/$personagemId"
+              params={{ id: campanhaId, personagemId: personagem.id }}
+              aria-label={t("selecao.verFicha", { nome: personagem.nome })}
+            >
+              {t("selecao.verFichaCurto")}
+            </Link>
+          </Botao>
+        </div>
       </div>
     </article>
   );

@@ -29,6 +29,8 @@ describe("todos os textos visíveis vêm do arquivo de tradução", () => {
     "/configuracoes",
     "/campanhas/farol-de-brumaclara/novo-personagem",
     "/campanhas/farol-de-brumaclara/novo-personagem?passo=atributos",
+    "/campanhas/sombras-de-valdoria/personagens/thorin",
+    "/campanhas/sombras-de-valdoria/personagens/lira",
     "/catalogo",
     "/creditos",
     "/pagina-que-nao-existe",

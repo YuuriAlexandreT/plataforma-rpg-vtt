@@ -254,7 +254,9 @@
     "semPersonagem": "Você ainda não tem personagem nesta campanha.",
     "mestre": "Você é o Mestre desta campanha.",
     "abrirPainel": "Abrir o painel do Mestre",
-    "nivel": "nível {{nivel}}"
+    "nivel": "nível {{nivel}}",
+    "verFicha": "Ver ficha de {{nome}}",
+    "verFichaCurto": "Ver ficha"
   },
   "emBreve": {
     "titulo": "Em breve",
@@ -373,6 +375,60 @@
       "aparenciaAjuda": "Opcional. Cabelos, olhos, roupas, cicatrizes…",
       "historia": "História",
       "historiaAjuda": "Opcional. De onde vem e o que busca."
+    }
+  },
+  "ficha": {
+    "carregando": "Carregando ficha…",
+    "naoEncontrado": "Personagem não encontrado.",
+    "voltar": "Voltar à campanha",
+    "demo": "Dados de exemplo: os números seguem o SRD de forma simplificada, com o equipamento inicial da classe. As regras de verdade chegam na Etapa 4.",
+    "nivel": "nível {{nivel}}",
+    "antecedente": "Antecedente: {{nome}}",
+    "vida": "Vida de {{nome}}",
+    "resumo": "Resumo de combate",
+    "metros": "m",
+    "destaques": {
+      "ca": "Classe de Armadura",
+      "vidaMaxima": "Vida máxima",
+      "iniciativa": "Iniciativa",
+      "deslocamento": "Deslocamento",
+      "proficiencia": "Bônus de proficiência",
+      "percepcaoPassiva": "Percepção passiva"
+    },
+    "atributos": "Atributos",
+    "explicacaoDoAtributo": "Valor {{valor}}. O modificador é (valor − 10) ÷ 2, arredondado para baixo: {{modificador}}.",
+    "resistencias": "Testes de resistência",
+    "pericias": "Perícias",
+    "tracos": "Traços e talentos",
+    "talento": "Talento de origem",
+    "total": "Total",
+    "partes": {
+      "semArmadura": "Sem armadura",
+      "armadura": "{{nome}}",
+      "destreza": "Destreza",
+      "destrezaLimitada": "Destreza (até +{{maximo}} com esta armadura)",
+      "escudo": "Escudo",
+      "atributo": "{{nome}}",
+      "proficienciaDaClasse": "Proficiência ({{classe}})",
+      "proficienciaDoAntecedente": "Proficiência ({{antecedente}})",
+      "talentoAlerta": "Talento Alerta",
+      "base": "Base",
+      "dadoNoNivel1": "Nível 1: máximo do d{{dado}}",
+      "mediaDosNiveis": "Níveis 2 a {{nivel}}: {{media}} por nível",
+      "constituicao_one": "Constituição (1 nível)",
+      "constituicao_other": "Constituição × {{count}} níveis",
+      "robustezAna_one": "Robustez anã (1 nível)",
+      "robustezAna_other": "Robustez anã × {{count}} níveis",
+      "proficienciaPorNivel": "Nível {{nivel}}",
+      "deslocamentoDaRaca": "{{raca}}"
+    },
+    "rotulos": {
+      "destaque": "{{valor}} {{rotulo}}",
+      "atributo": "{{sigla}} {{modificador}} {{valor}}: {{nome}} {{valor}}, modificador {{modificador}}",
+      "linha": "{{nome}} {{valor}}",
+      "linhaProficiente": "{{nome}} {{valor}}, proficiente",
+      "pericia": "{{nome}} {{atributo}} {{valor}}",
+      "periciaProficiente": "{{nome}} {{atributo}} {{valor}}, proficiente"
     }
   }
 }
