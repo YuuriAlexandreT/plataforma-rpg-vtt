@@ -21,3 +21,11 @@ for (const [alvo, nome, valor] of apisAusentes) {
 afterEach(() => {
   cleanup();
 });
+
+// As contas de demonstração respondem na hora nos testes, e cada teste começa sem sessão.
+const { definirAtrasoDaDemo } = await import("./demo/contas.ts");
+const { useSessao } = await import("./demo/sessao.ts");
+definirAtrasoDaDemo(0);
+afterEach(() => {
+  useSessao.getState().sair();
+});

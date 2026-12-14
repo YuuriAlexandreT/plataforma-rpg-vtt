@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/catalogo");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catálogo de componentes");
   await page.evaluate(() => document.fonts.ready);
 });
@@ -90,7 +90,7 @@ test("o menu contextual abre com o botão direito e com o teclado", async ({ pag
 });
 
 test("a página de créditos passa no axe e tem captura de referência", async ({ page }) => {
-  await page.getByRole("link", { name: "Créditos e licenças" }).click();
+  await page.goto("/creditos");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Créditos e licenças");
   const resultado = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

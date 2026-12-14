@@ -1,12 +1,11 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { renderizar } from "../teste/renderizar.tsx";
+import { renderizarRota } from "../teste/renderizar.tsx";
 import { describe, expect, it } from "vitest";
-import { Catalogo } from "./Catalogo.tsx";
 
 describe("Catálogo de componentes", () => {
   it("mostra todas as seções do tema", async () => {
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     expect(
       screen.getByRole("heading", { level: 1, name: "Catálogo de componentes" }),
     ).toBeInTheDocument();
@@ -25,7 +24,7 @@ describe("Catálogo de componentes", () => {
   });
 
   it("mostra os botões nos estados normal, desabilitado e carregando", async () => {
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     const botoes = within(screen.getByRole("region", { name: "Botões" }));
     expect(botoes.getAllByRole("button", { name: "Normal" })).toHaveLength(4);
     for (const botao of botoes.getAllByRole("button", { name: "Desabilitado" })) {
@@ -37,12 +36,12 @@ describe("Catálogo de componentes", () => {
   });
 
   it("mostra o estado de erro como alerta", async () => {
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível carregar a campanha.");
   });
 
   it("lista as cinco raridades", async () => {
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     expect(
       within(screen.getByRole("list", { name: "Raridades" })).getAllByRole("listitem"),
     ).toHaveLength(5);
@@ -50,7 +49,7 @@ describe("Catálogo de componentes", () => {
 
   it("o menu de ações registra a ação escolhida", async () => {
     const usuario = userEvent.setup();
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     expect(screen.getByRole("status")).toHaveTextContent("Nenhuma ação escolhida.");
     await usuario.click(screen.getByRole("button", { name: "Goblin (clique)" }));
     await usuario.click(await screen.findByRole("menuitem", { name: /Atacar com espada longa/ }));
@@ -58,7 +57,7 @@ describe("Catálogo de componentes", () => {
   });
 
   it("mostra as barras de vida em todas as faixas", async () => {
-    await renderizar(<Catalogo />);
+    await renderizarRota("/catalogo");
     const barras = within(screen.getByRole("region", { name: "Barras de vida" })).getAllByRole(
       "meter",
     );

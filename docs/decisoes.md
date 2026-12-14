@@ -20,3 +20,5 @@
 | 14/12/2026 | Navegação por âncora (#/creditos) só até a issue #5 | O TanStack Router entra junto com as telas de verdade |
 | 14/12/2026 | Tradução com i18next: o app tem o namespace `web` e o pacote `ui` tem o namespace `ui` | Cada pacote mantém seus textos; o app junta os dois |
 | 14/12/2026 | Teste de i18n por marcação: em modo de verificação, todo texto traduzido aparece entre ⟦ ⟧ e o teste acusa qualquer texto visível ou atributo acessível sem a marca | Pega texto fixo de verdade, inclusive `aria-label`, sem depender de regra de lint |
+| 14/12/2026 | Contas do protótipo são simuladas no navegador (`apps/web/src/demo`), com a senha `demo1234` | A autenticação de verdade é da Etapa 3; o protótipo precisa mostrar carregamento e erro |
+| 14/12/2026 | Mensagens de validação são chaves de tradução dentro dos esquemas Zod | Mantém a regra de nenhum texto fixo no código |

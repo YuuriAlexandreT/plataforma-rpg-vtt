@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { agruparIconesPorAutor, creditosDeFontes, Icone, Painel, type NomeDoIcone } from "@vtt/ui";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -28,6 +29,12 @@ export function Creditos() {
   const autores = agruparIconesPorAutor();
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 p-8">
+      <Link
+        to="/"
+        className="self-start text-sm text-pergaminho-suave underline hover:text-ouro-claro"
+      >
+        {t("app.voltar")}
+      </Link>
       <header className="flex flex-col gap-2">
         <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
           {t("creditos.titulo")}

@@ -1,8 +1,6 @@
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { App } from "../App.tsx";
-import { Catalogo } from "../paginas/Catalogo.tsx";
-import { Creditos } from "../paginas/Creditos.tsx";
-import { renderizar } from "../teste/renderizar.tsx";
+import { renderizar, renderizarRota } from "../teste/renderizar.tsx";
 import { removerMarcados, textosSemTraducao } from "../teste/textos.ts";
 import ptBR from "./pt-BR.json";
 
@@ -13,16 +11,22 @@ import ptBR from "./pt-BR.json";
  */
 describe("todos os textos visíveis vêm do arquivo de tradução", () => {
   it.each([
-    ["Catálogo", <Catalogo key="catalogo" />],
-    ["Créditos", <Creditos key="creditos" />],
-    ["Navegação", <App key="app" />],
-  ])("%s", async (_nome, pagina) => {
-    const { container } = await renderizar(pagina, { marcarTextos: true });
+    "/",
+    "/entrar",
+    "/cadastro",
+    "/recuperar-senha",
+    "/campanhas",
+    "/catalogo",
+    "/creditos",
+    "/pagina-que-nao-existe",
+  ])("%s", async (caminho) => {
+    const { container } = await renderizarRota(caminho, { marcarTextos: true });
+    await screen.findByRole("heading", { level: 1 });
     expect(textosSemTraducao(container)).toEqual([]);
   });
 
   it("o título da aba do navegador também", async () => {
-    await renderizar(<App />, { marcarTextos: true });
+    await renderizarRota("/", { marcarTextos: true });
     expect(removerMarcados(document.title)).toBe("");
   });
 });
@@ -37,8 +41,7 @@ describe("o próprio verificador", () => {
       </div>,
       { marcarTextos: true },
     );
-    const problemas = textosSemTraducao(container);
-    expect(problemas).toEqual([
+    expect(textosSemTraducao(container)).toEqual([
       'texto "Textofixo" em <p>',
       'texto "x" em <button>',
       'aria-label="Fechar" em <button>',

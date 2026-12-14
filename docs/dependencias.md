@@ -13,8 +13,8 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | @pixi/sound | pixijs/sound | Áudio | MIT | 6.2.0 / 11/12/2026 | Depois (Etapa 12) | Baixo | Aviso MIT |
 | React | facebook/react | Interface | MIT | 19.3.1 | Adotado | Baixo | Aviso MIT |
 | Vite | vitejs/vite | Build | MIT | 8.4.3 / 14/12/2026 | Adotado (com @vitejs/plugin-react 6.3.1, MIT) | Baixo | — |
-| TanStack Router | TanStack/router | Rotas | MIT | 1.171.0 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
-| Zustand | pmndrs/zustand | Estado do cliente | MIT | 5.1.0 / 07/12/2026 | Adotar | Baixo | Aviso MIT |
+| TanStack Router | TanStack/router | Rotas | MIT | 1.171.0 / 14/12/2026 | Adotado (rotas em código, sem o plugin de geração de arquivos) | Baixo | Aviso MIT |
+| Zustand | pmndrs/zustand | Estado do cliente | MIT | 5.1.0 / 07/12/2026 | Adotado | Baixo | Aviso MIT |
 | Tailwind CSS | tailwindlabs/tailwindcss | Estilos | MIT | 4.3.5 / 09/12/2026 | Adotado (com @tailwindcss/vite) | Baixo | — |
 | Radix Primitives | radix-ui/primitives | Menus, diálogos e tooltips acessíveis | MIT | pacote `radix-ui` 1.8.4 / 13/12/2026 | Adotado | Baixo | Aviso MIT |
 | shadcn/ui | shadcn-ui/ui | Componentes copiados para o projeto | MIT | 10/12/2026 | Adotar | Precisa de retematização | Aviso MIT |
@@ -33,7 +33,7 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | Fastify | fastify/fastify | Servidor HTTP | MIT | 5.12.9 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
 | Prisma ORM | prisma/orm | Acesso ao banco e migrações | Apache-2.0 | 7.10.1 (8.0 em RC) | Adotar 7.x | Não usar a RC | Aviso Apache |
 | Better Auth | better-auth/better-auth | Autenticação | MIT | 1.7.30 / 14/12/2026 | Adotar | Biblioteca jovem | Aviso MIT |
-| Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
+| Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotado (formulários do cliente) | Baixo | Aviso MIT |
 | Yjs | yjs/yjs | Edição colaborativa | MIT | 13.6.33 / 14/12/2026 | Depois (Etapa 11) | Baixo | Aviso MIT |
 | BullMQ | taskforcesh/bullmq | Filas | MIT | 6.7.14 | Depois | Exige Redis | Aviso MIT |
 | Pino | pinojs/pino | Logs | MIT | 10.4.0 | Adotar | Baixo | Aviso MIT |
