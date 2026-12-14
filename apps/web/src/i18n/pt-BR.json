@@ -148,7 +148,7 @@
     },
     "srd": {
       "titulo": "Regras de D&D",
-      "texto": "Os nomes de espécies, classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast."
+      "texto": "Os nomes de raças (chamadas de espécies no SRD), classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast."
     },
     "codigo": {
       "titulo": "Código",
@@ -303,7 +303,7 @@
     "passoConcluido": "{{passo}} (concluído)",
     "passoAtual": "Passo {{numero}} de {{total}}",
     "passos": {
-      "especie": "Espécie",
+      "raca": "Raça",
       "classe": "Classe",
       "antecedente": "Antecedente",
       "atributos": "Atributos",
@@ -312,7 +312,7 @@
       "historia": "Aparência e história"
     },
     "titulos": {
-      "especie": "Escolha a espécie",
+      "raca": "Escolha a raça",
       "classe": "Escolha a classe",
       "antecedente": "Escolha o antecedente",
       "atributos": "Distribua os atributos",
@@ -321,12 +321,12 @@
       "historia": "Aparência e história"
     },
     "grupos": {
-      "especie": "Espécies",
+      "raca": "Raças",
       "classe": "Classes",
       "antecedente": "Antecedentes"
     },
     "faltaEscolha": {
-      "especie": "Escolha uma espécie para continuar.",
+      "raca": "Escolha uma raça para continuar.",
       "classe": "Escolha uma classe para continuar.",
       "antecedente": "Escolha um antecedente para continuar."
     },

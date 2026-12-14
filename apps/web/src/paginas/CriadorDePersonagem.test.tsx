@@ -25,20 +25,18 @@ describe("Criador de personagem", () => {
     ).toBeInTheDocument();
     expect(roteador.state.location.pathname).toBe(CRIADOR);
     expect(screen.getByText("Passo 1 de 7")).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Escolha a espécie" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Escolha a raça" })).toBeInTheDocument();
     expect(screen.getByText(/Dados de exemplo/)).toBeInTheDocument();
     const passos = within(screen.getByRole("navigation", { name: "Passos da criação" }));
     expect(passos.getAllByRole("link")).toHaveLength(7);
-    expect(passos.getByRole("link", { name: "Espécie" })).toHaveAttribute("aria-current", "page");
+    expect(passos.getByRole("link", { name: "Raça" })).toHaveAttribute("aria-current", "page");
   });
 
   it("não avança sem escolha e explica o que falta", async () => {
     const usuario = userEvent.setup();
     await renderizarRota(CRIADOR);
     await usuario.click(await screen.findByRole("button", { name: "Próximo" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Escolha uma espécie para continuar.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Escolha uma raça para continuar.");
     expect(screen.getByText("Passo 1 de 7")).toBeInTheDocument();
   });
 
@@ -53,7 +51,7 @@ describe("Criador de personagem", () => {
     expect(within(previa()).getByText("Resiliência anã")).toBeInTheDocument();
   });
 
-  it("percorre espécie, classe e antecedente e guarda as escolhas ao voltar", async () => {
+  it("percorre raça, classe e antecedente e guarda as escolhas ao voltar", async () => {
     const usuario = userEvent.setup();
     const { roteador } = await renderizarRota(CRIADOR);
     await usuario.click(await screen.findByRole("radio", { name: "Elfo" }));
@@ -66,7 +64,7 @@ describe("Criador de personagem", () => {
     await usuario.click(await screen.findByRole("radio", { name: "Sábio" }));
 
     const passos = within(screen.getByRole("navigation", { name: "Passos da criação" }));
-    expect(passos.getByRole("link", { name: "Espécie (concluído)" })).toBeInTheDocument();
+    expect(passos.getByRole("link", { name: "Raça (concluído)" })).toBeInTheDocument();
     expect(passos.getByRole("link", { name: "Antecedente (concluído)" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -77,7 +75,7 @@ describe("Criador de personagem", () => {
     expect(within(previa()).getByText("Elfo")).toBeInTheDocument();
     expect(within(previa()).getByText("Sábio")).toBeInTheDocument();
     expect(useRascunho.getState()).toMatchObject({
-      especie: "elfo",
+      raca: "elfo",
       classe: "mago",
       antecedente: "sabio",
     });

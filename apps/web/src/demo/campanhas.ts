@@ -11,7 +11,7 @@ export type Papel = "mestre" | "jogador";
 export interface PersonagemDemo {
   id: string;
   nome: string;
-  especie: string;
+  raca: string;
   classe: string;
   nivel: number;
   vidaAtual: number;
@@ -47,7 +47,7 @@ const campanhasIniciais: CampanhaDemo[] = [
       {
         id: "thorin",
         nome: "Thorin Martelo-Rubro",
-        especie: "Anão",
+        raca: "Anão",
         classe: "Guerreiro",
         nivel: 3,
         vidaAtual: 24,
@@ -57,7 +57,7 @@ const campanhasIniciais: CampanhaDemo[] = [
       {
         id: "lira",
         nome: "Lira Folha-de-Prata",
-        especie: "Elfa",
+        raca: "Elfa",
         classe: "Maga",
         nivel: 1,
         vidaAtual: 7,

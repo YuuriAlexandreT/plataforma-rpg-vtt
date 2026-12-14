@@ -29,7 +29,7 @@ test("percorre os três primeiros passos com o mouse, com captura de cada um", a
   await page.getByRole("radio", { name: "Anão" }).click();
   await expect(page.getByRole("heading", { name: "O que muda com Anão" })).toBeVisible();
   await semViolacoes(page);
-  await expect(page).toHaveScreenshot("criador-especie.png");
+  await expect(page).toHaveScreenshot("criador-raca.png");
 
   await page.getByRole("button", { name: "Próximo" }).click();
   await page.getByRole("radio", { name: "Guerreiro" }).click();

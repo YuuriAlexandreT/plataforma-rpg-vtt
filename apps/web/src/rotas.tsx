@@ -132,7 +132,7 @@ const rotaDoCriador = createRoute({
   getParentRoute: () => raiz,
   path: "/campanhas/$id/novo-personagem",
   validateSearch: (busca: Record<string, unknown>): { passo: Passo } => ({
-    passo: ehPasso(busca["passo"]) ? busca["passo"] : "especie",
+    passo: ehPasso(busca["passo"]) ? busca["passo"] : "raca",
   }),
   beforeLoad: exigirSessao,
   loader: async ({ params }): Promise<CampanhaDemo> => {

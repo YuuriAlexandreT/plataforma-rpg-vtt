@@ -240,9 +240,9 @@ function Previa() {
     passo,
     opcao: buscarOpcao(passo, rascunho[escolhaDoPasso[passo].campo]),
   }));
-  const especie = escolhas[0]?.opcao;
+  const raca = escolhas[0]?.opcao;
   const classe = escolhas[1]?.opcao;
-  const retrato = classe?.icone ?? especie?.icone ?? "humano";
+  const retrato = classe?.icone ?? raca?.icone ?? "humano";
   const tracos = escolhas.flatMap(({ opcao }) =>
     (opcao?.tracos ?? [])
       .filter((traco) => traco.detalhe !== true)

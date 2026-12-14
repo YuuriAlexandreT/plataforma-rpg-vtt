@@ -20,7 +20,7 @@ export interface OpcaoDeCriacao<V extends string = string> {
   tracos: readonly { nome: string; descricao: string; detalhe?: true }[];
 }
 
-export const especies = [
+export const racas = [
   {
     id: "anao",
     nome: "Anão",
@@ -215,13 +215,13 @@ export const antecedentes = [
   },
 ] as const satisfies readonly OpcaoDeCriacao[];
 
-export type IdDaEspecie = (typeof especies)[number]["id"];
+export type IdDaRaca = (typeof racas)[number]["id"];
 export type IdDaClasse = (typeof classes)[number]["id"];
 export type IdDoAntecedente = (typeof antecedentes)[number]["id"];
 
 /** Os 7 passos do assistente, na ordem. */
 export const passos = [
-  "especie",
+  "raca",
   "classe",
   "antecedente",
   "atributos",
@@ -233,7 +233,7 @@ export type Passo = (typeof passos)[number];
 
 export interface Rascunho {
   campanhaId: string | null;
-  especie?: IdDaEspecie | undefined;
+  raca?: IdDaRaca | undefined;
   classe?: IdDaClasse | undefined;
   antecedente?: IdDoAntecedente | undefined;
 }
@@ -249,20 +249,20 @@ export const useRascunho = create<EstadoDoRascunho>((definir, ler) => ({
   campanhaId: null,
   abrir: (campanhaId) => {
     if (ler().campanhaId !== campanhaId) {
-      definir({ campanhaId, especie: undefined, classe: undefined, antecedente: undefined });
+      definir({ campanhaId, raca: undefined, classe: undefined, antecedente: undefined });
     }
   },
   escolher: (mudancas) => {
     definir(mudancas);
   },
   descartar: () => {
-    definir({ campanhaId: null, especie: undefined, classe: undefined, antecedente: undefined });
+    definir({ campanhaId: null, raca: undefined, classe: undefined, antecedente: undefined });
   },
 }));
 
 /** Passos 1 a 3: qual escolha cada um exige. */
 export const escolhaDoPasso = {
-  especie: { opcoes: especies, campo: "especie" },
+  raca: { opcoes: racas, campo: "raca" },
   classe: { opcoes: classes, campo: "classe" },
   antecedente: { opcoes: antecedentes, campo: "antecedente" },
 } as const;
