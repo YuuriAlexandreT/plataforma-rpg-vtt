@@ -435,7 +435,8 @@
   "personagem": {
     "secoes": "Seções de {{nome}}",
     "ficha": "Ficha",
-    "inventario": "Inventário"
+    "inventario": "Inventário",
+    "magias": "Magias"
   },
   "inventario": {
     "carregando": "Carregando inventário…",
@@ -510,5 +511,50 @@
     },
     "lista": "{{anterior}}, {{parte}}",
     "ca": "CA"
+  },
+  "magias": {
+    "carregando": "Carregando livro de magias…",
+    "demo": "Dados de exemplo: uma amostra das magias do SRD com textos resumidos. A lista completa e as regras de conjuração chegam na Etapa 4.",
+    "titulo": "Livro de magias",
+    "naoConjura": "{{classe}} não conjura magias. O livro de magias é do clérigo e do mago.",
+    "cd": "CD de magia",
+    "ataque": "Ataque com magia",
+    "preparadas": "Magias preparadas",
+    "espacos": "Espaços de magia (clique numa gema para gastar ou devolver)",
+    "gemaDisponivel": "{{circulo}}º círculo, espaço {{posicao}} de {{total}}: disponível",
+    "gemaGasta": "{{circulo}}º círculo, espaço {{posicao}} de {{total}}: gasto",
+    "restantes": "{{disponiveis}} de {{total}} espaços de {{circulo}}º círculo disponíveis",
+    "comoPrepararMago": "Prepare até {{limite}} magias do seu grimório com um clique. Truques estão sempre prontos.",
+    "comoPrepararClerigo": "Prepare até {{limite}} magias da lista do clérigo com um clique. Truques estão sempre prontos.",
+    "truques": "Truques",
+    "circulo": "{{circulo}}º círculo",
+    "descansoLongo": "Descanso longo",
+    "concentracao": "Concentração",
+    "ritual": "Ritual",
+    "sempre": "Truque: sempre preparado",
+    "preparar": "Preparar",
+    "preparada": "✓ Preparada",
+    "prepararX": "Preparar {{nome}}",
+    "campos": {
+      "tempo": "Tempo",
+      "alcance": "Alcance",
+      "duracao": "Duração"
+    },
+    "escolas": {
+      "abjuracao": "Abjuração",
+      "adivinhacao": "Adivinhação",
+      "conjuracao": "Conjuração",
+      "encantamento": "Encantamento",
+      "evocacao": "Evocação",
+      "ilusao": "Ilusão",
+      "necromancia": "Necromancia",
+      "transmutacao": "Transmutação"
+    },
+    "avisos": {
+      "preparada": "{{nome}} preparada.",
+      "despreparada": "{{nome}} não está mais preparada.",
+      "limite": "Limite de {{limite}} magias preparadas atingido: desprepare uma para escolher outra.",
+      "descanso": "Descanso longo: todos os espaços de magia voltaram."
+    }
   }
 }
