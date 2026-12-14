@@ -19,5 +19,22 @@
   { "nome": "arrombar", "autor": "delapouite", "arquivo": "lockpicks" },
   { "nome": "descansar", "autor": "lorc", "arquivo": "campfire" },
   { "nome": "dado", "autor": "delapouite", "arquivo": "dice-twenty-faces-twenty" },
-  { "nome": "caido", "autor": "sbed", "arquivo": "death-skull" }
+  { "nome": "caido", "autor": "sbed", "arquivo": "death-skull" },
+  { "nome": "anao", "autor": "lorc", "arquivo": "beard" },
+  { "nome": "elfo", "autor": "delapouite", "arquivo": "elf-ear" },
+  { "nome": "humano", "autor": "delapouite", "arquivo": "person" },
+  { "nome": "halfling", "autor": "lorc", "arquivo": "footprint" },
+  { "nome": "draconato", "autor": "lorc", "arquivo": "dragon-head" },
+  { "nome": "gnomo", "autor": "lorc", "arquivo": "pointy-hat" },
+  { "nome": "orc", "autor": "skoll", "arquivo": "fangs" },
+  { "nome": "tiefling", "autor": "delapouite", "arquivo": "devil-mask" },
+  { "nome": "golias", "autor": "lorc", "arquivo": "mountains" },
+  { "nome": "guerreiro", "autor": "lorc", "arquivo": "visored-helm" },
+  { "nome": "ladino", "autor": "lorc", "arquivo": "hood" },
+  { "nome": "clerigo", "autor": "lorc", "arquivo": "holy-symbol" },
+  { "nome": "mago", "autor": "delapouite", "arquivo": "wizard-face" },
+  { "nome": "acolito", "autor": "lorc", "arquivo": "prayer" },
+  { "nome": "criminoso", "autor": "delapouite", "arquivo": "robber-mask" },
+  { "nome": "sabio", "autor": "lorc", "arquivo": "book-cover" },
+  { "nome": "soldado", "autor": "lorc", "arquivo": "barbute" }
 ]

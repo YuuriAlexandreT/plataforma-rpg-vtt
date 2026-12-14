@@ -47,7 +47,7 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
               </ul>
             )}
             <Botao comoFilho variante="secundario" className="self-start">
-              <Link to="/em-breve/$recurso" params={{ recurso: "criador" }}>
+              <Link to="/campanhas/$id/novo-personagem" params={{ id: campanha.id }}>
                 {t("selecao.novoPersonagem")}
               </Link>
             </Botao>
@@ -74,8 +74,8 @@ function CartaoDePersonagem({ personagem }: { personagem: PersonagemDemo }) {
         </h2>
         <p className="text-sm text-pergaminho-suave">
           <span data-sem-traducao>
-            {/* Espécie e classe virão do conteúdo do SRD na Etapa 4. */}
-            {personagem.especie} · {personagem.classe}
+            {/* Raça e classe virão do conteúdo do SRD na Etapa 4. */}
+            {personagem.raca} · {personagem.classe}
           </span>{" "}
           · {t("selecao.nivel", { nivel: personagem.nivel })}
         </p>

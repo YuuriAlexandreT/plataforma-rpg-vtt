@@ -27,6 +27,8 @@ describe("todos os textos visíveis vêm do arquivo de tradução", () => {
     "/campanhas/campanha-que-nao-existe",
     "/em-breve/mesa",
     "/configuracoes",
+    "/campanhas/farol-de-brumaclara/novo-personagem",
+    "/campanhas/farol-de-brumaclara/novo-personagem?passo=atributos",
     "/catalogo",
     "/creditos",
     "/pagina-que-nao-existe",
