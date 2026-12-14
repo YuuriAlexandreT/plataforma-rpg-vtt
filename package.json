@@ -16,7 +16,8 @@
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "licenses:check": "pnpm --filter @vtt/verificar-licencas start",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm licenses:check"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm licenses:check",
+    "icones:gerar": "pnpm --filter @vtt/icones gerar"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

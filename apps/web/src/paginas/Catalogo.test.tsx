@@ -19,6 +19,7 @@ describe("Catálogo de componentes", () => {
       "Cores",
       "Tipografia",
       "Botões",
+      "Ícones",
       "Dicas",
       "Menus",
       "Barras de vida",

@@ -64,6 +64,18 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | @vitest/coverage-v8 | Cobertura de testes | MIT | 5.1.2 | Adotado |
 | actions/checkout, actions/setup-node, pnpm/action-setup | GitHub Actions | MIT | v7, v7, v6 | Adotado |
 
+### Ícones do game-icons (issue #3)
+
+Opções comparadas em 14/12/2026:
+
+| Opção | Licença | Avaliação |
+| --- | --- | --- |
+| Repositório game-icons/icons | CC BY 3.0 / CC0 | **Escolhido.** As pastas são separadas por autor, o que permite gerar os créditos por ícone, como a licença exige |
+| @iconify-json/game-icons 1.2.4 | CC BY 3.0 | Traz todos os ícones, mas só com o autor genérico "GameIcons", sem o autor de cada ícone |
+| react-icons (conjunto gi) | MIT no código; ícones CC BY 3.0 | Mesmo problema: não informa o autor de cada ícone |
+
+O `tools/icones` lê o SVG de cada ícone selecionado, tira o fundo preto, recusa SVGs com elementos que não sejam caminhos e grava `packages/ui/src/icones/gerados.ts` com o autor, a licença e o endereço de origem. Para adicionar ícones: incluir no `selecao.json`, clonar github.com/game-icons/icons e rodar `pnpm icones:gerar <pasta do clone>`.
+
 ### Verificação de licenças (issue #2)
 
 Opções comparadas em 14/12/2026:
@@ -94,7 +106,7 @@ O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o p
 
 | Nome | Uso | Licença | Atribuição |
 | --- | --- | --- | --- |
-| game-icons.net | Ícones de habilidades, magias e itens | CC BY 3.0 (alguns CC0) | Obrigatória, por autor |
+| game-icons.net (repositório game-icons/icons, commit 82d9488 de 23/04/2026) | Ícones de habilidades, magias e itens. Adotado: 21 ícones selecionados em `packages/ui/src/icones/selecao.json` | CC BY 3.0 (autores Viscious Speed e Zeromancer: CC0), conforme o license.txt do repositório | Obrigatória, por autor. A página "Créditos e licenças" é gerada a partir dos dados de cada ícone |
 | Lucide | Ícones de interface | ISC | Aviso de licença |
 | Kenney | UI, tiles e sons provisórios | CC0, segundo o site; confirmar o License.txt de cada pacote | Não exigida |
 | Poly Haven | Texturas | CC0, segundo o site; confirmar por recurso | Não exigida |

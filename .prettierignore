@@ -4,3 +4,4 @@ LICENSE
 **/coverage
 .turbo
 *.md
+packages/ui/src/icones/gerados.ts

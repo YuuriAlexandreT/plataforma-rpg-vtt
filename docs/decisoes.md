@@ -16,3 +16,5 @@
 | 14/12/2026 | Paleta da seção 9 do plano aprovada no teste de contraste WCAG AA (axe), com tons auxiliares claros e escuros | O teste roda no CI a cada PR sobre o catálogo de componentes |
 | 14/12/2026 | Capturas de referência gravadas só na imagem Docker oficial do Playwright | A renderização de fontes muda entre sistemas e causaria falsos erros |
 | 14/12/2026 | O pacote `ui` é publicado como código-fonte TypeScript, sem etapa de build | O Vite compila junto com o app; menos configuração |
+| 14/12/2026 | Ícones do game-icons importados por um script próprio, com o autor de cada ícone | A licença CC BY 3.0 exige crédito por autor, e os pacotes prontos não trazem essa informação |
+| 14/12/2026 | Navegação por âncora (#/creditos) só até a issue #5 | O TanStack Router entra junto com as telas de verdade |

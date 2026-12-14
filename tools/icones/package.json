@@ -1,0 +1,14 @@
+{
+  "name": "@vtt/icones",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Importa ícones do game-icons.net com autor e licença de cada um",
+  "type": "module",
+  "scripts": {
+    "gerar": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}
