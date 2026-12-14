@@ -13,6 +13,7 @@ const apisAusentes: [object, string, unknown][] = [
   [Element.prototype, "scrollIntoView", () => undefined],
   [Element.prototype, "hasPointerCapture", () => false],
   [Element.prototype, "releasePointerCapture", () => undefined],
+  [window, "scrollTo", () => undefined],
 ];
 for (const [alvo, nome, valor] of apisAusentes) {
   if (!(nome in alvo)) Object.defineProperty(alvo, nome, { value: valor, configurable: true });
@@ -25,7 +26,10 @@ afterEach(() => {
 // As contas de demonstração respondem na hora nos testes, e cada teste começa sem sessão.
 const { definirAtrasoDaDemo } = await import("./demo/contas.ts");
 const { useSessao } = await import("./demo/sessao.ts");
+const { definirAtrasoDasCampanhas, useCampanhasDemo } = await import("./demo/campanhas.ts");
 definirAtrasoDaDemo(0);
+definirAtrasoDasCampanhas(0);
 afterEach(() => {
   useSessao.getState().sair();
+  useCampanhasDemo.getState().reiniciar();
 });

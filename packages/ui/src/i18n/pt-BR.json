@@ -33,5 +33,8 @@
     "mover": "Mover",
     "pergaminho": "Pergaminho",
     "pocao": "Poção"
+  },
+  "janela": {
+    "fechar": "Fechar"
   }
 }

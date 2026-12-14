@@ -21,6 +21,7 @@ export {
   type CategoriaDoIcone,
   type IconeProps,
 } from "./componentes/Icone.tsx";
+export { Janela, type JanelaProps } from "./componentes/Janela.tsx";
 export { Painel, type PainelProps } from "./componentes/Painel.tsx";
 export {
   agruparIconesPorAutor,
