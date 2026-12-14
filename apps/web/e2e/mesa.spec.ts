@@ -18,7 +18,7 @@ async function entrar(page: Page) {
   await page.goto("/entrar");
   await page.getByLabel("E-mail").fill("ana@exemplo.com");
   await page.getByLabel("Senha").fill("demo1234");
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.getByRole("link", { name: /Sombras sobre Valdoria/ }).click();
 }
 

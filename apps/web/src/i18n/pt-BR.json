@@ -184,7 +184,8 @@
     "esqueci": "Esqueci minha senha",
     "semConta": "Ainda não tem conta?",
     "criarConta": "Criar conta",
-    "dicaDemo": "Demonstração: use qualquer e-mail e a senha {{senha}}."
+    "dicaDemo": "Demonstração: use qualquer e-mail e a senha {{senha}}.",
+    "contaDeTeste": "Entrar com a conta de teste"
   },
   "cadastro": {
     "titulo": "Criar conta",

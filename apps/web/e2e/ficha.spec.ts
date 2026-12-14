@@ -19,7 +19,7 @@ async function abrirFichaDoThorin(page: Page) {
   await page.goto("/entrar");
   await page.getByLabel("E-mail").fill("ana@exemplo.com");
   await page.getByLabel("Senha").fill("demo1234");
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.getByRole("link", { name: /Sombras sobre Valdoria/ }).click();
   await page.getByRole("link", { name: "Ver ficha de Thorin Martelo-Rubro" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thorin Martelo-Rubro");
