@@ -28,7 +28,7 @@ export function Creditos() {
   const { t } = useTranslation();
   const autores = agruparIconesPorAutor();
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-8 p-8">
+    <main className="mx-auto flex max-w-4xl flex-col gap-8 p-8 [&_p]:max-w-[58ch]">
       <Link
         to="/"
         className="self-start text-sm text-pergaminho-suave underline hover:text-ouro-claro"

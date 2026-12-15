@@ -58,7 +58,7 @@
     "tipografia": {
       "titulo": "Cinzel: títulos e nomes",
       "narrativa": "EB Garamond: a porta range e revela uma cripta coberta de poeira.",
-      "interface": "Inter: menus, números e rótulos. 12 PV · CA 16"
+      "interface": "Inter: menus, números e rótulos. 12 PV, CA 16"
     },
     "botoes": {
       "variantes": {
@@ -693,7 +693,7 @@
       "alvo": "Alvo",
       "naVez": "Na vez",
       "voce": "Você",
-      "dados": "CA {{ca}} · PV {{vida}}/{{vidaMaxima}}",
+      "dados": "CA {{ca}}, vida {{vida}} de {{vidaMaxima}}",
       "previsao": "Seu ataque: {{arma}}, {{chance}}% de acerto, {{dano}}"
     },
     "painel": {
@@ -845,7 +845,7 @@
       "titulo": "Biblioteca de criaturas",
       "dica": "Arraste uma criatura até o encontro ou use o botão +.",
       "buscar": "Buscar por nome ou tipo",
-      "detalhe": "ND {{nd}} · {{xp}} XP ·",
+      "detalhe": "ND {{nd}}, {{xp}} XP,",
       "xpCada": "{{xp}} XP cada",
       "adicionar": "Pôr {{nome}} no encontro",
       "nada": "Nenhuma criatura encontrada."

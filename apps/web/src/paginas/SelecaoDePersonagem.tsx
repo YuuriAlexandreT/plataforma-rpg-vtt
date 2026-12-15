@@ -93,9 +93,9 @@ function CartaoDePersonagem({
         <p className="text-sm text-pergaminho-suave">
           <span data-sem-traducao>
             {/* Raça e classe virão do conteúdo do SRD na Etapa 4. */}
-            {personagem.raca} · {personagem.classe}
-          </span>{" "}
-          · {t("selecao.nivel", { nivel: personagem.nivel })}
+            {personagem.raca}, {personagem.classe}
+          </span>
+          , {t("selecao.nivel", { nivel: personagem.nivel })}
         </p>
         <BarraDeVida
           atual={personagem.vidaAtual}

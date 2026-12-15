@@ -164,7 +164,7 @@ export function EditorDeCena({ campanha }: { campanha: CampanhaDemo }) {
         >
           {t("editor.voltar")}
         </Link>
-        <h1 className="flex-1 font-titulo text-lg text-ouro">
+        <h1 className="flex-1 font-titulo text-2xl text-ouro">
           {t("editor.titulo")}{" "}
           <span data-sem-traducao className="text-pergaminho-suave">
             {cena.nome}
@@ -258,7 +258,7 @@ function BarraDeFerramentas() {
                   escolher(item);
                 }}
                 className={cn(
-                  "flex size-14 flex-col items-center justify-center gap-0.5 rounded-sm border-2 bg-pedra text-[0.6rem]",
+                  "flex h-16 w-[4.5rem] flex-col items-center justify-center gap-0.5 rounded-sm border-2 bg-pedra text-xs",
                   "hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
                   ferramenta === item ? "border-ouro-claro bg-couro-claro" : "border-ouro-escuro",
                 )}
@@ -309,11 +309,11 @@ function ResumoDaCena() {
   return (
     <>
       <section className="flex flex-col gap-2">
-        <h2 className="font-titulo text-ouro">{t(`editor.ferramentas.${ferramenta}`)}</h2>
+        <h2 className="font-titulo text-lg text-ouro">{t(`editor.ferramentas.${ferramenta}`)}</h2>
         <p className="text-sm text-pergaminho-suave">{t(`editor.ajuda.${ferramenta}`)}</p>
       </section>
       <section className="flex flex-col gap-2">
-        <h2 className="font-titulo text-ouro">{t("editor.resumo.titulo")}</h2>
+        <h2 className="font-titulo text-lg text-ouro">{t("editor.resumo.titulo")}</h2>
         <p className="text-sm">
           {t("editor.resumo.tamanho", {
             largura: cena.largura,
@@ -354,7 +354,7 @@ function PropriedadesDoElemento({ elemento }: { elemento: Elemento }) {
     <section className="flex flex-col gap-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-titulo text-ouro">{t(`editor.tipos.${elemento.tipo}`)}</h2>
+          <h2 className="font-titulo text-lg text-ouro">{t(`editor.tipos.${elemento.tipo}`)}</h2>
           <p className="text-xs text-pergaminho-suave">
             {t("editor.coordenadas", { x: elemento.posicao.x, y: elemento.posicao.y })}
           </p>

@@ -1,5 +1,5 @@
 import { Botao, cn, Icone, Painel } from "@vtt/ui";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { PersonagemDemo } from "../demo/campanhas.ts";
 import {
@@ -125,20 +125,16 @@ function Conteudo({
         {cheio && aviso === "" ? t("magias.avisos.limite", { limite }) : aviso}
       </p>
 
-      <Painel titulo={t("magias.truques")} aria-label={t("magias.truques")}>
+      <SecaoDoLivro titulo={t("magias.truques")}>
         <ListaDeMagias
           magias={livro.truques.flatMap((id) => buscarMagia(id) ?? [])}
           livro={livro}
           cheio={cheio}
           aoAlternar={aoAlternar}
         />
-      </Painel>
+      </SecaoDoLivro>
       {circulos.map((circulo) => (
-        <Painel
-          key={circulo}
-          titulo={t("magias.circulo", { circulo })}
-          aria-label={t("magias.circulo", { circulo })}
-        >
+        <SecaoDoLivro key={circulo} titulo={t("magias.circulo", { circulo })}>
           <ListaDeMagias
             magias={livro.disponiveis
               .flatMap((id) => buscarMagia(id) ?? [])
@@ -147,7 +143,7 @@ function Conteudo({
             cheio={cheio}
             aoAlternar={aoAlternar}
           />
-        </Painel>
+        </SecaoDoLivro>
       ))}
       <Botao
         variante="secundario"
@@ -202,11 +198,11 @@ function EspacosDeMagia({ personagem, livro }: { personagem: PersonagemDemo; liv
                         definirGastos(personagem, circulo, acesa ? gastos + 1 : gastos - 1);
                       }}
                       className={cn(
-                        "size-4 rotate-45 border border-magia-clara transition-colors",
+                        "size-4 rotate-45 border-2 transition-colors",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
                         acesa
-                          ? "bg-magia shadow-[0_0_8px_rgb(91_143_224/0.8)]"
-                          : "bg-transparent opacity-60",
+                          ? "border-magia-clara bg-magia-clara"
+                          : "border-magia bg-transparent opacity-60",
                       )}
                     />
                   );
@@ -219,6 +215,21 @@ function EspacosDeMagia({ personagem, livro }: { personagem: PersonagemDemo; liv
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/**
+ * Um círculo do livro: título e linha divisória, sem moldura. As magias já são
+ * cartões, e cartão dentro de moldura vira caixa dentro de caixa.
+ */
+function SecaoDoLivro({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section aria-label={titulo} className="flex flex-col gap-3">
+      <h2 className="border-b border-ouro-escuro/60 pb-2 font-titulo text-lg font-semibold tracking-wide text-ouro">
+        {titulo}
+      </h2>
+      {children}
     </section>
   );
 }
@@ -270,9 +281,7 @@ function CartaoDeMagia({
       aria-labelledby={`magia-${magia.id}`}
       className={cn(
         "flex h-full flex-col gap-2 rounded-sm border bg-pedra p-3",
-        preparada
-          ? "border-magia-clara shadow-[0_0_12px_rgb(91_143_224/0.25)]"
-          : "border-ouro-escuro/60",
+        preparada ? "border-magia-clara bg-magia/10" : "border-ouro-escuro/60",
       )}
     >
       <div className="flex items-start gap-2">
@@ -289,8 +298,8 @@ function CartaoDeMagia({
           </h3>
           <p className="text-xs text-pergaminho-suave">
             {t(`magias.escolas.${magia.escola}`)}
-            {magia.concentracao === true && ` · ${t("magias.concentracao")}`}
-            {magia.ritual === true && ` · ${t("magias.ritual")}`}
+            {magia.concentracao === true && `, ${t("magias.concentracao")}`}
+            {magia.ritual === true && `, ${t("magias.ritual")}`}
           </p>
         </div>
       </div>

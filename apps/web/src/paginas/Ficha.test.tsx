@@ -26,7 +26,7 @@ describe("Ficha do personagem", () => {
   it("mostra o resumo de combate, os atributos e as perícias", async () => {
     await renderizarRota(FICHA_DO_THORIN);
     await screen.findByRole("heading", { level: 1 });
-    expect(screen.getByText("Anão · Guerreiro")).toBeInTheDocument();
+    expect(screen.getByText("Anão, Guerreiro")).toBeInTheDocument();
     expect(screen.getByText("Antecedente: Soldado")).toBeInTheDocument();
 
     const resumo = screen.getByRole("list", { name: "Resumo de combate" });
