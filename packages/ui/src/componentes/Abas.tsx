@@ -15,10 +15,19 @@ export interface AbasProps<V extends string> {
   valor: V;
   aoMudar: (valor: V) => void;
   className?: string;
+  /** Algo ao lado das abas, na mesma linha (ex.: um botão de recolher). Fica fora da lista de abas. */
+  extra?: ReactNode;
 }
 
 /** Abas no estilo do tema; as setas do teclado passam de uma aba para outra. */
-export function Abas<V extends string>({ rotulo, abas, valor, aoMudar, className }: AbasProps<V>) {
+export function Abas<V extends string>({
+  rotulo,
+  abas,
+  valor,
+  aoMudar,
+  className,
+  extra,
+}: AbasProps<V>) {
   return (
     <Tabs.Root
       value={valor}
@@ -28,21 +37,24 @@ export function Abas<V extends string>({ rotulo, abas, valor, aoMudar, className
       }}
       className={cn("flex min-h-0 flex-col", className)}
     >
-      <Tabs.List aria-label={rotulo} className="flex gap-1 border-b border-ouro-escuro">
-        {abas.map((aba) => (
-          <Tabs.Trigger
-            key={aba.valor}
-            value={aba.valor}
-            className={cn(
-              "-mb-px rounded-t-sm border border-transparent px-4 py-2 font-titulo text-sm tracking-wide text-pergaminho-suave",
-              "hover:text-ouro-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
-              "data-[state=active]:border-ouro-escuro data-[state=active]:border-b-couro data-[state=active]:bg-couro data-[state=active]:text-ouro",
-            )}
-          >
-            {aba.rotulo}
-          </Tabs.Trigger>
-        ))}
-      </Tabs.List>
+      <div className="flex items-end border-b border-ouro-escuro">
+        <Tabs.List aria-label={rotulo} className="flex gap-1">
+          {abas.map((aba) => (
+            <Tabs.Trigger
+              key={aba.valor}
+              value={aba.valor}
+              className={cn(
+                "-mb-px rounded-t-sm border border-transparent px-4 py-2 font-titulo text-sm tracking-wide text-pergaminho-suave",
+                "hover:text-ouro-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
+                "data-[state=active]:border-ouro-escuro data-[state=active]:border-b-couro data-[state=active]:bg-couro data-[state=active]:text-ouro",
+              )}
+            >
+              {aba.rotulo}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+        {extra}
+      </div>
       {abas.map((aba) => (
         <Tabs.Content
           key={aba.valor}

@@ -91,7 +91,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
   ];
 
   return (
-    <article aria-labelledby="nome-do-personagem" className="flex flex-col gap-6">
+    <article aria-labelledby="nome-do-personagem" className="@container flex flex-col gap-6">
       <header className="flex flex-wrap items-center gap-5">
         <div
           aria-hidden="true"
@@ -128,7 +128,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
 
       <ul
         aria-label={t("ficha.resumo")}
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+        className="grid grid-cols-2 gap-3 @xl:grid-cols-3 @5xl:grid-cols-6"
       >
         {destaques.map(({ chave, icone, valor, texto, unidade }) => (
           <li key={chave}>
@@ -161,7 +161,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
         ))}
       </ul>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @6xl:grid-cols-[22rem_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
           <Painel titulo={t("ficha.atributos")} aria-label={t("ficha.atributos")} nivelDoTitulo={2}>
             <ul className="grid grid-cols-3 gap-x-3 gap-y-4">
@@ -424,7 +424,7 @@ function Tracos({ personagem }: { personagem: PersonagemDemo }) {
       titulo={t("ficha.tracos")}
       aria-label={t("ficha.tracos")}
       nivelDoTitulo={2}
-      className="lg:col-span-2 xl:col-span-1"
+      className="@5xl:col-span-2 @6xl:col-span-1"
     >
       <div className="flex flex-col gap-4">
         {grupos.map((grupo) => (

@@ -591,7 +591,8 @@
       "examinar": "Examinar",
       "conversar": "Conversar",
       "previsao": "{{arma}} {{chance}}% {{dano}}",
-      "longe": "Fora de alcance: aproxime-se primeiro"
+      "longe": "Fora de alcance: aproxime-se primeiro",
+      "ficha": "Ficha"
     },
     "motivos": {
       "semAcao": "Você já usou sua ação neste turno.",
@@ -620,7 +621,7 @@
     },
     "mestre": {
       "demo": "Protótipo: o combate é de exemplo e nada é salvo. Como Mestre, você joga a vez de cada combatente.",
-      "faixa": "Faixa do Mestre",
+      "faixa": "Ferramentas do Mestre",
       "titulo": "Mesa do Mestre: {{cena}}",
       "daVez": "Na vez: {{nome}}",
       "desfazer": "Desfazer",
@@ -632,7 +633,7 @@
         "notas": "Notas"
       },
       "cena": {
-        "lista": "Tokens da cena",
+        "lista": "Criaturas da cena",
         "vida": "{{vida}}/{{vidaMaxima}} PV",
         "escondido": "escondido",
         "esconder": "Esconder {{nome}} dos jogadores",
@@ -659,6 +660,50 @@
         "rotulo": "Notas secretas",
         "ajuda": "As mesmas notas do painel do Mestre. Só você vê."
       }
+    },
+    "verFicha": "Ver ficha de",
+    "ficha": {
+      "titulo": "Ficha de {{nome}}",
+      "criatura": {
+        "descricao": "Ficha resumida da criatura, só para o Mestre.",
+        "ca": "Classe de Armadura",
+        "vida": "Vida",
+        "vidaValor": "{{vida}} de {{vidaMaxima}}",
+        "ataque": "Ataque",
+        "ataqueValor": "{{arma}}: {{bonus}} para acertar, {{dano}} de dano",
+        "deslocamento": "Deslocamento",
+        "deslocamentoValor": "{{metros}} m",
+        "iniciativa": "Iniciativa",
+        "escondido": "Escondido dos jogadores"
+      }
+    },
+    "centralizarDica": "Centralizar no mapa",
+    "fichas": {
+      "titulo": "Fichas abertas",
+      "abas": "Fichas",
+      "doGrupo": "Fichas do grupo",
+      "fechar": "Fechar",
+      "fecharUma": "Fechar a ficha de {{nome}}",
+      "fecharTodas": "Fechar todas",
+      "nenhuma": "Nenhuma ficha aberta. Clique em alguém do grupo, à esquerda, ou num token aliado no mapa."
+    },
+    "coluna": "Grupo e seleção",
+    "classeENivel": "{{classe}}, nível {{nivel}}",
+    "selecionado": {
+      "alvo": "Alvo",
+      "naVez": "Na vez",
+      "voce": "Você",
+      "dados": "CA {{ca}} · PV {{vida}}/{{vidaMaxima}}",
+      "previsao": "Seu ataque: {{arma}}, {{chance}}% de acerto, {{dano}}"
+    },
+    "painel": {
+      "titulo": "Painel da mesa",
+      "abas": "Seções do painel",
+      "registro": "Registro",
+      "registroNovas": "Registro ({{novas}})",
+      "fichas": "Fichas",
+      "mestre": "Mestre",
+      "recolher": "Recolher"
     }
   },
   "editor": {
