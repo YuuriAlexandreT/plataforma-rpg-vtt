@@ -26,3 +26,4 @@
 | 15/12/2026 | Pacotes internos publicam o código-fonte na condição de export `fonte`; o app web compila direto dele, e serviços Node usam o `dist` | O app não precisa esperar o build dos pacotes, e o `tsc` continua gerando o pacote para o servidor |
 | 15/12/2026 | Tipos com ícone recebem o tipo do ícone como parâmetro (`Personagem<NomeDoIcone>`) | O contrato não depende do pacote de interface |
 | 15/12/2026 | Cálculos que citam nomes (atributo, classe, raça, antecedente) são criados no `rules-5e` com rótulos injetados (`criarCalculosDaFicha`) | O motor não guarda textos de interface, e a ficha continua mostrando exatamente as mesmas explicações |
+| 15/12/2026 | A amostra de conteúdo (raças, classes, antecedentes, 30 magias, itens e criaturas) mora no `content-srd`, com ícones em texto `as const`; o app confere os ícones com `satisfies` | O conteúdo fica num só lugar, pronto para o importador do SRD substituir, sem o pacote depender da interface |

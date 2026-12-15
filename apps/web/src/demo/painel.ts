@@ -5,6 +5,7 @@ import type {
   Orcamento,
 } from "@vtt/protocol";
 import { dificuldade, orcamentoDoGrupo, xpDoEncontro as xpPelaBiblioteca } from "@vtt/rules-5e";
+import { BIBLIOTECA_DE_CRIATURAS } from "@vtt/content-srd";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -18,63 +19,7 @@ import { create } from "zustand";
 export type { Dificuldade, Encontro, Orcamento };
 export type CriaturaDaBiblioteca = CriaturaDoContrato<NomeDoIcone>;
 
-export const bibliotecaDeCriaturas: CriaturaDaBiblioteca[] = [
-  {
-    id: "goblin",
-    nome: "Goblin",
-    icone: "goblin",
-    nd: "1/4",
-    xp: 50,
-    tipo: "Fada",
-    noEditor: "goblin",
-  },
-  { id: "lobo", nome: "Lobo", icone: "lobo", nd: "1/4", xp: 50, tipo: "Fera", noEditor: "lobo" },
-  {
-    id: "esqueleto",
-    nome: "Esqueleto",
-    icone: "esqueleto",
-    nd: "1/4",
-    xp: 50,
-    tipo: "Morto-vivo",
-    noEditor: "esqueleto",
-  },
-  {
-    id: "chefe-goblin",
-    nome: "Chefe goblin",
-    icone: "goblin",
-    nd: "1",
-    xp: 200,
-    tipo: "Fada",
-    noEditor: "goblin",
-  },
-  {
-    id: "aranha-gigante",
-    nome: "Aranha gigante",
-    icone: "aranha",
-    nd: "1",
-    xp: 200,
-    tipo: "Fera",
-    noEditor: "aranha",
-  },
-  {
-    id: "lobo-atroz",
-    nome: "Lobo atroz",
-    icone: "lobo",
-    nd: "1",
-    xp: 200,
-    tipo: "Fera",
-    noEditor: "lobo",
-  },
-  {
-    id: "guerreiro-esqueleto",
-    nome: "Guardião esqueleto",
-    icone: "esqueleto",
-    nd: "2",
-    xp: 450,
-    tipo: "Morto-vivo",
-    noEditor: "esqueleto",
-  },
-];
+export const bibliotecaDeCriaturas: readonly CriaturaDaBiblioteca[] = BIBLIOTECA_DE_CRIATURAS;
 
 export function criaturaDaBiblioteca(id: string): CriaturaDaBiblioteca | undefined {
   return bibliotecaDeCriaturas.find((criatura) => criatura.id === id);

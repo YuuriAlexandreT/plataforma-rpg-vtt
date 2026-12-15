@@ -54,6 +54,9 @@ importers:
       '@tanstack/react-router':
         specifier: 1.171.0
         version: 1.171.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@vtt/content-srd':
+        specifier: workspace:*
+        version: link:../../packages/content-srd
       '@vtt/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -128,7 +131,11 @@ importers:
         specifier: 8.4.3
         version: 8.4.3(@types/node@24.19.5)(jiti@2.7.0)
 
-  packages/content-srd: {}
+  packages/content-srd:
+    dependencies:
+      '@vtt/protocol':
+        specifier: workspace:*
+        version: link:../protocol
 
   packages/db: {}
 
