@@ -7,8 +7,19 @@
   "type": "module",
   "exports": {
     ".": {
+      "fonte": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./pixi": {
+      "fonte": "./src/pixi/index.ts",
+      "types": "./dist/pixi/index.d.ts",
+      "default": "./dist/pixi/index.js"
+    },
+    "./teste": {
+      "fonte": "./src/teste/index.ts",
+      "types": "./dist/teste/index.d.ts",
+      "default": "./dist/teste/index.js"
     }
   },
   "scripts": {
@@ -16,5 +27,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@vtt/protocol": "workspace:*",
+    "pixi-viewport": "7.1.0",
+    "pixi.js": "8.23.0"
   }
 }
