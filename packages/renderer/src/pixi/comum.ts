@@ -1,4 +1,3 @@
-import { icones, type NomeDoIcone } from "@vtt/ui";
 import {
   Application,
   Container,
@@ -7,10 +6,11 @@ import {
   type Renderer,
   type Texture,
 } from "pixi.js";
+import { TAMANHO_DO_QUADRADO, type CaminhosDoIcone } from "../contratos.js";
 
 /* Peças comuns à mesa de jogo e ao editor de cena, ambos em PixiJS. */
 
-export const TAMANHO_DO_QUADRADO = 64;
+export { TAMANHO_DO_QUADRADO };
 /** Lado, em pixels, das texturas de ícones (nítidas até o zoom máximo). */
 const TAMANHO_DA_TEXTURA = 128;
 
@@ -62,8 +62,14 @@ export async function esperarPrimeiroQuadro(app: Application): Promise<void> {
   app.resize();
 }
 
-function contextoDoIcone(nome: NomeDoIcone, cor: string): GraphicsContext {
-  const caminhos = icones[nome].caminhos.map((d) => `<path d="${d}" fill="${cor}"/>`).join("");
+function contextoDoIcone(
+  caminhosDoIcone: CaminhosDoIcone,
+  nome: string,
+  cor: string,
+): GraphicsContext {
+  const caminhos = caminhosDoIcone(nome)
+    .map((d) => `<path d="${d}" fill="${cor}"/>`)
+    .join("");
   return new GraphicsContext().svg(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${caminhos}</svg>`,
   );
@@ -76,14 +82,17 @@ function contextoDoIcone(nome: NomeDoIcone, cor: string): GraphicsContext {
 export class TexturasDeIcones {
   private readonly texturas = new Map<string, Texture>();
 
-  constructor(private readonly renderer: Renderer) {}
+  constructor(
+    private readonly renderer: Renderer,
+    private readonly caminhosDoIcone: CaminhosDoIcone,
+  ) {}
 
   /**
    * Token: fundo escuro, borda colorida e o ícone dourado. A forma também
    * separa os lados (redondo para o grupo, quadrado para os adversários),
    * para a cor não ser o único sinal.
    */
-  token(nome: NomeDoIcone, corDaBorda: number, forma: "redonda" | "quadrada" = "redonda"): Texture {
+  token(nome: string, corDaBorda: number, forma: "redonda" | "quadrada" = "redonda"): Texture {
     return this.guardar(`token|${nome}|${String(corDaBorda)}|${forma}`, () => {
       const r = TAMANHO_DA_TEXTURA / 2;
       const desenho = new Container();
@@ -94,7 +103,7 @@ export class TexturasDeIcones {
       )
         .fill(cores.pedra)
         .stroke({ width: 7, color: corDaBorda });
-      const icone = new Graphics(contextoDoIcone(nome, "#e0c283"));
+      const icone = new Graphics(contextoDoIcone(this.caminhosDoIcone, nome, "#e0c283"));
       const lado = TAMANHO_DA_TEXTURA * 0.66;
       icone.scale.set(lado / 512);
       icone.position.set(r - lado / 2, r - lado / 2 - 2);
@@ -104,9 +113,9 @@ export class TexturasDeIcones {
   }
 
   /** Só o ícone, sem fundo, na cor dada. */
-  icone(nome: NomeDoIcone, cor = "#e0c283"): Texture {
+  icone(nome: string, cor = "#e0c283"): Texture {
     return this.guardar(`icone|${nome}|${cor}`, () => {
-      const icone = new Graphics(contextoDoIcone(nome, cor));
+      const icone = new Graphics(contextoDoIcone(this.caminhosDoIcone, nome, cor));
       icone.scale.set(TAMANHO_DA_TEXTURA / 512);
       return icone;
     });

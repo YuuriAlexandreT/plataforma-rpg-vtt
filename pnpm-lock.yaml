@@ -60,6 +60,9 @@ importers:
       '@vtt/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@vtt/renderer':
+        specifier: workspace:*
+        version: link:../../packages/renderer
       '@vtt/rules-5e':
         specifier: workspace:*
         version: link:../../packages/rules-5e
@@ -69,12 +72,6 @@ importers:
       i18next:
         specifier: 27.2.12
         version: 27.2.12(typescript@6.0.3)
-      pixi-viewport:
-        specifier: 7.1.0
-        version: 7.1.0(pixi.js@8.23.0)
-      pixi.js:
-        specifier: 8.23.0
-        version: 8.23.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -141,7 +138,17 @@ importers:
 
   packages/protocol: {}
 
-  packages/renderer: {}
+  packages/renderer:
+    dependencies:
+      '@vtt/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      pixi-viewport:
+        specifier: 7.1.0
+        version: 7.1.0(pixi.js@8.23.0)
+      pixi.js:
+        specifier: 8.23.0
+        version: 8.23.0
 
   packages/rules-5e:
     dependencies:
