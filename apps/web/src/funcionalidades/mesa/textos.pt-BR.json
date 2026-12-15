@@ -1,0 +1,160 @@
+{
+  "mesa": {
+    "demo": "Protótipo: o combate é de exemplo, os outros combatentes ainda não agem e nada é salvo.",
+    "titulo": "Mesa: {{cena}}",
+    "semWebgl": "Este navegador não conseguiu desenhar o mapa (WebGL indisponível). O restante da mesa continua funcionando.",
+    "sair": "Sair da mesa",
+    "iniciativa": "Ordem de iniciativa",
+    "naIniciativa": "{{nome}}, iniciativa {{valor}}",
+    "naIniciativaDaVez": "{{nome}}, iniciativa {{valor}}, vez atual",
+    "rodada": "Rodada {{rodada}}",
+    "grupo": "Grupo",
+    "centralizar": "{{nome}}, centralizar no mapa",
+    "errou": "Errou",
+    "barra": "Barra de ações",
+    "fimDoTurno": "Fim do turno",
+    "recursos": {
+      "acao": "Ação",
+      "bonus": "Bônus",
+      "reacao": "Reação",
+      "disponivel": "disponível",
+      "usada": "usada",
+      "movimento": "Mov. {{restante}}/{{total}} m"
+    },
+    "acoes": {
+      "rotulo": "Ações",
+      "atacar": "Atacar",
+      "disparada": "Disparada",
+      "esquivar": "Esquivar",
+      "magias": "Magias",
+      "itens": "Itens",
+      "descansar": "Descansar"
+    },
+    "menu": {
+      "rotulo": "Ações sobre {{nome}}",
+      "atacar": "Atacar",
+      "examinar": "Examinar",
+      "conversar": "Conversar",
+      "previsao": "{{arma}} {{chance}}% {{dano}}",
+      "longe": "Fora de alcance: aproxime-se primeiro",
+      "ficha": "Ficha"
+    },
+    "motivos": {
+      "semAcao": "Você já usou sua ação neste turno.",
+      "longe": "O alvo está fora de alcance.",
+      "caido": "O alvo já está caído.",
+      "naoEInimigo": "Escolha um inimigo como alvo.",
+      "emBreve": "{{acao}} chega numa próxima etapa."
+    },
+    "registro": {
+      "titulo": "Registro de ações",
+      "inicio": "O combate começou. É a sua vez.",
+      "acerto": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Acerta e causa {{dano}} de dano.",
+      "acertoECai": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Causa {{dano}} de dano e {{alvo}} cai.",
+      "erro": "{{atacante}} ataca {{alvo}} com {{arma}}: {{rolagem}} + {{bonus}} = {{total}} contra CA {{ca}}. Erra.",
+      "espera": "{{nome}} espera (no protótipo, só você age).",
+      "rodada": "Rodada {{rodada}}. É a sua vez de novo.",
+      "examinar": "{{nome}}: CA {{ca}}, vida {{vida}}/{{vidaMaxima}}.",
+      "conversar": "{{nome}} rosna e não parece disposto a conversar.",
+      "emBreve": "{{motivo}}",
+      "movimento": "{{nome}} anda {{metros}} m.",
+      "inicioMestre": "O combate começou. Você joga a vez de cada combatente.",
+      "novaRodada": "Rodada {{rodada}}.",
+      "vezDe": "Vez de {{nome}}.",
+      "sobrescrito": "O Mestre mudou o dano de {{atacante}} em {{alvo}} de {{de}} para {{para}}.",
+      "desfeito": "O Mestre desfez a última ação."
+    },
+    "mestre": {
+      "demo": "Protótipo: o combate é de exemplo e nada é salvo. Como Mestre, você joga a vez de cada combatente.",
+      "faixa": "Ferramentas do Mestre",
+      "titulo": "Mesa do Mestre: {{cena}}",
+      "daVez": "Na vez: {{nome}}",
+      "desfazer": "Desfazer",
+      "nadaADesfazer": "Nada a desfazer",
+      "abas": "Seções da faixa do Mestre",
+      "aba": {
+        "cena": "Cena",
+        "nevoa": "Névoa",
+        "notas": "Notas"
+      },
+      "cena": {
+        "lista": "Criaturas da cena",
+        "vida": "{{vida}}/{{vidaMaxima}} PV",
+        "escondido": "escondido",
+        "esconder": "Esconder {{nome}} dos jogadores",
+        "mostrar": "Mostrar {{nome}} aos jogadores",
+        "centralizar": "Centralizar em"
+      },
+      "nevoa": {
+        "ajuda": "Salas cobertas ficam escuras para os jogadores. Você as vê meio transparentes.",
+        "salas": {
+          "0": "Salão",
+          "1": "Corredor",
+          "2": "Câmara do fundo"
+        },
+        "revelada": "{{sala}} revelada"
+      },
+      "sobrescrever": {
+        "titulo": "Sobrescrever resultado",
+        "nenhum": "Ainda não houve ataque nesta mesa.",
+        "ultimo": "Último ataque: {{atacante}} em {{alvo}}, {{dano}} de dano.",
+        "dano": "Dano novo",
+        "aplicar": "Aplicar o dano novo"
+      },
+      "notas": {
+        "rotulo": "Notas secretas",
+        "ajuda": "As mesmas notas do painel do Mestre. Só você vê."
+      }
+    },
+    "verFicha": "Ver ficha de",
+    "ficha": {
+      "titulo": "Ficha de {{nome}}",
+      "criatura": {
+        "descricao": "Ficha resumida da criatura, só para o Mestre.",
+        "ca": "Classe de Armadura",
+        "vida": "Vida",
+        "vidaValor": "{{vida}} de {{vidaMaxima}}",
+        "ataque": "Ataque",
+        "ataqueValor": "{{arma}}: {{bonus}} para acertar, {{dano}} de dano",
+        "deslocamento": "Deslocamento",
+        "deslocamentoValor": "{{metros}} m",
+        "iniciativa": "Iniciativa",
+        "escondido": "Escondido dos jogadores"
+      }
+    },
+    "centralizarDica": "Centralizar no mapa",
+    "fichas": {
+      "titulo": "Fichas abertas",
+      "abas": "Fichas",
+      "doGrupo": "Fichas do grupo",
+      "fechar": "Fechar",
+      "fecharUma": "Fechar a ficha de {{nome}}",
+      "fecharTodas": "Fechar todas",
+      "secoes": {
+        "rotulo": "Partes da ficha de {{nome}}",
+        "ficha": "Ficha",
+        "inventario": "Inventário",
+        "magias": "Magias"
+      },
+      "nenhuma": "Nenhuma ficha aberta. Clique em alguém do grupo, à esquerda, ou num token aliado no mapa."
+    },
+    "coluna": "Grupo e seleção",
+    "classeENivel": "{{classe}}, nível {{nivel}}",
+    "selecionado": {
+      "alvo": "Alvo",
+      "naVez": "Na vez",
+      "voce": "Você",
+      "dados": "CA {{ca}}, vida {{vida}} de {{vidaMaxima}}",
+      "previsao": "Seu ataque: {{arma}}, {{chance}}% de acerto, {{dano}}"
+    },
+    "painel": {
+      "titulo": "Painel da mesa",
+      "abas": "Seções do painel",
+      "registro": "Registro",
+      "registroNovas": "Registro ({{novas}})",
+      "fichas": "Fichas",
+      "mestre": "Mestre",
+      "recolher": "Recolher"
+    }
+  }
+}

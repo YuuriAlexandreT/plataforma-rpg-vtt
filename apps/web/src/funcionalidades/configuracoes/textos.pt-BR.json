@@ -1,0 +1,35 @@
+{
+  "configuracoes": {
+    "titulo": "Configurações",
+    "salvasNaHora": "As mudanças valem na hora e ficam guardadas neste navegador.",
+    "voltar": "Voltar ao salão",
+    "porcentagem": "{{valor}}%",
+    "conta": {
+      "titulo": "Conta",
+      "nome": "Nome de exibição",
+      "email": "E-mail:",
+      "salvar": "Salvar nome",
+      "salvo": "Nome salvo."
+    },
+    "interface": {
+      "titulo": "Interface",
+      "tamanhoDoTexto": "Tamanho do texto",
+      "tamanhos": {
+        "normal": "Normal",
+        "grande": "Grande",
+        "muito-grande": "Muito grande"
+      },
+      "reduzirAnimacoes": "Reduzir animações",
+      "reduzirAnimacoesAjuda": "Desliga transições e efeitos de movimento.",
+      "idioma": "Idioma: português do Brasil. Outros idiomas virão depois do lançamento."
+    },
+    "audio": {
+      "titulo": "Áudio",
+      "aviso": "O som chega com a mesa de jogo; os volumes já ficam guardados.",
+      "volumeGeral": "Volume geral",
+      "volumeDaMusica": "Música",
+      "volumeDosEfeitos": "Efeitos sonoros"
+    },
+    "restaurar": "Restaurar padrões"
+  }
+}

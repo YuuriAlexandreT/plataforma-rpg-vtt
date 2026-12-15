@@ -7,3 +7,4 @@ export {
   type ItemDemo,
   useInventarioDo,
 } from "./estado/inventario.ts";
+export { rotasDoInventario } from "./rotas.tsx";

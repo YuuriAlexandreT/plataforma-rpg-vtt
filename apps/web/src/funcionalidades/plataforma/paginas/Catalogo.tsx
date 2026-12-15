@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 /*
  * Catálogo dos componentes do tema. Serve para revisão visual,
  * para o teste de contraste (axe) e para a regressão de capturas de tela.
- * Todos os textos vêm de src/i18n/pt-BR.json.
+ * Todos os textos vêm de textos.pt-BR.json desta funcionalidade.
  */
 
 const cores = [
