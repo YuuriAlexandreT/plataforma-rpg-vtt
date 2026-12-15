@@ -57,6 +57,9 @@ importers:
       '@vtt/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@vtt/rules-5e':
+        specifier: workspace:*
+        version: link:../../packages/rules-5e
       '@vtt/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -133,7 +136,11 @@ importers:
 
   packages/renderer: {}
 
-  packages/rules-5e: {}
+  packages/rules-5e:
+    dependencies:
+      '@vtt/protocol':
+        specifier: workspace:*
+        version: link:../protocol
 
   packages/ui:
     dependencies:

@@ -25,3 +25,4 @@
 | 15/12/2026 | Projeto dividido em 9 módulos com dono, interface pública única e branches `modulo/<nome>`; a Fase 0 só muda código de lugar | Permitir que várias pessoas, cada uma usando o Claude, trabalhem em paralelo sem conflito. Proposta aprovada pelo Yuri |
 | 15/12/2026 | Pacotes internos publicam o código-fonte na condição de export `fonte`; o app web compila direto dele, e serviços Node usam o `dist` | O app não precisa esperar o build dos pacotes, e o `tsc` continua gerando o pacote para o servidor |
 | 15/12/2026 | Tipos com ícone recebem o tipo do ícone como parâmetro (`Personagem<NomeDoIcone>`) | O contrato não depende do pacote de interface |
+| 15/12/2026 | Cálculos que citam nomes (atributo, classe, raça, antecedente) são criados no `rules-5e` com rótulos injetados (`criarCalculosDaFicha`) | O motor não guarda textos de interface, e a ficha continua mostrando exatamente as mesmas explicações |

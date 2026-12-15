@@ -4,6 +4,7 @@ import type {
   Encontro,
   Orcamento,
 } from "@vtt/protocol";
+import { dificuldade, orcamentoDoGrupo, xpDoEncontro as xpPelaBiblioteca } from "@vtt/rules-5e";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -79,62 +80,10 @@ export function criaturaDaBiblioteca(id: string): CriaturaDaBiblioteca | undefin
   return bibliotecaDeCriaturas.find((criatura) => criatura.id === id);
 }
 
-/** Orçamento de XP por personagem, por nível (SRD 5.2.1): baixa, moderada, alta. */
-const orcamentoPorNivel: readonly (readonly [number, number, number])[] = [
-  [50, 75, 100],
-  [100, 150, 200],
-  [150, 225, 400],
-  [250, 375, 500],
-  [500, 750, 1100],
-  [600, 1000, 1400],
-  [750, 1300, 1700],
-  [1000, 1700, 2100],
-  [1300, 2000, 2600],
-  [1600, 2300, 3100],
-  [1900, 2900, 4100],
-  [2200, 3700, 4700],
-  [2600, 4200, 5400],
-  [2900, 4900, 6200],
-  [3300, 5400, 7800],
-  [3800, 6100, 9800],
-  [4500, 7200, 11700],
-  [5000, 8700, 14200],
-  [5500, 10700, 17200],
-  [6400, 13200, 22000],
-];
-
-/** Soma o orçamento de cada personagem do grupo. */
-export function orcamentoDoGrupo(niveis: readonly number[]): Orcamento {
-  return niveis.reduce<Orcamento>(
-    (total, nivel) => {
-      const linha = orcamentoPorNivel[Math.min(Math.max(nivel, 1), 20) - 1] ?? [0, 0, 0];
-      return {
-        baixa: total.baixa + linha[0],
-        moderada: total.moderada + linha[1],
-        alta: total.alta + linha[2],
-      };
-    },
-    { baixa: 0, moderada: 0, alta: 0 },
-  );
-}
-
-/**
- * O encontro cabe na menor faixa cujo orçamento comporta o XP dele, como no
- * SRD: o Mestre escolhe a dificuldade e gasta o orçamento com criaturas.
- */
-export function dificuldade(xp: number, orcamento: Orcamento): Dificuldade {
-  if (xp <= 0) return "vazio";
-  if (xp <= orcamento.baixa) return "baixa";
-  if (xp <= orcamento.moderada) return "moderada";
-  if (xp <= orcamento.alta) return "alta";
-  return "acimaDoOrcamento";
-}
+export { dificuldade, orcamentoDoGrupo };
 
 export function xpDoEncontro(encontro: Encontro): number {
-  return Object.entries(encontro.criaturas).reduce(
-    (total, [id, quantidade]) => total + (criaturaDaBiblioteca(id)?.xp ?? 0) * quantidade,
-    0,
-  );
+  return xpPelaBiblioteca(encontro, (id) => criaturaDaBiblioteca(id)?.xp);
 }
 
 /** Grupo de exemplo da campanha do Mestre: três personagens de nível 3. */
