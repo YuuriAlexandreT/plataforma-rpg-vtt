@@ -20,7 +20,7 @@ Um RPG multiplayer no navegador. O grupo joga uma campanha compatível com a qui
 ## Documentos
 
 - [Plano completo da Etapa 1](https://claude.ai/artifact/Bp6J2XmJSf3e7MWxLYRmQz): análise de referências, arquitetura, banco de dados, telas, MVP, testes, riscos e custos.
-- [Decisões registradas](docs/decisoes.md)
+- [Decisões registradas](docs/decisoes/)
 - [Inventário de dependências e recursos externos](docs/dependencias.md)
 - [Estados das funcionalidades e critérios de pronto](docs/processo.md)
 
@@ -107,8 +107,11 @@ packages/content-srd  importador do SRD 5.2.1
 packages/db           esquema Prisma e migrações
 packages/ui           componentes visuais do tema
 packages/renderer     camada PixiJS
+tools/fronteiras          quem pode depender de quem (lint e teste)
 tools/verificar-licencas  bloqueia dependências com licença fora da política
 ```
+
+Cada módulo tem um `README.md` com o contrato e um `CLAUDE.md` com as regras para quem trabalha nele usando o Claude. O guia geral está no [`CLAUDE.md`](CLAUDE.md) da raiz.
 
 ## Licenças
 

@@ -1,0 +1,38 @@
+{
+  "pacotes": {
+    "@vtt/protocol": { "pasta": "packages/protocol", "pode": [] },
+    "@vtt/rules-5e": { "pasta": "packages/rules-5e", "pode": ["@vtt/protocol"] },
+    "@vtt/content-srd": { "pasta": "packages/content-srd", "pode": ["@vtt/protocol"] },
+    "@vtt/ui": { "pasta": "packages/ui", "pode": [] },
+    "@vtt/renderer": { "pasta": "packages/renderer", "pode": ["@vtt/protocol", "@vtt/ui"] },
+    "@vtt/db": { "pasta": "packages/db", "pode": ["@vtt/protocol"] },
+    "@vtt/api": {
+      "pasta": "apps/api",
+      "pode": ["@vtt/protocol", "@vtt/rules-5e", "@vtt/content-srd", "@vtt/db"]
+    },
+    "@vtt/game-server": {
+      "pasta": "apps/game-server",
+      "pode": ["@vtt/protocol", "@vtt/rules-5e", "@vtt/db"]
+    },
+    "@vtt/web": {
+      "pasta": "apps/web",
+      "pode": ["@vtt/protocol", "@vtt/rules-5e", "@vtt/content-srd", "@vtt/ui", "@vtt/renderer"]
+    }
+  },
+  "ferramentas": ["@vtt/icones", "@vtt/verificar-licencas", "@vtt/fronteiras"],
+  "funcionalidadesDoWeb": {
+    "pasta": "apps/web/src/funcionalidades",
+    "pode": {
+      "nucleo": [],
+      "conta": [],
+      "campanhas": [],
+      "personagem": ["inventario"],
+      "inventario": [],
+      "magias": ["personagem"],
+      "mesa": ["personagem", "inventario", "magias", "mestre"],
+      "mestre": [],
+      "configuracoes": ["conta"],
+      "plataforma": []
+    }
+  }
+}

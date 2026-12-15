@@ -1,0 +1,13 @@
+{
+  "name": "@vtt/fronteiras",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Tabela de dependências permitidas entre módulos e as regras de lint que a aplicam",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}
