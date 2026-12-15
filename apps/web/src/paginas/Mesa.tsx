@@ -308,6 +308,7 @@ export function Mesa({
         </div>
         {cena !== null && (
           <PainelLateral
+            campanhaId={campanha.id}
             estado={painel}
             aoMudar={setPainel}
             mestre={mestre}

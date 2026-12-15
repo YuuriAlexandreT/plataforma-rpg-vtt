@@ -176,6 +176,17 @@ test("as fichas abrem em abas no painel, pelo grupo e pelo aliado no mapa", asyn
   await page.addStyleTag({ content: "canvas { visibility: hidden; }" });
   await expect(page).toHaveScreenshot("mesa-fichas.png");
 
+  // Inventário e magias da Lira abrem ali mesmo, em abas dentro da ficha.
+  const partes = painel.getByRole("tablist", { name: "Partes da ficha de Lira Folha-de-Prata" });
+  await partes.getByRole("tab", { name: "Inventário" }).click();
+  await expect(painel.getByRole("list", { name: "Mochila" })).toBeVisible();
+  await semViolacoes(page, ["label-content-name-mismatch"]);
+  await expect(page).toHaveScreenshot("mesa-fichas-inventario.png");
+  await partes.getByRole("tab", { name: "Magias" }).click();
+  await expect(painel.getByRole("heading", { name: "Truques" })).toBeVisible();
+  await semViolacoes(page, ["label-content-name-mismatch"]);
+  await expect(page).toHaveScreenshot("mesa-fichas-magias.png");
+
   // Recolher o painel devolve o espaço ao mapa; as fichas continuam abertas.
   await page.addStyleTag({ content: "canvas { visibility: visible; }" });
   const mesa = page.getByTestId("mesa");
@@ -192,7 +203,7 @@ test("as fichas abrem em abas no painel, pelo grupo e pelo aliado no mapa", asyn
     .getByRole("complementary", { name: "Painel da mesa" })
     .getByRole("button", { name: "Fichas" })
     .click();
-  await expect(painel.getByRole("tab")).toHaveCount(2);
+  await expect(painel.getByRole("tablist", { name: "Fichas" }).getByRole("tab")).toHaveCount(2);
   await painel.getByRole("button", { name: "Fechar todas" }).click();
   await expect(painel).toBeHidden();
   await expect(page.getByText(/^Nenhuma ficha aberta\./)).toBeVisible();

@@ -1,8 +1,11 @@
-import { Botao, cn, Icone } from "@vtt/ui";
-import { useRef, type KeyboardEvent } from "react";
+import { Abas, Botao, cn, Icone } from "@vtt/ui";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { comSinal, FichaDoPersonagem } from "../componentes/FichaDoPersonagem.tsx";
+import { Inventario } from "../componentes/Inventario.tsx";
+import { LivroDeMagias } from "../componentes/LivroDeMagias.tsx";
 import type { PersonagemDemo } from "../demo/campanhas.ts";
+import { ehConjurador } from "../demo/magias.ts";
 import { METROS_POR_QUADRADO, type TokenDemo } from "../demo/mesa.ts";
 
 /** Fichas abertas no painel da mesa, em abas: ficam abertas enquanto o jogo segue. */
@@ -36,11 +39,13 @@ export function fecharFicha(estado: FichasAbertas, id: string): FichasAbertas {
  * funcionando ao lado, e o painel inteiro pode ser recolhido.
  */
 export function PainelDeFichas({
+  campanhaId,
   estado,
   tokens,
   personagens,
   aoMudar,
 }: {
+  campanhaId: string;
   estado: FichasAbertas;
   tokens: readonly TokenDemo[];
   personagens: readonly PersonagemDemo[];
@@ -48,6 +53,8 @@ export function PainelDeFichas({
 }) {
   const { t } = useTranslation();
   const lista = useRef<HTMLDivElement>(null);
+  // A seção (ficha, inventário, magias) fica a mesma ao trocar de personagem.
+  const [secao, setSecao] = useState<Secao>("ficha");
   const abertas = estado.abertas
     .map((id) => tokens.find((token) => token.id === id))
     .filter((token) => token !== undefined);
@@ -135,26 +142,73 @@ export function PainelDeFichas({
         className="min-h-0 flex-1 overflow-y-auto p-3"
       >
         <ConteudoDaFicha
+          campanhaId={campanhaId}
           token={ativa}
           personagem={personagens.find((item) => item.id === ativa.personagemId)}
+          secao={secao}
+          aoMudarSecao={setSecao}
         />
       </div>
     </section>
   );
 }
 
-/** A ficha completa de um personagem, ou a resumida de uma criatura. */
+type Secao = "ficha" | "inventario" | "magias";
+
+/**
+ * Um personagem tem ficha, inventário e (se conjura) magias, em abas; uma
+ * criatura tem só a ficha resumida.
+ */
 function ConteudoDaFicha({
+  campanhaId,
   token,
   personagem,
+  secao,
+  aoMudarSecao,
 }: {
+  campanhaId: string;
   token: TokenDemo;
   personagem: PersonagemDemo | undefined;
+  secao: Secao;
+  aoMudarSecao: (secao: Secao) => void;
 }) {
   const { t, i18n } = useTranslation();
   const metros = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
   if (personagem !== undefined) {
-    return <FichaDoPersonagem personagem={{ ...personagem, vidaAtual: token.vida }} />;
+    const conjura = ehConjurador(personagem.idDaClasse);
+    const abas = [
+      {
+        valor: "ficha" as const,
+        rotulo: t("mesa.fichas.secoes.ficha"),
+        conteudo: <FichaDoPersonagem personagem={{ ...personagem, vidaAtual: token.vida }} />,
+      },
+      {
+        valor: "inventario" as const,
+        rotulo: t("mesa.fichas.secoes.inventario"),
+        conteudo: <Inventario campanhaId={campanhaId} personagem={personagem} embutido />,
+      },
+      ...(conjura
+        ? [
+            {
+              valor: "magias" as const,
+              rotulo: t("mesa.fichas.secoes.magias"),
+              conteudo: <LivroDeMagias personagem={personagem} embutido />,
+            },
+          ]
+        : []),
+    ];
+    const valor = secao === "magias" && !conjura ? "ficha" : secao;
+    return (
+      <Abas
+        rotulo={t("mesa.fichas.secoes.rotulo", { nome: personagem.nome })}
+        abas={abas.map((aba) => ({
+          ...aba,
+          conteudo: <div className="pt-3">{aba.conteudo}</div>,
+        }))}
+        valor={valor}
+        aoMudar={aoMudarSecao}
+      />
+    );
   }
   return (
     <div className="flex flex-col gap-3">
