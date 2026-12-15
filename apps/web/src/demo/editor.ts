@@ -11,6 +11,7 @@ import {
   type TipoDeElemento,
   type TipoDeObjeto,
 } from "@vtt/protocol";
+import { FICHAS_DO_EDITOR } from "@vtt/content-srd";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -48,12 +49,7 @@ export type {
 };
 
 /** Criaturas de exemplo que a ferramenta Criaturas põe no mapa. */
-export const criaturasDoEditor = {
-  goblin: { nome: "Goblin", icone: "goblin", vidaMaxima: 7, ca: 15 },
-  lobo: { nome: "Lobo", icone: "lobo", vidaMaxima: 11, ca: 12 },
-  esqueleto: { nome: "Esqueleto", icone: "esqueleto", vidaMaxima: 13, ca: 13 },
-  aranha: { nome: "Aranha gigante", icone: "aranha", vidaMaxima: 26, ca: 14 },
-} as const satisfies Record<
+export const criaturasDoEditor = FICHAS_DO_EDITOR satisfies Record<
   TipoDeCriatura,
   { nome: string; icone: NomeDoIcone; vidaMaxima: number; ca: number }
 >;

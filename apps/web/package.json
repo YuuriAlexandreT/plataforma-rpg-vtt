@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
+    "@vtt/content-srd": "workspace:*",
     "@vtt/protocol": "workspace:*",
     "@vtt/rules-5e": "workspace:*",
     "@vtt/ui": "workspace:*",
