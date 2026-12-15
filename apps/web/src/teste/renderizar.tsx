@@ -4,7 +4,7 @@ import type { Roteador } from "../rotas.tsx";
 import { ProvedorDeDicas } from "@vtt/ui";
 import type { ReactElement } from "react";
 import { I18nextProvider } from "react-i18next";
-import { criarI18n, type OpcoesDoI18n } from "../i18n/configurar.ts";
+import { criarI18n, type OpcoesDoI18n } from "../funcionalidades/nucleo/i18n/configurar.ts";
 import { criarRoteador } from "../rotas.tsx";
 
 /** Renderiza um elemento com tradução e dicas, como em main.tsx. */

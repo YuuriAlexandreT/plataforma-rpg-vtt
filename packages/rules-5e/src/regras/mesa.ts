@@ -2,6 +2,9 @@ import type { Quadrado, Sala, Token } from "@vtt/protocol";
 
 /* Regras da mesa: chão, distância, acerto e iniciativa. */
 
+/** Cada quadrado da grade tem 1,5 m (5 pés). */
+export const METROS_POR_QUADRADO = 1.5;
+
 /** O quadrado está dentro de alguma sala (chão andável)? */
 export function ehChao(quadrado: Quadrado, salas: readonly Sala[]): boolean {
   return salas.some(

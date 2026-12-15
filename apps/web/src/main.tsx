@@ -3,7 +3,7 @@ import { ProvedorDeDicas } from "@vtt/ui";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
-import { criarI18n } from "./i18n/configurar.ts";
+import { criarI18n } from "./funcionalidades/nucleo/i18n/configurar.ts";
 import { criarRoteador } from "./rotas.tsx";
 import "./estilos.css";
 
