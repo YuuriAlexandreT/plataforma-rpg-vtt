@@ -68,6 +68,33 @@
 }
 
 /*
+ * Cursor de mão em tudo que é clicável. O Tailwind 4 deixou os botões com o
+ * cursor padrão; aqui ele volta para botões, abas, opções, caixas e arrastáveis.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="checkbox"]:not([data-disabled]),
+  [role="radio"]:not([data-disabled]),
+  [role="switch"]:not([data-disabled]),
+  [role="slider"],
+  label[for],
+  summary,
+  select,
+  [draggable="true"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/*
  * Preferências de acessibilidade, ligadas pela tela de configurações
  * (atributos no <html>) ou pelo sistema operacional.
  */
