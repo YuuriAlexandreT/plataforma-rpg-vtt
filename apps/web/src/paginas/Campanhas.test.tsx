@@ -10,7 +10,7 @@ function entrarComoAna() {
 }
 
 describe("sem sessão", () => {
-  it.each(["/campanhas", "/campanhas/sombras-de-valdoria", "/em-breve/mesa"])(
+  it.each(["/campanhas", "/campanhas/sombras-de-valdoria", "/campanhas/cripta-do-rei/painel"])(
     "%s leva para Entrar",
     async (caminho) => {
       const { roteador } = await renderizarRota(caminho);
@@ -127,19 +127,18 @@ describe("Seleção de personagem", () => {
     ).toHaveAttribute("aria-valuenow", "24");
   });
 
-  it("o painel do Mestre leva ao aviso de em breve, que volta ao salão", async () => {
+  it("o painel do Mestre abre e volta à campanha", async () => {
     const usuario = userEvent.setup();
     const { roteador } = await renderizarRota("/campanhas/cripta-do-rei");
     await usuario.click(await screen.findByRole("link", { name: "Abrir o painel do Mestre" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "Em breve" })).toBeInTheDocument();
     expect(
-      screen.getByText("O painel do Mestre chega no protótipo da issue #7."),
+      await screen.findByRole("heading", { level: 1, name: "Painel do Mestre" }),
     ).toBeInTheDocument();
-    await usuario.click(screen.getByRole("link", { name: "Voltar ao salão" }));
+    await usuario.click(screen.getByRole("link", { name: "Voltar à campanha" }));
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Salão das campanhas" }),
+      await screen.findByRole("heading", { level: 1, name: "Você é o Mestre desta campanha." }),
     ).toBeInTheDocument();
-    expect(roteador.state.location.pathname).toBe("/campanhas");
+    expect(roteador.state.location.pathname).toBe("/campanhas/cripta-do-rei");
   });
 
   it("sem personagem, convida a criar um", async () => {
@@ -160,7 +159,7 @@ describe("Seleção de personagem", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Abrir o painel do Mestre" })).toHaveAttribute(
       "href",
-      "/em-breve/painel",
+      "/campanhas/cripta-do-rei/painel",
     );
     expect(screen.queryByRole("list", { name: "Seus personagens" })).not.toBeInTheDocument();
   });
@@ -168,10 +167,5 @@ describe("Seleção de personagem", () => {
   it("uma campanha que não existe mostra o aviso", async () => {
     await renderizarRota("/campanhas/nao-existe");
     expect(await screen.findByText("Campanha não encontrada.")).toBeInTheDocument();
-  });
-
-  it("um recurso desconhecido em em-breve é página não encontrada", async () => {
-    await renderizarRota("/em-breve/qualquer-coisa");
-    expect(await screen.findByRole("heading", { level: 1 })).not.toHaveTextContent("Em breve");
   });
 });

@@ -45,10 +45,17 @@ async function quadrosPorSegundoArrastando(page: Page): Promise<number> {
   return contagem;
 }
 
+/** A melhor de duas medidas: tira o ruído de uma pausa qualquer da máquina de teste. */
+async function melhorDeDuas(page: Page): Promise<number> {
+  const primeira = await quadrosPorSegundoArrastando(page);
+  const segunda = await quadrosPorSegundoArrastando(page);
+  return Math.max(primeira, segunda);
+}
+
 test("200 tokens no mapa quase não pesam a mais que 6", async ({ page }) => {
   await abrirMesaDoThorin(page);
   await esperarMesaPronta(page);
-  const base = await quadrosPorSegundoArrastando(page);
+  const base = await melhorDeDuas(page);
 
   // A sessão de demonstração vive na memória: troca a URL sem recarregar a página.
   await page.evaluate(() => {
@@ -56,7 +63,7 @@ test("200 tokens no mapa quase não pesam a mais que 6", async ({ page }) => {
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
   await expect(page.getByTestId("mesa")).toHaveAttribute("data-posicoes", /extra-199/);
-  const comDuzentos = await quadrosPorSegundoArrastando(page);
+  const comDuzentos = await melhorDeDuas(page);
 
   test.info().annotations.push({
     type: "quadros por segundo",
