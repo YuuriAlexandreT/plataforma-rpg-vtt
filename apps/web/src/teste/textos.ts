@@ -1,4 +1,4 @@
-import { MARCA_FIM, MARCA_INICIO } from "../i18n/configurar.ts";
+import { MARCA_FIM, MARCA_INICIO } from "../funcionalidades/nucleo/i18n/configurar.ts";
 
 /** Atributos que leitores de tela ou o navegador mostram ao jogador. */
 const ATRIBUTOS_VISIVEIS = ["aria-label", "aria-valuetext", "title", "alt", "placeholder"];

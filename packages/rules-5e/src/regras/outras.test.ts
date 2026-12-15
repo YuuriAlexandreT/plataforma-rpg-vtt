@@ -18,7 +18,13 @@ import {
   maiorCirculo,
   quantosTruques,
 } from "./magias.js";
-import { chanceDeAcerto, distancia, ehChao, ordemDeIniciativa } from "./mesa.js";
+import {
+  chanceDeAcerto,
+  distancia,
+  ehChao,
+  METROS_POR_QUADRADO,
+  ordemDeIniciativa,
+} from "./mesa.js";
 import { item } from "./teste-dados.js";
 
 describe("magias", () => {
@@ -66,6 +72,7 @@ describe("mesa", () => {
     expect(ehChao({ x: 1, y: 2 }, salas)).toBe(true);
     expect(ehChao({ x: 3, y: 1 }, salas)).toBe(false);
     expect(distancia({ x: 0, y: 0 }, { x: 3, y: 2 })).toBe(3);
+    expect(3 * METROS_POR_QUADRADO).toBe(4.5);
     expect(chanceDeAcerto(5, 15)).toBe(55);
     expect(chanceDeAcerto(20, 5)).toBe(95);
     expect(chanceDeAcerto(0, 30)).toBe(5);

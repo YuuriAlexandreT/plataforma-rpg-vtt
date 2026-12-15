@@ -3,8 +3,8 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
 // O jsdom não tem WebGL: a mesa PixiJS dá lugar a um substituto que registra as chamadas.
-vi.mock("./mesa/MotorDaMesa.ts", () => import("./teste/motorFalso.ts"));
-vi.mock("./mesa/MotorDoEditor.ts", () => import("./teste/editorFalso.ts"));
+vi.mock("./funcionalidades/mesa/motor/MotorDaMesa.ts", () => import("./teste/motorFalso.ts"));
+vi.mock("./funcionalidades/mestre/motor/MotorDoEditor.ts", () => import("./teste/editorFalso.ts"));
 
 // O jsdom não implementa algumas APIs que o Radix usa para posicionar menus e dicas.
 class ResizeObserverFalso {
@@ -28,16 +28,17 @@ afterEach(() => {
 });
 
 // As contas de demonstração respondem na hora nos testes, e cada teste começa sem sessão.
-const { definirAtrasoDaDemo } = await import("./demo/contas.ts");
-const { useSessao } = await import("./demo/sessao.ts");
-const { definirAtrasoDasCampanhas, useCampanhasDemo } = await import("./demo/campanhas.ts");
-const { useConfiguracoes } = await import("./demo/configuracoes.ts");
-const { useRascunho } = await import("./demo/criacao.ts");
-const { useInventario } = await import("./demo/inventario.ts");
-const { useMagias } = await import("./demo/magias.ts");
-const { useMesa } = await import("./demo/mesa.ts");
-const { useEditor } = await import("./demo/editor.ts");
-const { usePainel } = await import("./demo/painel.ts");
+const { definirAtrasoDaDemo } = await import("./funcionalidades/nucleo/demo/contas.ts");
+const { useSessao } = await import("./funcionalidades/nucleo/demo/sessao.ts");
+const { definirAtrasoDasCampanhas, useCampanhasDemo } =
+  await import("./funcionalidades/nucleo/demo/campanhas.ts");
+const { useConfiguracoes } = await import("./funcionalidades/nucleo/demo/configuracoes.ts");
+const { useRascunho } = await import("./funcionalidades/personagem/estado/criacao.ts");
+const { useInventario } = await import("./funcionalidades/inventario/estado/inventario.ts");
+const { useMagias } = await import("./funcionalidades/magias/estado/magias.ts");
+const { useMesa } = await import("./funcionalidades/mesa/estado/mesa.ts");
+const { useEditor } = await import("./funcionalidades/mestre/estado/editor.ts");
+const { usePainel } = await import("./funcionalidades/mestre/estado/painel.ts");
 definirAtrasoDaDemo(0);
 definirAtrasoDasCampanhas(0);
 afterEach(() => {

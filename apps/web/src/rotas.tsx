@@ -10,35 +10,38 @@ import {
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
+import { Carregando, ErroDeCarga } from "./funcionalidades/nucleo/componentes/EstadosDeCarga.tsx";
 import {
   buscarCampanhaDemo,
   listarCampanhasDemo,
   type CampanhaDemo,
   type PersonagemDemo,
-} from "./demo/campanhas.ts";
-import { aplicarNoDocumento, useConfiguracoes } from "./demo/configuracoes.ts";
-import { passos, type Passo } from "./demo/criacao.ts";
-import { useSessao } from "./demo/sessao.ts";
-import { Cadastro } from "./paginas/Cadastro.tsx";
-import { Campanhas } from "./paginas/Campanhas.tsx";
-import { Catalogo } from "./paginas/Catalogo.tsx";
-import { Creditos } from "./paginas/Creditos.tsx";
-import { Ficha } from "./paginas/Ficha.tsx";
-import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
-import { Mesa } from "./paginas/Mesa.tsx";
-import { EditorDeCena } from "./paginas/EditorDeCena.tsx";
-import { EspacoDoMestre } from "./paginas/EspacoDoMestre.tsx";
-import { Roteiro } from "./paginas/Roteiro.tsx";
-import { PainelDoMestre } from "./paginas/PainelDoMestre.tsx";
-import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
-import { Configuracoes } from "./paginas/Configuracoes.tsx";
-import { CriadorDePersonagem } from "./paginas/CriadorDePersonagem.tsx";
-import { Entrar } from "./paginas/Entrar.tsx";
-import { NaoEncontrada } from "./paginas/NaoEncontrada.tsx";
-import { RecuperarSenha } from "./paginas/RecuperarSenha.tsx";
-import { SelecaoDePersonagem } from "./paginas/SelecaoDePersonagem.tsx";
-import { TelaInicial } from "./paginas/TelaInicial.tsx";
+} from "./funcionalidades/nucleo/demo/campanhas.ts";
+import {
+  aplicarNoDocumento,
+  useConfiguracoes,
+} from "./funcionalidades/nucleo/demo/configuracoes.ts";
+import { passos, type Passo } from "./funcionalidades/personagem/estado/criacao.ts";
+import { useSessao } from "./funcionalidades/nucleo/demo/sessao.ts";
+import { Cadastro } from "./funcionalidades/conta/paginas/Cadastro.tsx";
+import { Campanhas } from "./funcionalidades/campanhas/paginas/Campanhas.tsx";
+import { Catalogo } from "./funcionalidades/plataforma/paginas/Catalogo.tsx";
+import { Creditos } from "./funcionalidades/plataforma/paginas/Creditos.tsx";
+import { Ficha } from "./funcionalidades/personagem/paginas/Ficha.tsx";
+import { PaginaDasMagias } from "./funcionalidades/magias/paginas/PaginaDasMagias.tsx";
+import { Mesa } from "./funcionalidades/mesa/paginas/Mesa.tsx";
+import { EditorDeCena } from "./funcionalidades/mestre/paginas/EditorDeCena.tsx";
+import { EspacoDoMestre } from "./funcionalidades/mestre/paginas/EspacoDoMestre.tsx";
+import { Roteiro } from "./funcionalidades/mestre/paginas/Roteiro.tsx";
+import { PainelDoMestre } from "./funcionalidades/mestre/paginas/PainelDoMestre.tsx";
+import { PaginaDoInventario } from "./funcionalidades/inventario/paginas/PaginaDoInventario.tsx";
+import { Configuracoes } from "./funcionalidades/configuracoes/paginas/Configuracoes.tsx";
+import { CriadorDePersonagem } from "./funcionalidades/personagem/paginas/CriadorDePersonagem.tsx";
+import { Entrar } from "./funcionalidades/conta/paginas/Entrar.tsx";
+import { NaoEncontrada } from "./funcionalidades/plataforma/paginas/NaoEncontrada.tsx";
+import { RecuperarSenha } from "./funcionalidades/conta/paginas/RecuperarSenha.tsx";
+import { SelecaoDePersonagem } from "./funcionalidades/campanhas/paginas/SelecaoDePersonagem.tsx";
+import { TelaInicial } from "./funcionalidades/conta/paginas/TelaInicial.tsx";
 
 function Raiz() {
   const { t } = useTranslation();

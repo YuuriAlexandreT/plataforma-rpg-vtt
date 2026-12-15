@@ -43,5 +43,11 @@ export {
   type ResultadoDaMudanca,
 } from "./regras/inventario.js";
 export { danoMedio, rolarDano } from "./regras/dados.js";
-export { chanceDeAcerto, distancia, ehChao, ordemDeIniciativa } from "./regras/mesa.js";
+export {
+  chanceDeAcerto,
+  distancia,
+  ehChao,
+  METROS_POR_QUADRADO,
+  ordemDeIniciativa,
+} from "./regras/mesa.js";
 export { dificuldade, orcamentoDoGrupo, xpDoEncontro } from "./regras/encontros.js";
