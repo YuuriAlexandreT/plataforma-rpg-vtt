@@ -1,0 +1,39 @@
+# Dono de cada módulo: o GitHub pede a revisão do dono em todo PR que mexe na
+# pasta dele. Enquanto o projeto tiver um só responsável, todas as linhas
+# apontam para ele; troque a linha do módulo quando ele ganhar um dono.
+# A última linha que casa com o arquivo vence.
+
+*                                   @YuuriAlexandreT
+
+# M1 Contratos: mudança aqui afeta todos os módulos.
+/packages/protocol/                 @YuuriAlexandreT
+# M2 Motor de regras
+/packages/rules-5e/                 @YuuriAlexandreT
+# M3 Conteúdo do SRD
+/packages/content-srd/              @YuuriAlexandreT
+# M4 Sistema visual
+/packages/ui/                       @YuuriAlexandreT
+# M5 Renderizador
+/packages/renderer/                 @YuuriAlexandreT
+# M6 Persistência
+/packages/db/                       @YuuriAlexandreT
+# M7 API
+/apps/api/                          @YuuriAlexandreT
+# M8 Servidor de jogo
+/apps/game-server/                  @YuuriAlexandreT
+# M9 Cliente web, por funcionalidade
+/apps/web/                          @YuuriAlexandreT
+/apps/web/src/funcionalidades/nucleo/         @YuuriAlexandreT
+/apps/web/src/funcionalidades/conta/          @YuuriAlexandreT
+/apps/web/src/funcionalidades/campanhas/      @YuuriAlexandreT
+/apps/web/src/funcionalidades/personagem/     @YuuriAlexandreT
+/apps/web/src/funcionalidades/inventario/     @YuuriAlexandreT
+/apps/web/src/funcionalidades/magias/         @YuuriAlexandreT
+/apps/web/src/funcionalidades/mesa/           @YuuriAlexandreT
+/apps/web/src/funcionalidades/mestre/         @YuuriAlexandreT
+/apps/web/src/funcionalidades/configuracoes/  @YuuriAlexandreT
+/apps/web/src/funcionalidades/plataforma/     @YuuriAlexandreT
+
+# Arquitetura: quem pode depender de quem, e as decisões.
+/tools/fronteiras/fronteiras.json   @YuuriAlexandreT
+/docs/decisoes*                     @YuuriAlexandreT

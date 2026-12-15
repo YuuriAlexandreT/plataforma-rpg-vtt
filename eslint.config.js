@@ -4,6 +4,8 @@ import { defineConfig } from "eslint/config";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
+import tabelaDeFronteiras from "./tools/fronteiras/fronteiras.json" with { type: "json" };
+import { regrasDeFronteira } from "./tools/fronteiras/src/regras.ts";
 
 export default defineConfig(
   { ignores: ["**/dist/**", "**/coverage/**", "**/node_modules/**", "**/.turbo/**"] },
@@ -28,5 +30,7 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
   { files: ["eslint.config.js"], extends: [tseslint.configs.disableTypeChecked] },
+  // Quem pode importar quem: tools/fronteiras/fronteiras.json.
+  ...regrasDeFronteira(tabelaDeFronteiras),
   prettier,
 );
