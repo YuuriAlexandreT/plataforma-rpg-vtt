@@ -22,21 +22,30 @@ import { comSinal, NumeroComOrigem } from "./FichaDoPersonagem.tsx";
  * Livro de magias: truques e magias por círculo, espaços como gemas e
  * preparar com um clique, até o limite da classe e do nível.
  */
-export function LivroDeMagias({ personagem }: { personagem: PersonagemDemo }) {
+export function LivroDeMagias({
+  personagem,
+  embutido = false,
+}: {
+  personagem: PersonagemDemo;
+  /** Dentro do painel da mesa: sem o título da página, e a largura vem do painel. */
+  embutido?: boolean;
+}) {
   const { t } = useTranslation();
   const livro = useLivroDo(personagem);
   const classe = personagem.idDaClasse;
 
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
-          {t("magias.titulo")}
-        </h1>
-        <p data-sem-traducao className="text-pergaminho-suave">
-          {personagem.nome}
-        </p>
-      </header>
+    <div className="@container flex flex-col gap-6">
+      {!embutido && (
+        <header className="flex flex-col gap-1">
+          <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
+            {t("magias.titulo")}
+          </h1>
+          <p data-sem-traducao className="text-pergaminho-suave">
+            {personagem.nome}
+          </p>
+        </header>
+      )}
       {livro === null || !ehConjurador(classe) ? (
         <Painel>
           <p>{t("magias.naoConjura", { classe: personagem.classe })}</p>
@@ -83,7 +92,7 @@ function Conteudo({
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-[repeat(3,minmax(0,12rem))_minmax(0,1fr)]">
+      <div className="grid grid-cols-3 gap-4 @3xl:grid-cols-[repeat(3,minmax(0,12rem))_minmax(0,1fr)]">
         {destaques.map(({ chave, valor, texto }) => (
           <NumeroComOrigem
             key={chave}
@@ -167,7 +176,7 @@ function EspacosDeMagia({ personagem, livro }: { personagem: PersonagemDemo; liv
   return (
     <section
       aria-labelledby="titulo-dos-espacos"
-      className="flex flex-col gap-2 rounded-sm border border-ouro-escuro bg-couro px-4 py-3"
+      className="col-span-3 flex flex-col gap-2 rounded-sm border border-ouro-escuro bg-couro px-4 py-3 @3xl:col-span-1"
     >
       <h2 id="titulo-dos-espacos" className="text-xs text-pergaminho-suave">
         {t("magias.espacos")}
@@ -246,7 +255,7 @@ function ListaDeMagias({
   aoAlternar: (magia: MagiaDemo) => void;
 }) {
   return (
-    <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
       {magias.map((magia) => (
         <li key={magia.id}>
           <CartaoDeMagia

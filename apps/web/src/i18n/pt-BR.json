@@ -685,6 +685,12 @@
       "fechar": "Fechar",
       "fecharUma": "Fechar a ficha de {{nome}}",
       "fecharTodas": "Fechar todas",
+      "secoes": {
+        "rotulo": "Partes da ficha de {{nome}}",
+        "ficha": "Ficha",
+        "inventario": "Inventário",
+        "magias": "Magias"
+      },
       "nenhuma": "Nenhuma ficha aberta. Clique em alguém do grupo, à esquerda, ou num token aliado no mapa."
     },
     "coluna": "Grupo e seleção",

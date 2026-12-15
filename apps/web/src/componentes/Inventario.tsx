@@ -85,9 +85,12 @@ function mesmoLugar(a: Lugar | null, b: Lugar): boolean {
 export function Inventario({
   campanhaId,
   personagem,
+  embutido = false,
 }: {
   campanhaId: string;
   personagem: PersonagemDemo;
+  /** Dentro do painel da mesa: sem o título da página, e a largura vem do painel. */
+  embutido?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const inventario = useInventarioDo(personagem);
@@ -284,31 +287,35 @@ export function Inventario({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
-          {t("inventario.titulo")}
-        </h1>
-        <p data-sem-traducao className="text-pergaminho-suave">
-          {personagem.nome}
-        </p>
+    <div className="@container flex flex-col gap-6">
+      {embutido ? (
         <p className="text-sm text-pergaminho-suave">{t("inventario.comoUsar")}</p>
-      </header>
+      ) : (
+        <header className="flex flex-col gap-1">
+          <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
+            {t("inventario.titulo")}
+          </h1>
+          <p data-sem-traducao className="text-pergaminho-suave">
+            {personagem.nome}
+          </p>
+          <p className="text-sm text-pergaminho-suave">{t("inventario.comoUsar")}</p>
+        </header>
+      )}
 
       <p role="status" className="min-h-6 text-sm text-ouro-claro">
         {aviso}
       </p>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <div className="grid gap-6 @4xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <Painel titulo={t("inventario.equipamento")} aria-label={t("inventario.equipamento")}>
           <div className="flex items-start justify-between gap-3">
             {espacosDoBoneco(ladoEsquerdo)}
             <div className="flex flex-1 flex-col items-center gap-3 pt-6">
               <div
                 aria-hidden="true"
-                className="flex h-56 w-full items-center justify-center rounded-sm bg-couro/60"
+                className="flex h-40 w-full items-center justify-center rounded-sm bg-couro/60 @2xl:h-56"
               >
-                <Icone nome={personagem.icone} className="size-32 text-ouro-escuro" />
+                <Icone nome={personagem.icone} className="size-20 text-ouro-escuro @2xl:size-32" />
               </div>
               <dl className="grid w-full grid-cols-2 gap-2 text-center text-sm">
                 <div className="rounded-sm border border-ouro-escuro py-1">
@@ -519,7 +526,7 @@ function CelulaDoInventario({
         aoSoltar();
       }}
       className={cn(
-        "relative flex size-16 items-center justify-center rounded-sm border-2 bg-pedra transition-colors",
+        "relative flex size-12 items-center @2xl:size-16 justify-center rounded-sm border-2 bg-pedra transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
         item === null
           ? "border-dashed border-ouro-escuro/60"
@@ -532,11 +539,14 @@ function CelulaDoInventario({
     >
       {item === null ? (
         iconeDoVazio !== undefined && (
-          <Icone nome={iconeDoVazio} className="size-8 text-ouro-escuro/40" />
+          <Icone nome={iconeDoVazio} className="size-6 text-ouro-escuro/40 @2xl:size-8" />
         )
       ) : (
         <>
-          <Icone nome={item.icone} className={cn("size-10", textoDaRaridade[item.raridade])} />
+          <Icone
+            nome={item.icone}
+            className={cn("size-8 @2xl:size-10", textoDaRaridade[item.raridade])}
+          />
           {quantidade !== undefined && (
             <span
               data-sem-traducao

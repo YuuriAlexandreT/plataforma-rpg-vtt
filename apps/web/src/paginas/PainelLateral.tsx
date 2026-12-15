@@ -25,6 +25,7 @@ const ICONES: Record<AbaDoPainel, NomeDoIcone> = {
  * o mapa ganha o espaço.
  */
 export function PainelLateral({
+  campanhaId,
   estado,
   aoMudar,
   mestre,
@@ -34,6 +35,7 @@ export function PainelLateral({
   personagens,
   aoCentralizar,
 }: {
+  campanhaId: string;
   estado: EstadoDoPainel;
   aoMudar: (estado: EstadoDoPainel) => void;
   mestre: boolean;
@@ -118,6 +120,7 @@ export function PainelLateral({
               <RegistroDeAcoes />
             ) : aba === "fichas" ? (
               <PainelDeFichas
+                campanhaId={campanhaId}
                 estado={fichas}
                 tokens={tokens}
                 personagens={personagens}
