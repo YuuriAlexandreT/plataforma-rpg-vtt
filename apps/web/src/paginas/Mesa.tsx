@@ -20,11 +20,13 @@ import {
   type Quadrado,
   type TokenDemo,
 } from "../demo/mesa.ts";
+import { montarCenaDoMestre, salasReveladasDoMestre } from "../demo/mestre.ts";
 import type { MotorDaMesa } from "../mesa/MotorDaMesa.ts";
+import { FaixaDoMestre } from "./FaixaDoMestre.tsx";
 
 /**
  * Mesa de jogo do protótipo: o mapa em PixiJS com o HUD em React por cima,
- * conforme o esboço da seção 8 do plano.
+ * conforme o esboço da seção 8 do plano. Sem personagem, abre como Mestre.
  */
 export function Mesa({
   campanha,
@@ -32,7 +34,8 @@ export function Mesa({
   extras = 0,
 }: {
   campanha: CampanhaDemo;
-  personagem: PersonagemDemo;
+  /** Sem personagem, a mesa abre como Mestre, com a faixa do Mestre. */
+  personagem?: PersonagemDemo;
   /** Criaturas extras para medir o desempenho (?tokens=200). */
   extras?: number;
 }) {
@@ -46,20 +49,28 @@ export function Mesa({
   const [, redesenharMenu] = useState(0);
   const cena = useMesa((estado) => estado.cena);
   const recursos = useMesa((estado) => estado.recursos);
-  const meuId = personagem.id;
+  const mestre = personagem === undefined;
+  const meuId = useMesa((estado) => estado.meuToken) ?? "";
+  const salasReveladas = useMesa((estado) => estado.salasReveladas);
   const meu = cena?.tokens.find((token) => token.id === meuId);
+  const personagemId = personagem?.id ?? null;
 
   // Abre a cena uma vez por personagem; o estado vive na memória do navegador.
   useEffect(() => {
-    useMesa.getState().abrir(montarCena(campanha.personagens, extras), meuId);
-  }, [campanha.personagens, extras, meuId]);
+    if (personagemId === null) {
+      useMesa.getState().abrir(montarCenaDoMestre(), null, salasReveladasDoMestre);
+    } else {
+      useMesa.getState().abrir(montarCena(campanha.personagens, extras), personagemId);
+    }
+  }, [campanha.personagens, extras, personagemId]);
 
   const abrirMenu = useCallback(
     (id: string) => {
       const estado = useMesa.getState();
       const token = estado.cena?.tokens.find((item) => item.id === id);
+      const daVez = estado.cena?.tokens.find((item) => item.id === estado.meuToken);
       if (token === undefined) return;
-      if (token.lado === "inimigo") {
+      if (daVez !== undefined && token.lado !== daVez.lado) {
         if (mira) {
           setMira(false);
           atacar(id);
@@ -99,7 +110,7 @@ export function Mesa({
           if (useMesa.getState().mover(quadrado)) motor.current?.mostrarCaminho(null, null, false);
         },
         aoPassarNoChao: (quadrado) => {
-          mostrarCaminhoAte(motor.current, meuId, quadrado);
+          mostrarCaminhoAte(motor.current, useMesa.getState().meuToken ?? "", quadrado);
         },
         aoMoverCamera: () => {
           // Só redesenha o HUD se houver menu aberto para acompanhar o token.
@@ -112,7 +123,6 @@ export function Mesa({
       }
       if (criado === null) setSemWebgl(true);
       motor.current = criado;
-      criado?.destacarSelecionado(meuId);
       setMotorPronto(criado !== null);
     });
     return () => {
@@ -121,16 +131,30 @@ export function Mesa({
       motor.current = null;
       setMotorPronto(false);
     };
-  }, [temCena, meuId]);
+  }, [temCena]);
+
+  // O anel dourado acompanha quem joga: o personagem, ou o token da vez para o Mestre.
+  useEffect(() => {
+    motor.current?.destacarSelecionado(meuId === "" ? null : meuId);
+  }, [meuId, motorPronto]);
+
+  // Névoa nas salas cobertas; o Mestre vê através dela.
+  useEffect(() => {
+    if (cena === null) return;
+    motor.current?.mostrarNevoa(
+      cena.salas.filter((_, indice) => salasReveladas[indice] === false),
+      mestre,
+    );
+  }, [cena, salasReveladas, mestre, motorPronto]);
 
   // Mantém o desenho igual ao estado: posições, vida e alcance do movimento.
   useEffect(() => {
     if (cena === null) return;
-    motor.current?.atualizarTokens(cena.tokens);
+    motor.current?.atualizarTokens(visiveis(cena.tokens, mestre));
     motor.current?.mostrarAlcance(meu?.posicao ?? null, recursos.movimento, (q) =>
       ehChao(q, cena.salas),
     );
-  }, [cena, meu?.posicao, recursos.movimento, motorPronto]);
+  }, [cena, meu?.posicao, recursos.movimento, motorPronto, mestre]);
 
   function atacar(alvoId: string) {
     const resultado = useMesa.getState().atacar(alvoId);
@@ -151,9 +175,13 @@ export function Mesa({
 
   return (
     <div className="relative flex h-screen flex-col overflow-hidden bg-pedra text-pergaminho">
-      <p className="relative z-20 bg-magia/20 px-4 py-1 text-center text-xs">{t("mesa.demo")}</p>
+      <p className="relative z-20 bg-magia/20 px-4 py-1 text-center text-xs">
+        {t(mestre ? "mesa.mestre.demo" : "mesa.demo")}
+      </p>
       <main className="relative flex-1">
-        <h1 className="sr-only">{t("mesa.titulo", { cena: cena?.nome ?? "" })}</h1>
+        <h1 className="sr-only">
+          {t(mestre ? "mesa.mestre.titulo" : "mesa.titulo", { cena: cena?.nome ?? "" })}
+        </h1>
         <div
           ref={elementoDaMesa}
           data-testid="mesa"
@@ -176,7 +204,7 @@ export function Mesa({
         {cena !== null && (
           <>
             <FaixaDeIniciativa
-              tokens={cena.tokens}
+              tokens={visiveis(cena.tokens, mestre)}
               meuId={meuId}
               aoEscolher={(id) => {
                 abrirMenu(id);
@@ -190,6 +218,13 @@ export function Mesa({
               }}
             />
             <RegistroDeAcoes />
+            {mestre && (
+              <FaixaDoMestre
+                aoCentralizar={(id) => {
+                  motor.current?.centralizarEm(id);
+                }}
+              />
+            )}
           </>
         )}
 
@@ -232,6 +267,11 @@ export function Mesa({
       )}
     </div>
   );
+}
+
+/** Os jogadores não veem os tokens que o Mestre escondeu. */
+function visiveis(tokens: readonly TokenDemo[], mestre: boolean): readonly TokenDemo[] {
+  return mestre ? tokens : tokens.filter((token) => token.oculto !== true);
 }
 
 /** Desenha o caminho até o quadrado sob o ponteiro, verde se o movimento alcança. */

@@ -49,6 +49,6 @@ afterEach(() => {
   useMagias.getState().reiniciar();
   useEditor.getState().reiniciar();
   usePainel.getState().reiniciar();
-  useMesa.setState({ cena: null, meuToken: null, registro: [] });
+  useMesa.setState({ cena: null, meuToken: null, mestre: false, registro: [], historico: [] });
   localStorage.clear();
 });

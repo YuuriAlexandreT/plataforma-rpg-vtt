@@ -28,6 +28,11 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
         {campanha.papel === "mestre" ? (
           <div className="flex flex-wrap gap-3">
             <Botao comoFilho>
+              <Link to="/campanhas/$id/mesa" params={{ id: campanha.id }}>
+                {t("selecao.abrirMesa")}
+              </Link>
+            </Botao>
+            <Botao comoFilho variante="secundario">
               <Link to="/campanhas/$id/editor" params={{ id: campanha.id }}>
                 {t("selecao.abrirEditor")}
               </Link>

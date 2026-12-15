@@ -258,7 +258,8 @@
     "nivel": "nível {{nivel}}",
     "verFicha": "Ver ficha de {{nome}}",
     "verFichaCurto": "Ver ficha",
-    "abrirEditor": "Abrir o editor de cena"
+    "abrirEditor": "Abrir o editor de cena",
+    "abrirMesa": "Abrir a mesa como Mestre"
   },
   "configuracoes": {
     "titulo": "Configurações",
@@ -610,7 +611,54 @@
       "examinar": "{{nome}}: CA {{ca}}, vida {{vida}}/{{vidaMaxima}}.",
       "conversar": "{{nome}} rosna e não parece disposto a conversar.",
       "emBreve": "{{motivo}}",
-      "movimento": "{{nome}} anda {{metros}} m."
+      "movimento": "{{nome}} anda {{metros}} m.",
+      "inicioMestre": "O combate começou. Você joga a vez de cada combatente.",
+      "novaRodada": "Rodada {{rodada}}.",
+      "vezDe": "Vez de {{nome}}.",
+      "sobrescrito": "O Mestre mudou o dano de {{atacante}} em {{alvo}} de {{de}} para {{para}}.",
+      "desfeito": "O Mestre desfez a última ação."
+    },
+    "mestre": {
+      "demo": "Protótipo: o combate é de exemplo e nada é salvo. Como Mestre, você joga a vez de cada combatente.",
+      "faixa": "Faixa do Mestre",
+      "titulo": "Mesa do Mestre: {{cena}}",
+      "daVez": "Na vez: {{nome}}",
+      "desfazer": "Desfazer",
+      "nadaADesfazer": "Nada a desfazer",
+      "abas": "Seções da faixa do Mestre",
+      "aba": {
+        "cena": "Cena",
+        "nevoa": "Névoa",
+        "notas": "Notas"
+      },
+      "cena": {
+        "lista": "Tokens da cena",
+        "vida": "{{vida}}/{{vidaMaxima}} PV",
+        "escondido": "escondido",
+        "esconder": "Esconder {{nome}} dos jogadores",
+        "mostrar": "Mostrar {{nome}} aos jogadores",
+        "centralizar": "Centralizar em"
+      },
+      "nevoa": {
+        "ajuda": "Salas cobertas ficam escuras para os jogadores. Você as vê meio transparentes.",
+        "salas": {
+          "0": "Salão",
+          "1": "Corredor",
+          "2": "Câmara do fundo"
+        },
+        "revelada": "{{sala}} revelada"
+      },
+      "sobrescrever": {
+        "titulo": "Sobrescrever resultado",
+        "nenhum": "Ainda não houve ataque nesta mesa.",
+        "ultimo": "Último ataque: {{atacante}} em {{alvo}}, {{dano}} de dano.",
+        "dano": "Dano novo",
+        "aplicar": "Aplicar o dano novo"
+      },
+      "notas": {
+        "rotulo": "Notas secretas",
+        "ajuda": "As mesmas notas do painel do Mestre. Só você vê."
+      }
     }
   },
   "editor": {

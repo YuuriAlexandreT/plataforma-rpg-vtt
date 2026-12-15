@@ -96,3 +96,59 @@ test("andar até o goblin e atacar gasta a ação e o movimento", async ({ page 
   await expect(page.getByText("Rodada 2", { exact: true })).toBeVisible();
   await expect(page.getByText("Ação disponível", { exact: true })).toBeVisible();
 });
+
+async function abrirMesaDoMestre(page: Page) {
+  await page.goto("/entrar");
+  await page.getByRole("button", { name: "Entrar com a conta de teste" }).click();
+  await page.getByRole("link", { name: /A Cripta do Rei Esquecido/ }).click();
+  await page.getByRole("link", { name: "Abrir a mesa como Mestre" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Mesa do Mestre: Cripta: salão dos guardas",
+  );
+  await expect(page.getByTestId("mesa")).toHaveAttribute("data-pronta", "sim");
+  await page.evaluate(() => document.fonts.ready);
+}
+
+test("a faixa do Mestre passa no axe e tem captura de referência", async ({ page }) => {
+  await abrirMesaDoMestre(page);
+  const faixa = page.getByRole("complementary", { name: "Faixa do Mestre" });
+  await expect(faixa.getByText("Na vez: Bram Pedra-Funda")).toBeVisible();
+  await semViolacoes(page);
+  await page.addStyleTag({ content: "canvas { visibility: hidden; }" });
+  await expect(page).toHaveScreenshot("mesa-do-mestre.png");
+  await faixa.getByRole("tab", { name: "Névoa" }).click();
+  await semViolacoes(page);
+  await faixa.getByRole("tab", { name: "Notas" }).click();
+  await semViolacoes(page);
+});
+
+test("o Mestre passa a vez, revela uma sala, esconde um token e desfaz", async ({ page }) => {
+  await abrirMesaDoMestre(page);
+  const faixa = page.getByRole("complementary", { name: "Faixa do Mestre" });
+  const mesa = page.getByTestId("mesa");
+  await expect(mesa).toHaveAttribute("data-nevoa", "2");
+
+  await page.getByRole("button", { name: "Fim do turno" }).click();
+  await expect(faixa.getByText("Na vez: Nyx")).toBeVisible();
+
+  await faixa.getByRole("tab", { name: "Névoa" }).click();
+  await faixa.getByRole("checkbox", { name: "Corredor revelada" }).click();
+  await expect(mesa).toHaveAttribute("data-nevoa", "1");
+
+  await faixa.getByRole("tab", { name: "Cena" }).click();
+  await faixa.getByRole("button", { name: "Esconder Esqueleto 1 dos jogadores" }).click();
+  await expect(
+    faixa.getByRole("button", { name: "Mostrar Esqueleto 1 aos jogadores" }),
+  ).toBeVisible();
+
+  // Três passos para trás: o token volta, a névoa volta e a vez volta para o Bram.
+  await faixa.getByRole("button", { name: "Desfazer" }).click();
+  await expect(
+    faixa.getByRole("button", { name: "Esconder Esqueleto 1 dos jogadores" }),
+  ).toBeVisible();
+  await page.keyboard.press("Control+z");
+  await expect(mesa).toHaveAttribute("data-nevoa", "2");
+  await page.keyboard.press("Control+z");
+  await expect(faixa.getByText("Na vez: Bram Pedra-Funda")).toBeVisible();
+  await expect(faixa.getByRole("button", { name: "Desfazer" })).toBeDisabled();
+});
