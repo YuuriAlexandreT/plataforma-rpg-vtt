@@ -22,25 +22,32 @@ function motor(): MotorDaMesa {
 }
 
 function faixa() {
-  return screen.getByRole("complementary", { name: "Faixa do Mestre" });
+  return screen.getByRole("region", { name: "Ferramentas do Mestre" });
 }
 
-describe("Faixa do Mestre na mesa", () => {
+/** O Mestre abre a mesa na aba Mestre; o registro fica na aba ao lado. */
+async function verRegistro(usuario: ReturnType<typeof userEvent.setup>) {
+  await usuario.click(screen.getByRole("tab", { name: /^Registro/ }));
+  return screen.getByRole("log");
+}
+
+describe("Ferramentas do Mestre na mesa", () => {
   beforeEach(() => {
     MotorDaMesa.semWebgl = false;
     useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
   });
 
-  it("a campanha do Mestre leva à mesa com a faixa; a dos jogadores não tem essa mesa", async () => {
+  it("a campanha do Mestre leva à mesa com a aba do Mestre aberta; a dos jogadores não tem essa mesa", async () => {
     const usuario = userEvent.setup();
     const { roteador } = await renderizarRota("/campanhas/cripta-do-rei");
     await usuario.click(await screen.findByRole("link", { name: "Abrir a mesa como Mestre" }));
-    expect(await screen.findByRole("complementary", { name: "Faixa do Mestre" })).toBeVisible();
+    expect(await screen.findByRole("region", { name: "Ferramentas do Mestre" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Mestre" })).toHaveAttribute("aria-selected", "true");
     expect(roteador.state.location.pathname).toBe("/campanhas/cripta-do-rei/mesa");
     expect(within(faixa()).getByText("Na vez: Bram Pedra-Funda")).toBeInTheDocument();
     expect(within(faixa()).getByRole("button", { name: "Desfazer" })).toBeDisabled();
     expect(within(faixa()).getByText("Ainda não houve ataque nesta mesa.")).toBeInTheDocument();
-    expect(screen.getByRole("log")).toHaveTextContent(
+    expect(await verRegistro(usuario)).toHaveTextContent(
       "O combate começou. Você joga a vez de cada combatente.",
     );
 
@@ -62,14 +69,19 @@ describe("Faixa do Mestre na mesa", () => {
     await usuario.keyboard("{Control>}z{/Control}");
     expect(within(faixa()).getByText("Na vez: Bram Pedra-Funda")).toBeInTheDocument();
     expect(within(faixa()).getByRole("button", { name: "Desfazer" })).toBeDisabled();
-    expect(screen.getByRole("log")).toHaveTextContent("O Mestre desfez a última ação.");
+    // O atalho vale com qualquer aba do painel aberta.
+    expect(await verRegistro(usuario)).toHaveTextContent("O Mestre desfez a última ação.");
+    await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
+    await usuario.keyboard("{Control>}z{/Control}");
+    expect(screen.getByRole("log")).toHaveTextContent(/O Mestre desfez a última ação\.$/);
   });
 
-  it("a lista da cena esconde e mostra tokens e centraliza a câmera", async () => {
+  it("a lista das criaturas esconde e mostra tokens e centraliza a câmera", async () => {
     const usuario = userEvent.setup();
     await abrirMesaDoMestre();
-    const lista = within(faixa()).getByRole("list", { name: "Tokens da cena" });
-    expect(within(lista).getAllByRole("listitem")).toHaveLength(7);
+    // O grupo fica na coluna da esquerda; a lista do Mestre traz só as criaturas.
+    const lista = within(faixa()).getByRole("list", { name: "Criaturas da cena" });
+    expect(within(lista).getAllByRole("listitem")).toHaveLength(4);
     expect(within(lista).getAllByText("escondido")).toHaveLength(2);
 
     const esconder = within(lista).getByRole("button", {
@@ -136,21 +148,21 @@ describe("Faixa do Mestre na mesa", () => {
     await usuario.clear(campo);
     await usuario.type(campo, "13");
     await usuario.click(within(faixa()).getByRole("button", { name: "Aplicar o dano novo" }));
-    expect(screen.getByRole("log")).toHaveTextContent(
-      "O Mestre mudou o dano de Bram Pedra-Funda em Esqueleto 1 de 9 para 13.",
-    );
     expect(useMesa.getState().cena?.tokens.find((token) => token.id === "esqueleto-1")?.vida).toBe(
       0,
     );
     expect(
       within(faixa()).getByText("Último ataque: Bram Pedra-Funda em Esqueleto 1, 13 de dano."),
     ).toBeInTheDocument();
+    expect(await verRegistro(usuario)).toHaveTextContent(
+      "O Mestre mudou o dano de Bram Pedra-Funda em Esqueleto 1 de 9 para 13.",
+    );
   });
 
-  it("na mesa do jogador não há faixa e o que o Mestre esconde some do mapa", async () => {
+  it("na mesa do jogador não há aba do Mestre e o que o Mestre esconde some do mapa", async () => {
     await renderizarRota("/campanhas/sombras-de-valdoria/mesa/thorin");
     await screen.findByRole("heading", { level: 1, name: "Mesa: Salão do Rei Goblin" });
-    expect(screen.queryByRole("complementary", { name: "Faixa do Mestre" })).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Mestre" })).toBeNull();
     act(() => {
       useMesa.getState().alternarOculto("lobo");
     });

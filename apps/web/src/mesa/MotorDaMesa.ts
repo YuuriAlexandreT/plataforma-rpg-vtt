@@ -44,6 +44,7 @@ export class MotorDaMesa {
   /** Um só anel dourado, que acompanha o token selecionado. */
   private readonly anel = new Graphics();
   private selecionado: string | null = null;
+  private observador: ResizeObserver | null = null;
 
   private constructor(
     app: Application,
@@ -104,6 +105,14 @@ export class MotorDaMesa {
     this.atualizarTokens(cena.tokens);
     this.enquadrar(larguraDoMundo, alturaDoMundo);
 
+    // O Pixi só acompanha a janela; o painel da direita recolhe e abre sem mudar a janela.
+    if (typeof ResizeObserver !== "undefined") {
+      this.observador = new ResizeObserver(() => {
+        app.queueResize();
+      });
+      this.observador.observe(elemento);
+    }
+
     app.renderer.on("resize", (largura: number, altura: number) => {
       this.viewport.resize(largura, altura, larguraDoMundo, alturaDoMundo);
       this.publicarPosicoes();
@@ -112,11 +121,11 @@ export class MotorDaMesa {
   }
 
   /**
-   * Mostra o mapa inteiro na área livre do HUD: à direita dos retratos do
-   * grupo e abaixo da faixa de iniciativa.
+   * Mostra o mapa inteiro na área livre: o grupo e o painel ficam em colunas
+   * fora do mapa, e só a faixa de iniciativa fica por cima, no topo.
    */
   private enquadrar(largura: number, altura: number): void {
-    const margem = { esquerda: 240, topo: 110, direita: 16, baixo: 16 };
+    const margem = { esquerda: 16, topo: 110, direita: 16, baixo: 16 };
     const livreX = Math.max(this.viewport.screenWidth - margem.esquerda - margem.direita, 100);
     const livreY = Math.max(this.viewport.screenHeight - margem.topo - margem.baixo, 100);
     const escala = Math.min(livreX / largura, livreY / altura, 1);
@@ -364,6 +373,7 @@ export class MotorDaMesa {
   }
 
   destruir(): void {
+    this.observador?.disconnect();
     this.texturas.destruir();
     this.app.destroy(true, { children: true });
   }

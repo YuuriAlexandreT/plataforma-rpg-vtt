@@ -621,7 +621,7 @@
     },
     "mestre": {
       "demo": "Protótipo: o combate é de exemplo e nada é salvo. Como Mestre, você joga a vez de cada combatente.",
-      "faixa": "Faixa do Mestre",
+      "faixa": "Ferramentas do Mestre",
       "titulo": "Mesa do Mestre: {{cena}}",
       "daVez": "Na vez: {{nome}}",
       "desfazer": "Desfazer",
@@ -633,7 +633,7 @@
         "notas": "Notas"
       },
       "cena": {
-        "lista": "Tokens da cena",
+        "lista": "Criaturas da cena",
         "vida": "{{vida}}/{{vidaMaxima}} PV",
         "escondido": "escondido",
         "esconder": "Esconder {{nome}} dos jogadores",
@@ -684,9 +684,26 @@
       "doGrupo": "Fichas do grupo",
       "fechar": "Fechar",
       "fecharUma": "Fechar a ficha de {{nome}}",
-      "minimizar": "Minimizar",
-      "mostrar": "Mostrar",
-      "fecharTodas": "Fechar todas"
+      "fecharTodas": "Fechar todas",
+      "nenhuma": "Nenhuma ficha aberta. Clique em alguém do grupo, à esquerda, ou num token aliado no mapa."
+    },
+    "coluna": "Grupo e seleção",
+    "classeENivel": "{{classe}}, nível {{nivel}}",
+    "selecionado": {
+      "alvo": "Alvo",
+      "naVez": "Na vez",
+      "voce": "Você",
+      "dados": "CA {{ca}} · PV {{vida}}/{{vidaMaxima}}",
+      "previsao": "Seu ataque: {{arma}}, {{chance}}% de acerto, {{dano}}"
+    },
+    "painel": {
+      "titulo": "Painel da mesa",
+      "abas": "Seções do painel",
+      "registro": "Registro",
+      "registroNovas": "Registro ({{novas}})",
+      "fichas": "Fichas",
+      "mestre": "Mestre",
+      "recolher": "Recolher"
     }
   },
   "editor": {

@@ -5,21 +5,20 @@ import { comSinal, FichaDoPersonagem } from "../componentes/FichaDoPersonagem.ts
 import type { PersonagemDemo } from "../demo/campanhas.ts";
 import { METROS_POR_QUADRADO, type TokenDemo } from "../demo/mesa.ts";
 
-/** Fichas abertas sobre a mesa, em abas: ficam abertas enquanto o jogo segue. */
+/** Fichas abertas no painel da mesa, em abas: ficam abertas enquanto o jogo segue. */
 export interface FichasAbertas {
   abertas: string[];
   ativa: string | null;
-  minimizado: boolean;
 }
 
-export const nenhumaFicha: FichasAbertas = { abertas: [], ativa: null, minimizado: false };
+export const nenhumaFicha: FichasAbertas = { abertas: [], ativa: null };
 
 /** Abre (ou traz para a frente) as fichas pedidas; a última vira a aba ativa. */
 export function abrirFichas(estado: FichasAbertas, ids: readonly string[]): FichasAbertas {
   if (ids.length === 0) return estado;
   const abertas = [...estado.abertas];
   for (const id of ids) if (!abertas.includes(id)) abertas.push(id);
-  return { abertas, ativa: ids.at(-1) ?? estado.ativa, minimizado: false };
+  return { abertas, ativa: ids.at(-1) ?? estado.ativa };
 }
 
 /** Fecha uma aba; a ativa passa para a vizinha. */
@@ -33,8 +32,8 @@ export function fecharFicha(estado: FichasAbertas, id: string): FichasAbertas {
 }
 
 /**
- * Painel com uma aba por ficha aberta. Não é modal: o mapa e o HUD continuam
- * funcionando, e o painel pode ser minimizado para só a barra de abas.
+ * Aba "Fichas" do painel lateral: uma aba por ficha aberta. O mapa continua
+ * funcionando ao lado, e o painel inteiro pode ser recolhido.
  */
 export function PainelDeFichas({
   estado,
@@ -52,9 +51,10 @@ export function PainelDeFichas({
   const abertas = estado.abertas
     .map((id) => tokens.find((token) => token.id === id))
     .filter((token) => token !== undefined);
-  if (abertas.length === 0) return null;
   const ativa = abertas.find((token) => token.id === estado.ativa) ?? abertas[0];
-  if (ativa === undefined) return null;
+  if (ativa === undefined) {
+    return <p className="p-3 text-sm text-pergaminho-suave">{t("mesa.fichas.nenhuma")}</p>;
+  }
 
   function aoTeclar(evento: KeyboardEvent<HTMLDivElement>) {
     const indice = abertas.findIndex((token) => token.id === ativa?.id);
@@ -68,20 +68,14 @@ export function PainelDeFichas({
   }
 
   return (
-    <section
-      aria-label={t("mesa.fichas.titulo")}
-      className={cn(
-        "absolute top-20 left-60 z-20 flex w-[min(44rem,calc(100%-16rem))] flex-col rounded-sm border border-ouro-escuro bg-couro/95 shadow-[0_16px_48px_rgb(0_0_0/0.6)]",
-        !estado.minimizado && "bottom-3",
-      )}
-    >
-      <div className="flex items-end gap-2 border-b border-ouro-escuro px-2 pt-2">
+    <section aria-label={t("mesa.fichas.titulo")} className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-col gap-2 border-b border-ouro-escuro/60 px-3 pt-3">
         <div
           ref={lista}
           role="tablist"
           aria-label={t("mesa.fichas.abas")}
           onKeyDown={aoTeclar}
-          className="flex min-w-0 flex-1 gap-1 overflow-x-auto"
+          className="flex flex-wrap gap-1"
         >
           {abertas.map((token) => {
             const selecionada = token.id === ativa.id;
@@ -96,14 +90,14 @@ export function PainelDeFichas({
                 aria-controls="painel-da-ficha"
                 tabIndex={selecionada ? 0 : -1}
                 onClick={() => {
-                  aoMudar({ ...estado, ativa: token.id, minimizado: false });
+                  aoMudar({ ...estado, ativa: token.id });
                 }}
                 className={cn(
-                  "-mb-px flex shrink-0 items-center gap-1.5 rounded-t-sm border border-transparent px-3 py-1.5 text-sm",
+                  "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs",
                   "hover:text-ouro-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
                   selecionada
-                    ? "border-ouro-escuro border-b-couro bg-couro text-ouro"
-                    : "text-pergaminho-suave",
+                    ? "border-ouro bg-pedra text-ouro-claro"
+                    : "border-ouro-escuro/60 text-pergaminho-suave",
                 )}
               >
                 <Icone nome={token.icone} className="size-4" />
@@ -112,7 +106,7 @@ export function PainelDeFichas({
             );
           })}
         </div>
-        <div className="flex shrink-0 gap-1 pb-1.5">
+        <div className="flex gap-1 pb-2">
           <Botao
             tamanho="pequeno"
             variante="secundario"
@@ -122,17 +116,6 @@ export function PainelDeFichas({
             aria-label={t("mesa.fichas.fecharUma", { nome: ativa.nome })}
           >
             {t("mesa.fichas.fechar")}
-          </Botao>
-          <Botao
-            tamanho="pequeno"
-            variante="secundario"
-            aria-expanded={!estado.minimizado}
-            aria-controls="painel-da-ficha"
-            onClick={() => {
-              aoMudar({ ...estado, minimizado: !estado.minimizado });
-            }}
-          >
-            {t(estado.minimizado ? "mesa.fichas.mostrar" : "mesa.fichas.minimizar")}
           </Botao>
           <Botao
             tamanho="pequeno"
@@ -149,8 +132,7 @@ export function PainelDeFichas({
         id="painel-da-ficha"
         role="tabpanel"
         aria-labelledby={`aba-ficha-${ativa.id}`}
-        hidden={estado.minimizado}
-        className="min-h-0 flex-1 overflow-y-auto p-4"
+        className="min-h-0 flex-1 overflow-y-auto p-3"
       >
         <ConteudoDaFicha
           token={ativa}

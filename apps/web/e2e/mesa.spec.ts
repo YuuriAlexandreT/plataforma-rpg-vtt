@@ -110,9 +110,9 @@ async function abrirMesaDoMestre(page: Page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-test("a faixa do Mestre passa no axe e tem captura de referência", async ({ page }) => {
+test("as ferramentas do Mestre passam no axe e tem captura de referência", async ({ page }) => {
   await abrirMesaDoMestre(page);
-  const faixa = page.getByRole("complementary", { name: "Faixa do Mestre" });
+  const faixa = page.getByRole("region", { name: "Ferramentas do Mestre" });
   await expect(faixa.getByText("Na vez: Bram Pedra-Funda")).toBeVisible();
   await semViolacoes(page);
   await page.addStyleTag({ content: "canvas { visibility: hidden; }" });
@@ -125,7 +125,7 @@ test("a faixa do Mestre passa no axe e tem captura de referência", async ({ pag
 
 test("o Mestre passa a vez, revela uma sala, esconde um token e desfaz", async ({ page }) => {
   await abrirMesaDoMestre(page);
-  const faixa = page.getByRole("complementary", { name: "Faixa do Mestre" });
+  const faixa = page.getByRole("region", { name: "Ferramentas do Mestre" });
   const mesa = page.getByTestId("mesa");
   await expect(mesa).toHaveAttribute("data-nevoa", "2");
 
@@ -154,12 +154,9 @@ test("o Mestre passa a vez, revela uma sala, esconde um token e desfaz", async (
   await expect(faixa.getByRole("button", { name: "Desfazer" })).toBeDisabled();
 });
 
-test("as fichas abrem em abas sobre a mesa, pelo retrato e pelo aliado no mapa", async ({
-  page,
-}) => {
+test("as fichas abrem em abas no painel, pelo grupo e pelo aliado no mapa", async ({ page }) => {
   await abrirMesaDoThorin(page);
   const posicoes = await posicoesDosTokens(page);
-  // Primeiro o aliado no mapa (o painel aberto cobre parte do mapa), depois o retrato.
   const [x, y] = posicoes["seren"] ?? [0, 0];
   await page.mouse.click(x, y);
   const painel = page.getByRole("region", { name: "Fichas abertas" });
@@ -179,10 +176,26 @@ test("as fichas abrem em abas sobre a mesa, pelo retrato e pelo aliado no mapa",
   await page.addStyleTag({ content: "canvas { visibility: hidden; }" });
   await expect(page).toHaveScreenshot("mesa-fichas.png");
 
-  await painel.getByRole("button", { name: "Minimizar" }).click();
-  await expect(painel.getByRole("tabpanel")).toBeHidden();
+  // Recolher o painel devolve o espaço ao mapa; as fichas continuam abertas.
+  await page.addStyleTag({ content: "canvas { visibility: visible; }" });
+  const mesa = page.getByTestId("mesa");
+  const antes = (await mesa.boundingBox())?.width ?? 0;
+  await page.getByRole("button", { name: "Recolher" }).click();
+  await expect(painel).toBeHidden();
+  await expect
+    .poll(async () => (await mesa.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(antes + 300);
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector("canvas")?.clientWidth ?? 0))
+    .toBeGreaterThan(antes + 300);
+  await page
+    .getByRole("complementary", { name: "Painel da mesa" })
+    .getByRole("button", { name: "Fichas" })
+    .click();
+  await expect(painel.getByRole("tab")).toHaveCount(2);
   await painel.getByRole("button", { name: "Fechar todas" }).click();
   await expect(painel).toBeHidden();
+  await expect(page.getByText(/^Nenhuma ficha aberta\./)).toBeVisible();
 });
 
 test("o Mestre abre a ficha resumida de uma criatura pelo menu", async ({ page }) => {

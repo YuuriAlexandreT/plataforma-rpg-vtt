@@ -7,20 +7,13 @@ import { usePainel } from "../demo/painel.ts";
 type AbaDaFaixa = "cena" | "nevoa" | "notas";
 
 /**
- * Faixa do Mestre na mesa (seção 8 do plano): quem está na vez, Desfazer,
- * Sobrescrever resultado e, em abas, a lista da cena, a névoa e as notas secretas.
+ * Ctrl+Z desfaz a última ação do Mestre, menos quando o foco está num campo de
+ * texto (lá o navegador desfaz o texto). Fica na mesa, e não na aba do Mestre,
+ * para valer com qualquer aba do painel aberta.
  */
-export function FaixaDoMestre({ aoCentralizar }: { aoCentralizar: (id: string) => void }) {
-  const { t } = useTranslation();
-  const [aba, setAba] = useState<AbaDaFaixa>("cena");
-  const daVez = useMesa((estado) =>
-    estado.cena?.tokens.find((token) => token.id === estado.meuToken),
-  );
-  const podeDesfazer = useMesa((estado) => estado.historico.length > 0);
-  const desfazer = useMesa((estado) => estado.desfazer);
-
-  // Ctrl+Z desfaz, menos quando o foco está num campo de texto (lá o navegador desfaz o texto).
+export function useAtalhoDeDesfazer(ativo: boolean) {
   useEffect(() => {
+    if (!ativo) return;
     function aoTeclar(evento: globalThis.KeyboardEvent) {
       const alvo = evento.target as HTMLElement | null;
       const digitando = alvo?.closest("input, textarea") != null;
@@ -33,13 +26,24 @@ export function FaixaDoMestre({ aoCentralizar }: { aoCentralizar: (id: string) =
     return () => {
       document.removeEventListener("keydown", aoTeclar);
     };
-  }, []);
+  }, [ativo]);
+}
+
+/**
+ * Aba "Mestre" do painel lateral (seção 8 do plano): quem está na vez, Desfazer,
+ * Sobrescrever resultado e, em abas, as criaturas da cena, a névoa e as notas secretas.
+ */
+export function FaixaDoMestre({ aoCentralizar }: { aoCentralizar: (id: string) => void }) {
+  const { t } = useTranslation();
+  const [aba, setAba] = useState<AbaDaFaixa>("cena");
+  const daVez = useMesa((estado) =>
+    estado.cena?.tokens.find((token) => token.id === estado.meuToken),
+  );
+  const podeDesfazer = useMesa((estado) => estado.historico.length > 0);
+  const desfazer = useMesa((estado) => estado.desfazer);
 
   return (
-    <aside
-      aria-label={t("mesa.mestre.faixa")}
-      className="absolute top-3 right-3 z-10 flex max-h-[calc(100%-15rem)] w-80 flex-col gap-3 overflow-y-auto rounded-sm border border-ouro-escuro bg-pedra/95 p-3"
-    >
+    <section aria-label={t("mesa.mestre.faixa")} className="flex flex-col gap-3 p-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm">{t("mesa.mestre.daVez", { nome: daVez?.nome ?? "" })}</p>
         <Botao
@@ -69,7 +73,7 @@ export function FaixaDoMestre({ aoCentralizar }: { aoCentralizar: (id: string) =
           { valor: "notas", rotulo: t("mesa.mestre.aba.notas"), conteudo: <Notas /> },
         ]}
       />
-    </aside>
+    </section>
   );
 }
 
@@ -132,7 +136,9 @@ function FormularioDoDano({ ataque }: { ataque: EntradaDoRegistro }) {
 
 function ListaDaCena({ aoCentralizar }: { aoCentralizar: (id: string) => void }) {
   const { t } = useTranslation();
-  const tokens = useMesa((estado) => estado.cena?.tokens ?? []);
+  // O grupo já está na coluna da esquerda; aqui ficam só as criaturas.
+  const todos = useMesa((estado) => estado.cena?.tokens);
+  const tokens = (todos ?? []).filter((token) => token.lado !== "grupo");
   const alternarOculto = useMesa((estado) => estado.alternarOculto);
   return (
     <ul aria-label={t("mesa.mestre.cena.lista")} className="flex flex-col gap-1 pt-2">
