@@ -17,6 +17,7 @@
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
     "@vtt/protocol": "workspace:*",
+    "@vtt/rules-5e": "workspace:*",
     "@vtt/ui": "workspace:*",
     "i18next": "27.2.12",
     "pixi-viewport": "7.1.0",

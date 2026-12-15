@@ -1,8 +1,14 @@
 import type { ClasseConjuradora, Escola, LivroDeMagias, Magia } from "@vtt/protocol";
 import { create } from "zustand";
 import type { PersonagemDemo } from "./campanhas.ts";
-import { modificador, type Atributo, type IdDaClasse } from "./criacao.ts";
-import { bonusDeProficiencia, type ValorComOrigem } from "./ficha.ts";
+import {
+  ATRIBUTO_DE_CONJURACAO,
+  ehConjurador,
+  espacosDeMagia,
+  limiteDePreparadas,
+  maiorCirculo,
+  quantosTruques,
+} from "@vtt/rules-5e";
 
 /*
  * Magias de EXEMPLO para o protótipo do livro de magias: uma amostra do
@@ -349,107 +355,11 @@ export const magias: readonly MagiaDemo[] = [
   },
 ];
 
-export function ehConjurador(classe: IdDaClasse): classe is ClasseConjuradora {
-  return classe === "clerigo" || classe === "mago";
-}
+export { ehConjurador, espacosDeMagia, limiteDePreparadas, maiorCirculo, quantosTruques };
+export { ataqueDeMagia, cdDeMagia } from "./ficha.ts";
 
 /** Atributo de conjuração de cada classe. */
-export const atributoDeConjuracao: Record<ClasseConjuradora, Atributo> = {
-  clerigo: "sabedoria",
-  mago: "inteligencia",
-};
-
-/** Espaços de magia por círculo de um conjurador completo, do nível 1 ao 20 (SRD). */
-const espacosPorNivel: readonly (readonly number[])[] = [
-  [2],
-  [3],
-  [4, 2],
-  [4, 3],
-  [4, 3, 2],
-  [4, 3, 3],
-  [4, 3, 3, 1],
-  [4, 3, 3, 2],
-  [4, 3, 3, 3, 1],
-  [4, 3, 3, 3, 2],
-  [4, 3, 3, 3, 2, 1],
-  [4, 3, 3, 3, 2, 1],
-  [4, 3, 3, 3, 2, 1, 1],
-  [4, 3, 3, 3, 2, 1, 1],
-  [4, 3, 3, 3, 2, 1, 1, 1],
-  [4, 3, 3, 3, 2, 1, 1, 1],
-  [4, 3, 3, 3, 2, 1, 1, 1, 1],
-  [4, 3, 3, 3, 3, 1, 1, 1, 1],
-  [4, 3, 3, 3, 3, 2, 1, 1, 1],
-  [4, 3, 3, 3, 3, 2, 2, 1, 1],
-];
-
-/** Espaços de cada círculo: o índice 0 é o 1º círculo. */
-export function espacosDeMagia(nivel: number): readonly number[] {
-  return espacosPorNivel[Math.min(Math.max(nivel, 1), 20) - 1] ?? [];
-}
-
-/** Quantas magias preparadas cada classe pode ter, do nível 1 ao 20 (SRD 5.2.1). */
-const preparadasPorNivel: Record<ClasseConjuradora, readonly number[]> = {
-  clerigo: [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22],
-  mago: [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25],
-};
-
-export function limiteDePreparadas(classe: ClasseConjuradora, nivel: number): number {
-  return preparadasPorNivel[classe][Math.min(Math.max(nivel, 1), 20) - 1] ?? 0;
-}
-
-/** Truques conhecidos: 3 até o nível 3, 4 até o 9, depois 5. */
-export function quantosTruques(nivel: number): number {
-  if (nivel >= 10) return 5;
-  if (nivel >= 4) return 4;
-  return 3;
-}
-
-function parteDeConjuracao(personagem: PersonagemDemo, classe: ClasseConjuradora) {
-  const atributo = atributoDeConjuracao[classe];
-  return {
-    atributo,
-    mod: modificador(personagem.atributos[atributo]),
-    proficiencia: bonusDeProficiencia(personagem.nivel),
-  };
-}
-
-const nomeDoAtributo: Record<Atributo, string> = {
-  forca: "Força",
-  destreza: "Destreza",
-  constituicao: "Constituição",
-  inteligencia: "Inteligência",
-  sabedoria: "Sabedoria",
-  carisma: "Carisma",
-};
-
-/** CD para resistir às suas magias: 8 + proficiência + atributo de conjuração. */
-export function cdDeMagia(personagem: PersonagemDemo, classe: ClasseConjuradora): ValorComOrigem {
-  const { atributo, mod, proficiencia } = parteDeConjuracao(personagem, classe);
-  return {
-    total: 8 + proficiencia + mod,
-    partes: [
-      { chave: "base", valor: 8, absoluto: true },
-      { chave: "proficienciaPorNivel", valor: proficiencia, params: { nivel: personagem.nivel } },
-      { chave: "atributo", valor: mod, params: { nome: nomeDoAtributo[atributo] } },
-    ],
-  };
-}
-
-/** Bônus de ataque com magia: proficiência + atributo de conjuração. */
-export function ataqueDeMagia(
-  personagem: PersonagemDemo,
-  classe: ClasseConjuradora,
-): ValorComOrigem {
-  const { atributo, mod, proficiencia } = parteDeConjuracao(personagem, classe);
-  return {
-    total: proficiencia + mod,
-    partes: [
-      { chave: "proficienciaPorNivel", valor: proficiencia, params: { nivel: personagem.nivel } },
-      { chave: "atributo", valor: mod, params: { nome: nomeDoAtributo[atributo] } },
-    ],
-  };
-}
+export const atributoDeConjuracao = ATRIBUTO_DE_CONJURACAO;
 
 const livrosDeExemplo: Record<string, Pick<LivroDemo, "preparadas" | "disponiveis">> = {
   lira: {
@@ -477,11 +387,6 @@ const livrosDeExemplo: Record<string, Pick<LivroDemo, "preparadas" | "disponivei
     ],
   },
 };
-
-/** O maior círculo que o personagem consegue conjurar. */
-export function maiorCirculo(nivel: number): number {
-  return espacosDeMagia(nivel).length;
-}
 
 function idsDaClasse(classe: ClasseConjuradora, ate: number, deCirculo = 1): string[] {
   return magias

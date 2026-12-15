@@ -1,4 +1,11 @@
 import type { Cena, Lado, Quadrado, Recursos, Sala, Token } from "@vtt/protocol";
+import {
+  chanceDeAcerto,
+  distancia,
+  ehChao as ehChaoNasSalas,
+  ordemDeIniciativa,
+  rolarDano,
+} from "@vtt/rules-5e";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 import type { PersonagemDemo } from "./campanhas.ts";
@@ -27,35 +34,10 @@ export const salasDaCena: Sala[] = [
 ];
 
 export function ehChao(quadrado: Quadrado, salas: readonly Sala[] = salasDaCena): boolean {
-  return salas.some(
-    (sala) =>
-      quadrado.x >= sala.x &&
-      quadrado.x < sala.x + sala.largura &&
-      quadrado.y >= sala.y &&
-      quadrado.y < sala.y + sala.altura,
-  );
+  return ehChaoNasSalas(quadrado, salas);
 }
 
-/** Distância em quadrados: diagonal conta como um quadrado (regra padrão do SRD). */
-export function distancia(a: Quadrado, b: Quadrado): number {
-  return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
-}
-
-/** Chance de acertar, de 5% a 95%: precisa de d20 + bônus ≥ CA. */
-export function chanceDeAcerto(bonus: number, ca: number): number {
-  const minimoNoDado = Math.min(Math.max(ca - bonus, 2), 20);
-  return Math.round(((21 - minimoNoDado) / 20) * 100);
-}
-
-/** Rola uma expressão como "2d6 + 2"; o sorteio é injetável para os testes. */
-export function rolarDano(dano: string, sortear: (lados: number) => number): number {
-  const partes = /^(\d+)d(\d+)(?:\s*\+\s*(\d+))?/.exec(dano);
-  if (partes === null) return 0;
-  const [, quantos, lados, bonus] = partes;
-  let total = Number(bonus ?? 0);
-  for (let i = 0; i < Number(quantos); i++) total += sortear(Number(lados));
-  return total;
-}
+export { chanceDeAcerto, distancia, ordemDeIniciativa, rolarDano };
 
 export function sortearDado(lados: number): number {
   return 1 + Math.floor(Math.random() * lados);
@@ -184,14 +166,6 @@ export function montarCena(personagens: readonly PersonagemDemo[], quantosExtras
     });
   }
   return { nome: "Salão do Rei Goblin", largura: 29, altura: 15, salas: salasDaCena, tokens };
-}
-
-/** Ordem de iniciativa: maior primeiro; empate fica com o grupo. Extras não entram. */
-export function ordemDeIniciativa(tokens: readonly TokenDemo[]): string[] {
-  return tokens
-    .filter((token) => !token.id.startsWith("extra-"))
-    .sort((a, b) => b.iniciativa - a.iniciativa || (a.lado === "grupo" ? -1 : 1))
-    .map((token) => token.id);
 }
 
 export type ChaveDoRegistro =

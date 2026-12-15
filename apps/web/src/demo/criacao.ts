@@ -5,6 +5,7 @@ import type {
   IdDaRaca,
   IdDoAntecedente,
 } from "@vtt/protocol";
+import { BENEFICIOS_DO_ANTECEDENTE, DADO_DE_VIDA, modificador } from "@vtt/rules-5e";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -256,10 +257,7 @@ export const atributos = [
 /** Os seis valores que o jogador distribui (o "conjunto padrão"). */
 export const valoresDosAtributos = [15, 14, 13, 12, 10, 8] as const;
 
-/** Modificador de um valor de atributo, como +2 para 15. */
-export function modificador(valor: number): number {
-  return Math.floor((valor - 10) / 2);
-}
+export { modificador };
 
 /** Distribuição sugerida por classe, para quem não quer pensar nisso agora. */
 export const sugestaoDeAtributos: Record<IdDaClasse, Record<Atributo, number>> = {
@@ -341,15 +339,7 @@ export const periciasDaClasse: Record<
 };
 
 /** Perícias e talento que o antecedente já dá. */
-export const beneficiosDoAntecedente: Record<
-  IdDoAntecedente,
-  { pericias: readonly string[]; talento: string }
-> = {
-  acolito: { pericias: ["Intuição", "Religião"], talento: "Iniciado em magia (clérigo)" },
-  criminoso: { pericias: ["Furtividade", "Prestidigitação"], talento: "Alerta" },
-  sabio: { pericias: ["Arcanismo", "História"], talento: "Iniciado em magia (mago)" },
-  soldado: { pericias: ["Atletismo", "Intimidação"], talento: "Atacante selvagem" },
-};
+export const beneficiosDoAntecedente = BENEFICIOS_DO_ANTECEDENTE;
 
 /** As duas opções de equipamento inicial de cada classe. */
 export const equipamentoDaClasse: Record<IdDaClasse, Record<EscolhaDeEquipamento, string>> = {
@@ -373,12 +363,7 @@ export const equipamentoDaClasse: Record<IdDaClasse, Record<EscolhaDeEquipamento
 };
 
 /** Dado de vida de cada classe: os pontos de vida no nível 1 são o máximo dele + CON. */
-export const dadoDeVida: Record<IdDaClasse, number> = {
-  guerreiro: 10,
-  ladino: 8,
-  clerigo: 8,
-  mago: 6,
-};
+export const dadoDeVida = DADO_DE_VIDA;
 
 export interface Rascunho {
   campanhaId: string | null;
