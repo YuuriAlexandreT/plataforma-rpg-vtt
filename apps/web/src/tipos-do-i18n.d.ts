@@ -1,10 +1,10 @@
 import "i18next";
 import type { TextosDaUi } from "@vtt/ui";
-import type ptBR from "./pt-BR.json";
+import type { TextosDoWeb } from "./textos.ts";
 
 declare module "i18next" {
   interface CustomTypeOptions {
     defaultNS: "web";
-    resources: { web: typeof ptBR; ui: TextosDaUi };
+    resources: { web: TextosDoWeb; ui: TextosDaUi };
   }
 }

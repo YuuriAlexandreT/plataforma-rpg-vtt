@@ -1,9 +1,9 @@
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { useSessao } from "../demo/sessao.ts";
-import { renderizar, renderizarRota } from "../../../teste/renderizar.tsx";
-import { removerMarcados, textosSemTraducao } from "../../../teste/textos.ts";
-import ptBR from "./pt-BR.json";
+import { useSessao } from "./funcionalidades/nucleo/demo/sessao.ts";
+import { renderizar, renderizarRota } from "./teste/renderizar.tsx";
+import { removerMarcados, textosSemTraducao } from "./teste/textos.ts";
+import { textosDoWeb, textosPorFuncionalidade } from "./textos.ts";
 
 /*
  * Garante que nenhum texto visível está fixo no código: com marcarTextos,
@@ -77,7 +77,7 @@ describe("o próprio verificador", () => {
   });
 });
 
-describe("arquivo de tradução", () => {
+describe("arquivos de tradução", () => {
   it("não tem textos vazios", () => {
     const vazios: string[] = [];
     const visitar = (valor: unknown, caminho: string) => {
@@ -87,7 +87,18 @@ describe("arquivo de tradução", () => {
         for (const [chave, filho] of Object.entries(valor)) visitar(filho, `${caminho}.${chave}`);
       }
     };
-    visitar(ptBR, "web");
+    visitar(textosDoWeb, "web");
     expect(vazios).toEqual([]);
+  });
+
+  it("cada chave de primeiro nível pertence a uma só funcionalidade", () => {
+    const donos = new Map<string, string[]>();
+    for (const [funcionalidade, textos] of Object.entries(textosPorFuncionalidade)) {
+      for (const chave of Object.keys(textos)) {
+        donos.set(chave, [...(donos.get(chave) ?? []), funcionalidade]);
+      }
+    }
+    const repetidas = [...donos].filter(([, quem]) => quem.length > 1);
+    expect(repetidas).toEqual([]);
   });
 });

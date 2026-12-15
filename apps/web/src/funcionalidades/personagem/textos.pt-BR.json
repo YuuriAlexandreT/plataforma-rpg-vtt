@@ -1,0 +1,137 @@
+{
+  "criador": {
+    "titulo": "Criar personagem",
+    "cancelar": "Cancelar e voltar",
+    "demo": "Dados de exemplo: as opções são do SRD, mas as regras e os números de verdade chegam na Etapa 4.",
+    "navegacao": "Passos da criação",
+    "passoConcluido": "{{passo}} (concluído)",
+    "passoAtual": "Passo {{numero}} de {{total}}",
+    "passos": {
+      "raca": "Raça",
+      "classe": "Classe",
+      "antecedente": "Antecedente",
+      "atributos": "Atributos",
+      "pericias": "Perícias e talentos",
+      "equipamento": "Equipamento",
+      "historia": "Aparência e história"
+    },
+    "titulos": {
+      "raca": "Escolha a raça",
+      "classe": "Escolha a classe",
+      "antecedente": "Escolha o antecedente",
+      "atributos": "Distribua os atributos",
+      "pericias": "Escolha perícias e talentos",
+      "equipamento": "Escolha o equipamento",
+      "historia": "Aparência e história"
+    },
+    "grupos": {
+      "raca": "Raças",
+      "classe": "Classes",
+      "antecedente": "Antecedentes",
+      "equipamento": "Opções de equipamento"
+    },
+    "faltaEscolha": {
+      "raca": "Escolha uma raça para continuar.",
+      "classe": "Escolha uma classe para continuar.",
+      "antecedente": "Escolha um antecedente para continuar.",
+      "atributos": "Distribua os seis valores para continuar.",
+      "pericias": "Escolha {{quantidade}} perícias da classe para continuar.",
+      "equipamento": "Escolha uma das opções de equipamento para continuar."
+    },
+    "oQueMuda": "O que muda com {{nome}}",
+    "anterior": "Anterior",
+    "proximo": "Próximo",
+    "previa": {
+      "titulo": "Prévia do personagem",
+      "nome": "Novo personagem",
+      "nivel": "Nível 1",
+      "vazio": "a escolher",
+      "tracos": "Traços"
+    },
+    "criar": "Criar personagem",
+    "faltamPassos": "Ainda faltam estes passos:",
+    "precisaDaClasse": "Este passo depende da classe. Escolha uma classe primeiro.",
+    "irParaClasse": "Ir para o passo Classe",
+    "atributos": {
+      "explicacao": "Distribua os valores 15, 14, 13, 12, 10 e 8, um para cada atributo. O número ao lado é o modificador, que entra nas rolagens.",
+      "sugestao": "Usar a sugestão para {{classe}}",
+      "limpar": "Limpar",
+      "semValor": "—",
+      "modificador": "Modificador {{valor}}",
+      "bonus": "Os bônus de atributo do antecedente entram com as regras da Etapa 4."
+    },
+    "pericias": {
+      "doAntecedente": "Já vem do antecedente",
+      "talento": "Talento:",
+      "daClasse": "Escolha {{quantidade}} perícias da classe",
+      "contagem": "{{escolhidas}} de {{quantidade}} escolhidas",
+      "jaTem": "do antecedente"
+    },
+    "equipamento": {
+      "pacote": "Pacote da classe",
+      "ouro": "Ouro para comprar"
+    },
+    "historia": {
+      "nome": "Nome do personagem",
+      "aparencia": "Aparência",
+      "aparenciaAjuda": "Opcional. Cabelos, olhos, roupas, cicatrizes…",
+      "historia": "História",
+      "historiaAjuda": "Opcional. De onde vem e o que busca."
+    }
+  },
+  "ficha": {
+    "carregando": "Carregando ficha…",
+    "naoEncontrado": "Personagem não encontrado.",
+    "voltar": "Voltar à campanha",
+    "demo": "Dados de exemplo: os números seguem o SRD de forma simplificada, com o equipamento inicial da classe. As regras de verdade chegam na Etapa 4.",
+    "nivel": "nível {{nivel}}",
+    "antecedente": "Antecedente: {{nome}}",
+    "vida": "Vida de {{nome}}",
+    "resumo": "Resumo de combate",
+    "metros": "m",
+    "destaques": {
+      "ca": "Classe de Armadura",
+      "vidaMaxima": "Vida máxima",
+      "iniciativa": "Iniciativa",
+      "deslocamento": "Deslocamento",
+      "proficiencia": "Bônus de proficiência",
+      "percepcaoPassiva": "Percepção passiva"
+    },
+    "atributos": "Atributos",
+    "explicacaoDoAtributo": "Valor {{valor}}. O modificador é (valor − 10) ÷ 2, arredondado para baixo: {{modificador}}.",
+    "resistencias": "Testes de resistência",
+    "pericias": "Perícias",
+    "tracos": "Traços e talentos",
+    "talento": "Talento de origem",
+    "total": "Total",
+    "partes": {
+      "semArmadura": "Sem armadura",
+      "armadura": "{{nome}}",
+      "destreza": "Destreza",
+      "destrezaLimitada": "Destreza (até +{{maximo}} com esta armadura)",
+      "escudo": "Escudo",
+      "itemMagico": "{{nome}}",
+      "atributo": "{{nome}}",
+      "proficienciaDaClasse": "Proficiência ({{classe}})",
+      "proficienciaDoAntecedente": "Proficiência ({{antecedente}})",
+      "talentoAlerta": "Talento Alerta",
+      "base": "Base",
+      "dadoNoNivel1": "Nível 1: máximo do d{{dado}}",
+      "mediaDosNiveis": "Níveis 2 a {{nivel}}: {{media}} por nível",
+      "constituicao_one": "Constituição (1 nível)",
+      "constituicao_other": "Constituição × {{count}} níveis",
+      "robustezAna_one": "Robustez anã (1 nível)",
+      "robustezAna_other": "Robustez anã × {{count}} níveis",
+      "proficienciaPorNivel": "Nível {{nivel}}",
+      "deslocamentoDaRaca": "{{raca}}"
+    },
+    "rotulos": {
+      "destaque": "{{valor}} {{rotulo}}",
+      "atributo": "{{sigla}} {{modificador}} {{valor}}: {{nome}} {{valor}}, modificador {{modificador}}",
+      "linha": "{{nome}} {{valor}}",
+      "linhaProficiente": "{{nome}} {{valor}}, proficiente",
+      "pericia": "{{nome}} {{atributo}} {{valor}}",
+      "periciaProficiente": "{{nome}} {{atributo}} {{valor}}, proficiente"
+    }
+  }
+}

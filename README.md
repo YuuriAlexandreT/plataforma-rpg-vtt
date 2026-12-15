@@ -83,7 +83,7 @@ Outros comandos: `pnpm icones:gerar <pasta>` (importa ícones novos do game-icon
 
 Nenhum texto da interface fica no código. Os textos ficam em:
 
-- `apps/web/src/i18n/pt-BR.json`: telas do app.
+- `apps/web/src/funcionalidades/<nome>/textos.pt-BR.json`: telas do app, um arquivo por funcionalidade (juntados em `apps/web/src/textos.ts`).
 - `packages/ui/src/i18n/pt-BR.json`: textos internos dos componentes, como a descrição das barras de vida e os nomes dos ícones.
 
 Um teste renderiza cada tela com todos os textos traduzidos marcados entre ⟦ ⟧ e falha se aparecer qualquer texto sem a marca. Dados que não são interface, como nomes de autores e textos de licença, ficam num elemento com `data-sem-traducao`.

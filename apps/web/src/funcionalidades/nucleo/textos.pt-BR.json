@@ -1,0 +1,13 @@
+{
+  "app": {
+    "titulo": "Plataforma de RPG digital",
+    "demonstrativo": "Protótipo: as contas e os dados são de exemplo.",
+    "voltar": "Voltar"
+  },
+  "personagem": {
+    "secoes": "Seções de {{nome}}",
+    "ficha": "Ficha",
+    "inventario": "Inventário",
+    "magias": "Magias"
+  }
+}

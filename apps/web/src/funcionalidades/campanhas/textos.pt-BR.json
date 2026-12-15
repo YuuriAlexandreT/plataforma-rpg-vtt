@@ -1,0 +1,55 @@
+{
+  "campanhas": {
+    "titulo": "Salão das campanhas",
+    "boasVindas": "Boas-vindas, {{nome}}!",
+    "sair": "Sair",
+    "carregando": "Carregando campanhas…",
+    "erroAoCarregar": "Não foi possível carregar as campanhas.",
+    "tentarDeNovo": "Tentar de novo",
+    "lista": "Suas campanhas",
+    "papel": {
+      "mestre": "Mestre",
+      "jogador": "Jogador"
+    },
+    "jogadores_one": "{{count}} jogador",
+    "jogadores_other": "{{count}} jogadores",
+    "proximaSessao": "Próxima sessão: {{data}}",
+    "semSessao": "Nenhuma sessão marcada",
+    "abrir": "Abrir {{nome}}",
+    "abrirCurto": "Abrir",
+    "convite": {
+      "botao": "Entrar com código de convite",
+      "titulo": "Entrar com código de convite",
+      "descricao": "Peça o código ao Mestre da campanha.",
+      "campo": "Código de convite",
+      "dicaDemo": "Demonstração: use o código {{codigo}}.",
+      "enviar": "Entrar na campanha",
+      "sucesso": "Você entrou em {{nome}}.",
+      "erros": {
+        "codigoInvalido": "Código não encontrado. Confira com o Mestre.",
+        "jaParticipa": "Você já participa desta campanha."
+      }
+    },
+    "configuracoes": "Configurações"
+  },
+  "selecao": {
+    "titulo": "Escolha seu personagem",
+    "carregando": "Carregando campanha…",
+    "naoEncontrada": "Campanha não encontrada.",
+    "voltar": "Voltar ao salão",
+    "lista": "Seus personagens",
+    "vida": "Vida de {{nome}}",
+    "jogar": "Jogar com {{nome}}",
+    "jogarCurto": "Jogar",
+    "novoPersonagem": "Criar personagem",
+    "semPersonagem": "Você ainda não tem personagem nesta campanha.",
+    "mestre": "Você é o Mestre desta campanha.",
+    "abrirPainel": "Abrir o painel do Mestre",
+    "nivel": "nível {{nivel}}",
+    "verFicha": "Ver ficha de {{nome}}",
+    "verFichaCurto": "Ver ficha",
+    "abrirEditor": "Abrir o editor de cena",
+    "abrirMesa": "Abrir a mesa como Mestre",
+    "abrirEspaco": "Abrir o espaço do Mestre"
+  }
+}

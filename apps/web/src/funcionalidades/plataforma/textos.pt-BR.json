@@ -1,0 +1,157 @@
+{
+  "catalogo": {
+    "titulo": "Catálogo de componentes",
+    "subtitulo": "Tema visual da plataforma. Página de revisão, sem dados de jogo.",
+    "secoes": {
+      "cores": "Cores",
+      "tipografia": "Tipografia",
+      "botoes": "Botões",
+      "icones": "Ícones",
+      "dicas": "Dicas",
+      "menus": "Menus",
+      "barrasDeVida": "Barras de vida",
+      "paineis": "Painéis"
+    },
+    "cores": {
+      "pedra": {
+        "nome": "Pedra",
+        "uso": "Fundo do HUD"
+      },
+      "couro": {
+        "nome": "Couro",
+        "uso": "Janelas e cartões"
+      },
+      "ouro": {
+        "nome": "Ouro",
+        "uso": "Molduras e destaque"
+      },
+      "pergaminho": {
+        "nome": "Pergaminho",
+        "uso": "Texto principal"
+      },
+      "vida": {
+        "nome": "Vida",
+        "uso": "Pontos de vida e dano"
+      },
+      "magia": {
+        "nome": "Magia",
+        "uso": "Espaços de magia e alcance"
+      },
+      "cura": {
+        "nome": "Cura",
+        "uso": "Cura e sucesso"
+      }
+    },
+    "raridades": {
+      "rotulo": "Raridades",
+      "comum": "Comum",
+      "incomum": "Incomum",
+      "raro": "Raro",
+      "muitoRaro": "Muito raro",
+      "lendario": "Lendário"
+    },
+    "tipografia": {
+      "titulo": "Cinzel: títulos de tela e nomes grandes",
+      "narrativa": "EB Garamond: a porta range e revela uma cripta coberta de poeira.",
+      "interface": "Inter: menus, números e rótulos. 12 PV, CA 16"
+    },
+    "botoes": {
+      "variantes": {
+        "primario": "Primário",
+        "secundario": "Secundário",
+        "perigo": "Perigo",
+        "fantasma": "Fantasma"
+      },
+      "normal": "Normal",
+      "desabilitado": "Desabilitado",
+      "carregando": "Carregando",
+      "tamanhos": "Tamanhos",
+      "pequeno": "Pequeno",
+      "medio": "Médio",
+      "grande": "Grande",
+      "dicaDeFoco": "Para ver o estado de foco, navegue com a tecla Tab."
+    },
+    "icones": {
+      "rotulo": "Ícones disponíveis",
+      "atacar": "Atacar",
+      "magias": "Magias",
+      "inventario": "Inventário"
+    },
+    "dicas": {
+      "simples": "Passe o mouse ou use Tab",
+      "simplesConteudo": "Ataque corpo a corpo com a arma equipada.",
+      "comTitulo": "Dica com título",
+      "magiaNome": "Mísseis Mágicos",
+      "magiaDescricao": "3 dardos de força, 1d4 + 1 de dano cada. Sempre acertam."
+    },
+    "menus": {
+      "goblin": "Goblin (clique)",
+      "acoesGoblin": "Ações para Goblin",
+      "bau": "Baú (botão direito)",
+      "acoesBau": "Ações para Baú",
+      "grupoAcoes": "Ações",
+      "atacar": "Atacar com espada longa",
+      "umaAcao": "1 ação",
+      "misseis": "Mísseis Mágicos",
+      "semEspacos": "Sem espaços de magia de 1º nível",
+      "examinar": "Examinar",
+      "nenhumaAcao": "Nenhuma ação escolhida.",
+      "acaoEscolhida": "Ação escolhida: {{acao}}"
+    },
+    "barras": {
+      "cheia": "Vida de Thorin (cheia)",
+      "ferido": "Vida de Thorin (ferido)",
+      "critico": "Vida de Thorin (crítico)",
+      "temporarios": "Vida de Thorin (com temporários)",
+      "caido": "Vida de Thorin (caído)",
+      "ogro": "Vida do Ogro",
+      "pequena": "Vida pequena"
+    },
+    "paineis": {
+      "couro": "Couro",
+      "couroTexto": "Janelas, cartões e menus usam a superfície de couro.",
+      "pergaminho": "Pergaminho",
+      "pergaminhoTexto": "O diário e os textos narrativos usam pergaminho.",
+      "lerDiario": "Ler o diário",
+      "erro": "Erro",
+      "erroTexto": "Não foi possível carregar a campanha.",
+      "tentarDeNovo": "Tentar de novo"
+    }
+  },
+  "creditos": {
+    "titulo": "Créditos e licenças",
+    "subtitulo": "Recursos gratuitos usados na plataforma e as licenças de cada um.",
+    "icones": {
+      "titulo": "Ícones",
+      "introducao": "Ícones de <site>game-icons.net</site>, adaptados pela plataforma (fundo removido e cores trocadas pelas do tema).",
+      "autor": "Ícones feitos por <autor>{{autor}}</autor>, licença <licenca>{{licenca}}</licenca>:",
+      "listaDoAutor": "Ícones de {{autor}}",
+      "licencas": {
+        "CC-BY-3.0": "CC BY 3.0",
+        "CC0-1.0": "CC0 (domínio público)"
+      }
+    },
+    "fontes": {
+      "titulo": "Fontes",
+      "fonte": "<nome>{{nome}}</nome> ({{uso}}), SIL Open Font License 1.1.",
+      "lerLicenca": "Ler a licença de {{nome}}",
+      "usos": {
+        "Cinzel": "Títulos e nomes",
+        "EB Garamond": "Textos narrativos",
+        "Inter": "Menus e números"
+      }
+    },
+    "srd": {
+      "titulo": "Regras de D&D",
+      "texto": "Os nomes de raças (chamadas de espécies no SRD), classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast."
+    },
+    "codigo": {
+      "titulo": "Código",
+      "texto": "A plataforma é software livre sob a licença GNU AGPL 3.0. As bibliotecas usadas e as licenças delas estão no inventário de dependências do repositório."
+    }
+  },
+  "naoEncontrada": {
+    "titulo": "Página não encontrada",
+    "voltar": "Ir para a tela inicial"
+  }
+}

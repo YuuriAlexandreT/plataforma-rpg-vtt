@@ -1,7 +1,6 @@
 import { NAMESPACE_UI, recursosDaUi } from "@vtt/ui";
 import i18next, { type i18n, type PostProcessorModule } from "i18next";
 import { initReactI18next } from "react-i18next";
-import ptBR from "./pt-BR.json";
 
 export const NAMESPACE_WEB = "web";
 export const IDIOMA_PADRAO = "pt-BR";
@@ -24,12 +23,17 @@ export interface OpcoesDoI18n {
   marcarTextos?: boolean;
 }
 
-export const recursos = {
-  [IDIOMA_PADRAO]: { ...recursosDaUi[IDIOMA_PADRAO], [NAMESPACE_WEB]: ptBR },
-} as const;
-
-/** Cria uma instância do i18next. Cada teste pode ter a sua, sem estado global. */
-export async function criarI18n({ marcarTextos = false }: OpcoesDoI18n = {}): Promise<i18n> {
+/**
+ * Cria uma instância do i18next com os textos do app (juntados em
+ * src/textos.ts). Cada teste pode ter a sua, sem estado global.
+ */
+export async function criarI18n(
+  textos: Record<string, unknown>,
+  { marcarTextos = false }: OpcoesDoI18n = {},
+): Promise<i18n> {
+  const recursos = {
+    [IDIOMA_PADRAO]: { ...recursosDaUi[IDIOMA_PADRAO], [NAMESPACE_WEB]: textos },
+  };
   const instancia = i18next.createInstance();
   instancia.use(initReactI18next);
   if (marcarTextos) instancia.use(marcarTraducao);

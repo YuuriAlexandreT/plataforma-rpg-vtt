@@ -6,3 +6,4 @@ export {
   esquemaDoNome,
   lerFormulario,
 } from "./formularios/esquemas.ts";
+export { rotasDaConta } from "./rotas.tsx";

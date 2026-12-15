@@ -9,3 +9,4 @@ export {
   classeDeArmadura,
   iniciativa,
 } from "./estado/ficha.ts";
+export { rotasDoPersonagem } from "./rotas.tsx";
