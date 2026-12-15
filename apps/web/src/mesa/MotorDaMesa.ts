@@ -37,7 +37,7 @@ export class MotorDaMesa {
   private readonly camadaDeAlcance = new Graphics();
   private readonly camadaDoCaminho = new Graphics();
   private readonly camadaDosTokens = new Container();
-  private readonly camadaDaNevoa = new Graphics();
+  private readonly camadaDaNevoa = new Graphics({ visible: false });
   private readonly camadaDeEfeitos = new Container();
   private readonly tokens = new Map<string, DesenhoDoToken>();
   private readonly texturas: TexturasDeIcones;
@@ -251,6 +251,8 @@ export class MotorDaMesa {
     if (cobertas.length > 0) {
       this.camadaDaNevoa.fill({ color: cores.fundo, alpha: paraOMestre ? 0.6 : 1 });
     }
+    // Sem névoa, a camada sai do desenho (a mesa do jogador não paga nada por ela).
+    this.camadaDaNevoa.visible = cobertas.length > 0;
     this.elemento.dataset["nevoa"] = String(cobertas.length);
   }
 
