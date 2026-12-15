@@ -1,3 +1,4 @@
+import type { ClasseConjuradora, Escola, LivroDeMagias, Magia } from "@vtt/protocol";
 import { create } from "zustand";
 import type { PersonagemDemo } from "./campanhas.ts";
 import { modificador, type Atributo, type IdDaClasse } from "./criacao.ts";
@@ -9,32 +10,9 @@ import { bonusDeProficiencia, type ValorComOrigem } from "./ficha.ts";
  * regras de conjuração chegam do banco do SRD e do motor na Etapa 4.
  */
 
-export type Escola =
-  | "abjuracao"
-  | "adivinhacao"
-  | "conjuracao"
-  | "encantamento"
-  | "evocacao"
-  | "ilusao"
-  | "necromancia"
-  | "transmutacao";
-
-export type ClasseConjuradora = Extract<IdDaClasse, "clerigo" | "mago">;
-
-export interface MagiaDemo {
-  id: string;
-  nome: string;
-  /** 0 é truque. */
-  circulo: number;
-  escola: Escola;
-  tempo: string;
-  alcance: string;
-  duracao: string;
-  concentracao?: true;
-  ritual?: true;
-  descricao: string;
-  classes: readonly ClasseConjuradora[];
-}
+export type { ClasseConjuradora, Escola };
+export type MagiaDemo = Magia;
+export type LivroDemo = LivroDeMagias;
 
 export const magias: readonly MagiaDemo[] = [
   // Truques
@@ -471,16 +449,6 @@ export function ataqueDeMagia(
       { chave: "atributo", valor: mod, params: { nome: nomeDoAtributo[atributo] } },
     ],
   };
-}
-
-export interface LivroDemo {
-  /** Truques que o personagem conhece. */
-  truques: readonly string[];
-  /** Magias que pode preparar: o grimório do mago, ou a lista toda do clérigo. */
-  disponiveis: readonly string[];
-  preparadas: readonly string[];
-  /** Espaços gastos por círculo (índice 0 é o 1º círculo). */
-  gastos: readonly number[];
 }
 
 const livrosDeExemplo: Record<string, Pick<LivroDemo, "preparadas" | "disponiveis">> = {

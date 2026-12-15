@@ -1,6 +1,18 @@
+import {
+  CORES_DE_LUZ,
+  ESTADOS_DE_PORTA,
+  TIPOS_DE_OBJETO,
+  type CenaDoEditor,
+  type CorDeLuz,
+  type Elemento,
+  type EstadoDePorta,
+  type Quadrado,
+  type TipoDeCriatura,
+  type TipoDeElemento,
+  type TipoDeObjeto,
+} from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
-import type { Quadrado } from "./mesa.ts";
 
 /*
  * Editor de cena de DEMONSTRAÇÃO (issue #7, parte 2). O Mestre pinta paredes,
@@ -19,14 +31,21 @@ export const ferramentas = [
 ] as const;
 export type Ferramenta = (typeof ferramentas)[number];
 
-export const estadosDePorta = ["fechada", "aberta", "trancada"] as const;
-export type EstadoDePorta = (typeof estadosDePorta)[number];
+export const estadosDePorta = ESTADOS_DE_PORTA;
 
-export const coresDeLuz = ["tocha", "magica"] as const;
-export type CorDeLuz = (typeof coresDeLuz)[number];
+export const coresDeLuz = CORES_DE_LUZ;
 
-export const tiposDeObjeto = ["bau", "tocha", "corda", "pergaminho"] as const;
-export type TipoDeObjeto = (typeof tiposDeObjeto)[number];
+export const tiposDeObjeto = TIPOS_DE_OBJETO;
+
+export type {
+  CenaDoEditor,
+  CorDeLuz,
+  Elemento,
+  EstadoDePorta,
+  TipoDeCriatura,
+  TipoDeElemento,
+  TipoDeObjeto,
+};
 
 /** Criaturas de exemplo que a ferramenta Criaturas põe no mapa. */
 export const criaturasDoEditor = {
@@ -35,41 +54,9 @@ export const criaturasDoEditor = {
   esqueleto: { nome: "Esqueleto", icone: "esqueleto", vidaMaxima: 13, ca: 13 },
   aranha: { nome: "Aranha gigante", icone: "aranha", vidaMaxima: 26, ca: 14 },
 } as const satisfies Record<
-  string,
+  TipoDeCriatura,
   { nome: string; icone: NomeDoIcone; vidaMaxima: number; ca: number }
 >;
-export type TipoDeCriatura = keyof typeof criaturasDoEditor;
-
-interface Base {
-  id: string;
-  posicao: Quadrado;
-}
-
-export type Elemento =
-  | (Base & { tipo: "parede" })
-  | (Base & { tipo: "porta"; estado: EstadoDePorta })
-  | (Base & { tipo: "luz"; raio: number; cor: CorDeLuz })
-  | (Base & { tipo: "objeto"; objeto: TipoDeObjeto; nome: string })
-  | (Base & {
-      tipo: "criatura";
-      criatura: TipoDeCriatura;
-      nome: string;
-      vida: number;
-      vidaMaxima: number;
-      ca: number;
-      oculta: boolean;
-    });
-
-export type TipoDeElemento = Elemento["tipo"];
-
-export interface CenaDoEditor {
-  nome: string;
-  largura: number;
-  altura: number;
-  elementos: Elemento[];
-  /** Quadrados cobertos pela névoa, como "x,y". */
-  nevoa: string[];
-}
 
 export const RAIO_DE_LUZ = { minimo: 1, maximo: 12 } as const;
 

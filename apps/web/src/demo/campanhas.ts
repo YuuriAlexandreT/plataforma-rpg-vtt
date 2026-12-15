@@ -1,49 +1,19 @@
 import { create } from "zustand";
+import type { Campanha, Personagem } from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
-import type {
-  Atributo,
-  EscolhaDeEquipamento,
-  IdDaClasse,
-  IdDaRaca,
-  IdDoAntecedente,
-} from "./criacao.ts";
 
 /*
  * Campanhas e personagens de DEMONSTRAÇÃO, só na memória do navegador.
  * Os dados reais vêm da API na Etapa 3 e as regras de personagem na Etapa 4.
  */
 
-export type Papel = "mestre" | "jogador";
+export type { Papel } from "@vtt/protocol";
 
-export interface PersonagemDemo {
-  id: string;
-  nome: string;
-  raca: string;
-  classe: string;
-  nivel: number;
-  vidaAtual: number;
-  vidaMaxima: number;
-  icone: NomeDoIcone;
-  idDaRaca: IdDaRaca;
-  idDaClasse: IdDaClasse;
-  idDoAntecedente: IdDoAntecedente;
-  atributos: Record<Atributo, number>;
-  /** Perícias escolhidas na classe; as do antecedente vêm dele. */
-  pericias: readonly string[];
-  equipamento: EscolhaDeEquipamento;
-}
+export type PersonagemDemo = Personagem<NomeDoIcone>;
 
-export interface CampanhaDemo {
-  id: string;
-  nome: string;
-  papel: Papel;
-  jogadores: number;
-  /** Data e hora da próxima sessão, ou null se não houver uma marcada. */
-  proximaSessao: Date | null;
-  icone: NomeDoIcone;
+export interface CampanhaDemo extends Campanha<NomeDoIcone> {
   /** Cor do cartão, uma das cores de significado do tema. */
   cor: "vida" | "magia" | "cura" | "ouro";
-  personagens: PersonagemDemo[];
 }
 
 export const CODIGO_DE_CONVITE_DEMO = "DRAGAO-42";

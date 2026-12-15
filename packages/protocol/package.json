@@ -3,10 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "Comandos, eventos e esquemas Zod",
+  "description": "Contratos: tipos do domínio, comandos, eventos e esquemas Zod",
   "type": "module",
   "exports": {
     ".": {
+      "fonte": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }

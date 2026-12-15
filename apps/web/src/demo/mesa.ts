@@ -1,3 +1,4 @@
+import type { Cena, Lado, Quadrado, Recursos, Sala, Token } from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 import type { PersonagemDemo } from "./campanhas.ts";
@@ -14,47 +15,9 @@ import { danoMedio, inventarioInicial, type ItemDemo } from "./inventario.ts";
 /** Cada quadrado da grade tem 1,5 m (5 pés). */
 export const METROS_POR_QUADRADO = 1.5;
 
-export interface Quadrado {
-  x: number;
-  y: number;
-}
-
-/** Retângulo de chão, em quadrados: de (x, y) com largura e altura. */
-export interface Sala {
-  x: number;
-  y: number;
-  largura: number;
-  altura: number;
-}
-
-export type Lado = "grupo" | "inimigo";
-
-export interface TokenDemo {
-  id: string;
-  nome: string;
-  icone: NomeDoIcone;
-  lado: Lado;
-  posicao: Quadrado;
-  vida: number;
-  vidaMaxima: number;
-  ca: number;
-  /** Bônus de ataque e dano da arma principal. */
-  ataque: { arma: string; bonus: number; dano: string; alcance: number };
-  /** Deslocamento em quadrados por turno. */
-  deslocamento: number;
-  iniciativa: number;
-  personagemId?: string;
-  /** Escondido dos jogadores; só o Mestre vê (meio transparente). */
-  oculto?: boolean;
-}
-
-export interface CenaDemo {
-  nome: string;
-  largura: number;
-  altura: number;
-  salas: Sala[];
-  tokens: TokenDemo[];
-}
+export type { Lado, Quadrado, Recursos, Sala };
+export type TokenDemo = Token<NomeDoIcone>;
+export type CenaDemo = Cena<NomeDoIcone>;
 
 /** Salão em ruínas com um corredor e uma câmara: o chão onde se pode andar. */
 export const salasDaCena: Sala[] = [
@@ -229,14 +192,6 @@ export function ordemDeIniciativa(tokens: readonly TokenDemo[]): string[] {
     .filter((token) => !token.id.startsWith("extra-"))
     .sort((a, b) => b.iniciativa - a.iniciativa || (a.lado === "grupo" ? -1 : 1))
     .map((token) => token.id);
-}
-
-export interface Recursos {
-  acao: boolean;
-  bonus: boolean;
-  reacao: boolean;
-  /** Quadrados de movimento que ainda restam. */
-  movimento: number;
 }
 
 export type ChaveDoRegistro =
