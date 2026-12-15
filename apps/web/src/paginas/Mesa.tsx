@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BarraDeVida, Botao, cn, Dica, Icone, Janela, type NomeDoIcone } from "@vtt/ui";
+import { BarraDeVida, Botao, cn, Dica, Icone, type NomeDoIcone } from "@vtt/ui";
 import {
   useCallback,
   useEffect,
@@ -9,7 +9,6 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { comSinal, FichaDoPersonagem } from "../componentes/FichaDoPersonagem.tsx";
 import type { CampanhaDemo, PersonagemDemo } from "../demo/campanhas.ts";
 import {
   distancia,
@@ -24,6 +23,12 @@ import {
 import { montarCenaDoMestre, personagensDaCripta, salasReveladasDoMestre } from "../demo/mestre.ts";
 import type { MotorDaMesa } from "../mesa/MotorDaMesa.ts";
 import { FaixaDoMestre } from "./FaixaDoMestre.tsx";
+import {
+  abrirFichas,
+  nenhumaFicha,
+  PainelDeFichas,
+  type FichasAbertas,
+} from "./PainelDeFichas.tsx";
 
 /**
  * Mesa de jogo do protótipo: o mapa em PixiJS com o HUD em React por cima,
@@ -47,8 +52,11 @@ export function Mesa({
   const [motorPronto, setMotorPronto] = useState(false);
   const [alvo, setAlvo] = useState<string | null>(null);
   const [mira, setMira] = useState(false);
-  /** Token cuja ficha está aberta sobre a mesa. */
-  const [fichaDe, setFichaDe] = useState<string | null>(null);
+  /** Fichas abertas em abas sobre a mesa. */
+  const [fichas, setFichas] = useState<FichasAbertas>(nenhumaFicha);
+  const verFichas = useCallback((ids: readonly string[]) => {
+    setFichas((atual) => abrirFichas(atual, ids));
+  }, []);
   const [, redesenharMenu] = useState(0);
   const cena = useMesa((estado) => estado.cena);
   const recursos = useMesa((estado) => estado.recursos);
@@ -119,7 +127,7 @@ export function Mesa({
             !mirandoRef.current
           ) {
             setAlvo(null);
-            setFichaDe(id);
+            setFichas((atual) => abrirFichas(atual, [id]));
             return;
           }
           abrirMenuRef.current(id);
@@ -190,7 +198,6 @@ export function Mesa({
   }
 
   const tokenDoAlvo = cena?.tokens.find((token) => token.id === alvo);
-  const tokenDaFicha = cena?.tokens.find((token) => token.id === fichaDe);
   const personagensDaMesa = mestre ? personagensDaCripta : campanha.personagens;
   const posicaoDoMenu = alvo === null ? null : (motor.current?.posicaoNaTela(alvo) ?? null);
 
@@ -238,7 +245,14 @@ export function Mesa({
                 setAlvo(null);
                 motor.current?.centralizarEm(id);
               }}
-              aoVerFicha={setFichaDe}
+              aoVerFicha={(id) => {
+                verFichas([id]);
+              }}
+              aoVerTodas={() => {
+                verFichas(
+                  cena.tokens.filter((token) => token.lado === "grupo").map((token) => token.id),
+                );
+              }}
             />
             <RegistroDeAcoes />
             {mestre && (
@@ -279,19 +293,18 @@ export function Mesa({
               ? {
                   aoVerFicha: () => {
                     setAlvo(null);
-                    setFichaDe(tokenDoAlvo.id);
+                    verFichas([tokenDoAlvo.id]);
                   },
                 }
               : {})}
           />
         )}
-        {tokenDaFicha !== undefined && (
-          <FichaNaMesa
-            token={tokenDaFicha}
-            personagem={personagensDaMesa.find((item) => item.id === tokenDaFicha.personagemId)}
-            aoFechar={() => {
-              setFichaDe(null);
-            }}
+        {cena !== null && (
+          <PainelDeFichas
+            estado={fichas}
+            tokens={cena.tokens}
+            personagens={personagensDaMesa}
+            aoMudar={setFichas}
           />
         )}
       </main>
@@ -390,11 +403,13 @@ function RetratosDoGrupo({
   meuId,
   aoCentralizar,
   aoVerFicha,
+  aoVerTodas,
 }: {
   tokens: readonly TokenDemo[];
   meuId: string;
   aoCentralizar: (id: string) => void;
   aoVerFicha: (id: string) => void;
+  aoVerTodas: () => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -406,106 +421,55 @@ function RetratosDoGrupo({
         <div
           key={token.id}
           className={cn(
-            "flex items-center gap-2 rounded-sm border bg-pedra/90 p-2",
+            "relative flex flex-col gap-1 rounded-sm border bg-pedra/90 p-2",
             token.id === meuId ? "border-ouro" : "border-ouro-escuro",
           )}
         >
           <button
             type="button"
-            aria-label={t("mesa.centralizar", { nome: token.nome })}
             onClick={() => {
-              aoCentralizar(token.id);
+              aoVerFicha(token.id);
             }}
             className={cn(
-              "flex size-10 shrink-0 items-center justify-center rounded-sm border border-cura bg-couro hover:border-ouro",
+              "group flex items-center gap-2 pr-7 text-left",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
             )}
           >
-            <Icone nome={token.icone} className="size-7 text-ouro-claro" />
-          </button>
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <button
-              type="button"
-              onClick={() => {
-                aoVerFicha(token.id);
-              }}
-              className="truncate text-left text-sm underline-offset-2 hover:text-ouro-claro hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro"
-            >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-cura bg-couro group-hover:border-ouro">
+              <Icone nome={token.icone} className="size-7 text-ouro-claro" />
+            </span>
+            <span className="truncate text-sm group-hover:text-ouro-claro">
               <span className="sr-only">{t("mesa.verFicha")}</span>{" "}
               <span data-sem-traducao>{token.nome}</span>
+            </span>
+          </button>
+          <BarraDeVida
+            atual={token.vida}
+            maximo={token.vidaMaxima}
+            rotulo={t("selecao.vida", { nome: token.nome })}
+            tamanho="pequeno"
+          />
+          <Dica conteudo={t("mesa.centralizarDica")}>
+            <button
+              type="button"
+              aria-label={t("mesa.centralizar", { nome: token.nome })}
+              onClick={() => {
+                aoCentralizar(token.id);
+              }}
+              className={cn(
+                "absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-sm text-pergaminho-suave",
+                "hover:bg-couro hover:text-ouro-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
+              )}
+            >
+              <Icone nome="examinar" className="size-4" />
             </button>
-            <BarraDeVida
-              atual={token.vida}
-              maximo={token.vidaMaxima}
-              rotulo={t("selecao.vida", { nome: token.nome })}
-              tamanho="pequeno"
-            />
-          </span>
+          </Dica>
         </div>
       ))}
+      <Botao tamanho="pequeno" variante="secundario" onClick={aoVerTodas}>
+        {t("mesa.fichas.doGrupo")}
+      </Botao>
     </section>
-  );
-}
-
-/** Ficha sobre a mesa: a ficha completa de um personagem ou a resumida de uma criatura. */
-function FichaNaMesa({
-  token,
-  personagem,
-  aoFechar,
-}: {
-  token: TokenDemo;
-  personagem: PersonagemDemo | undefined;
-  aoFechar: () => void;
-}) {
-  const { t, i18n } = useTranslation();
-  const metros = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
-  return (
-    <Janela
-      aberta
-      aoMudar={(aberta) => {
-        if (!aberta) aoFechar();
-      }}
-      focoInicial="janela"
-      titulo={t("mesa.ficha.titulo", { nome: token.nome })}
-      {...(personagem === undefined ? { descricao: t("mesa.ficha.criatura.descricao") } : {})}
-      {...(personagem === undefined
-        ? {}
-        : {
-            className: "max-h-[calc(100vh-4rem)] w-[min(72rem,calc(100vw-2rem))] overflow-y-auto",
-          })}
-    >
-      {personagem === undefined ? (
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.ca")}</dt>
-          <dd data-sem-traducao>{token.ca}</dd>
-          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.vida")}</dt>
-          <dd>
-            {t("mesa.ficha.criatura.vidaValor", { vida: token.vida, vidaMaxima: token.vidaMaxima })}
-          </dd>
-          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.ataque")}</dt>
-          <dd>
-            {t("mesa.ficha.criatura.ataqueValor", {
-              arma: token.ataque.arma,
-              bonus: comSinal(token.ataque.bonus),
-              dano: token.ataque.dano,
-            })}
-          </dd>
-          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.deslocamento")}</dt>
-          <dd>
-            {t("mesa.ficha.criatura.deslocamentoValor", {
-              metros: metros.format(token.deslocamento * METROS_POR_QUADRADO),
-            })}
-          </dd>
-          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.iniciativa")}</dt>
-          <dd data-sem-traducao>{token.iniciativa}</dd>
-          {token.oculto === true && (
-            <dd className="col-span-2 text-magia-clara">{t("mesa.ficha.criatura.escondido")}</dd>
-          )}
-        </dl>
-      ) : (
-        <FichaDoPersonagem personagem={{ ...personagem, vidaAtual: token.vida }} />
-      )}
-    </Janela>
   );
 }
 

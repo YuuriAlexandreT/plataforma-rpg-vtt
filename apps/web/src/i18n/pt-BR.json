@@ -676,6 +676,17 @@
         "iniciativa": "Iniciativa",
         "escondido": "Escondido dos jogadores"
       }
+    },
+    "centralizarDica": "Centralizar no mapa",
+    "fichas": {
+      "titulo": "Fichas abertas",
+      "abas": "Fichas",
+      "doGrupo": "Fichas do grupo",
+      "fechar": "Fechar",
+      "fecharUma": "Fechar a ficha de {{nome}}",
+      "minimizar": "Minimizar",
+      "mostrar": "Mostrar",
+      "fecharTodas": "Fechar todas"
     }
   },
   "editor": {

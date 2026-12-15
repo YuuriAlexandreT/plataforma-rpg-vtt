@@ -174,19 +174,62 @@ describe("Fichas sobre a mesa", () => {
     useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
   });
 
-  it("o nome no grupo abre a ficha do personagem com a vida da mesa, e Esc fecha", async () => {
+  function painel() {
+    return screen.getByRole("region", { name: "Fichas abertas" });
+  }
+
+  it("o retrato abre a ficha numa aba; outras fichas viram abas e o jogo segue", async () => {
     const usuario = userEvent.setup();
     await abrirMesa();
     const grupo = screen.getByRole("region", { name: "Grupo" });
     await usuario.click(
       within(grupo).getByRole("button", { name: "Ver ficha de Lira Folha-de-Prata" }),
     );
-    const ficha = await screen.findByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" });
-    expect(within(ficha).getByRole("heading", { name: "Atributos" })).toBeInTheDocument();
-    await usuario.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
-    // A mesa continua de pé: a vez e o registro não mudaram.
-    expect(screen.getByRole("log")).toHaveTextContent("O combate começou. É a sua vez.");
+    expect(within(painel()).getByRole("tab", { name: "Lira Folha-de-Prata" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(
+      within(painel()).getByRole("tabpanel", { name: "Lira Folha-de-Prata" }),
+    ).toHaveTextContent("Atributos");
+
+    await usuario.click(
+      within(grupo).getByRole("button", { name: "Ver ficha de Thorin Martelo-Rubro" }),
+    );
+    const abas = within(painel()).getAllByRole("tab");
+    expect(abas.map((aba) => aba.textContent)).toEqual([
+      "Lira Folha-de-Prata",
+      "Thorin Martelo-Rubro",
+    ]);
+    expect(abas[1]).toHaveAttribute("aria-selected", "true");
+
+    // As setas trocam de aba; o painel não trava a mesa.
+    abas[1]?.focus();
+    await usuario.keyboard("{ArrowLeft}");
+    expect(abas[0]).toHaveAttribute("aria-selected", "true");
+    expect(abas[0]).toHaveFocus();
+    await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
+    expect(screen.getByRole("log")).toHaveTextContent("Rodada 2");
+  });
+
+  it("Fichas do grupo abre todas; minimizar, fechar uma e fechar todas", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    await usuario.click(screen.getByRole("button", { name: "Fichas do grupo" }));
+    expect(within(painel()).getAllByRole("tab")).toHaveLength(3);
+
+    await usuario.click(within(painel()).getByRole("button", { name: "Minimizar" }));
+    expect(within(painel()).queryByRole("tabpanel")).toBeNull();
+    await usuario.click(within(painel()).getByRole("button", { name: "Mostrar" }));
+    expect(within(painel()).getByRole("tabpanel")).toBeVisible();
+
+    const ativa = within(painel()).getByRole("tab", { selected: true });
+    await usuario.click(
+      within(painel()).getByRole("button", { name: `Fechar a ficha de ${ativa.textContent}` }),
+    );
+    expect(within(painel()).getAllByRole("tab")).toHaveLength(2);
+    await usuario.click(within(painel()).getByRole("button", { name: "Fechar todas" }));
+    expect(screen.queryByRole("region", { name: "Fichas abertas" })).toBeNull();
   });
 
   it("clicar num aliado no mapa abre a ficha; num inimigo, o menu sem ficha para o jogador", async () => {
@@ -195,15 +238,23 @@ describe("Fichas sobre a mesa", () => {
     act(() => {
       motor().opcoes.aoClicarToken("lira");
     });
-    expect(
-      await screen.findByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" }),
-    ).toBeInTheDocument();
-    await userEvent.setup().keyboard("{Escape}");
+    expect(await screen.findByRole("tab", { name: "Lira Folha-de-Prata" })).toBeInTheDocument();
     act(() => {
       motor().opcoes.aoClicarToken("goblin-1");
     });
     const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 1" });
     expect(within(menu).queryByRole("menuitem", { name: "Ficha" })).toBeNull();
+  });
+
+  it("o retrato tem um botão à parte para centralizar a câmera", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    await aguardar(() => MotorDaMesa.ultimo !== null);
+    await usuario.click(
+      screen.getByRole("button", { name: "Lira Folha-de-Prata, centralizar no mapa" }),
+    );
+    expect(motor().chamadas).toContain("centralizar lira");
+    expect(screen.queryByRole("region", { name: "Fichas abertas" })).toBeNull();
   });
 
   it("o Mestre vê a ficha resumida da criatura pelo menu", async () => {
@@ -216,8 +267,10 @@ describe("Fichas sobre a mesa", () => {
     });
     const menu = await screen.findByRole("menu", { name: "Ações sobre Guardião esqueleto" });
     await usuario.click(within(menu).getByRole("menuitem", { name: "Ficha" }));
-    const ficha = await screen.findByRole("dialog", { name: "Ficha de Guardião esqueleto" });
-    expect(ficha).toHaveAccessibleDescription("Ficha resumida da criatura, só para o Mestre.");
+    const ficha = within(painel()).getByRole("tabpanel", { name: "Guardião esqueleto" });
+    expect(
+      within(ficha).getByText("Ficha resumida da criatura, só para o Mestre."),
+    ).toBeInTheDocument();
     expect(
       within(ficha).getByText("Espada longa: +5 para acertar, 1d8 + 3 de dano"),
     ).toBeInTheDocument();
@@ -225,11 +278,14 @@ describe("Fichas sobre a mesa", () => {
     expect(within(ficha).getByText("Escondido dos jogadores")).toBeInTheDocument();
   });
 
-  it("o Mestre abre a ficha de um personagem do grupo da Cripta", async () => {
+  it("o Mestre abre as fichas do grupo da Cripta", async () => {
     const usuario = userEvent.setup();
     await renderizarRota("/campanhas/cripta-do-rei/mesa");
-    const grupo = await screen.findByRole("region", { name: "Grupo" });
-    await usuario.click(within(grupo).getByRole("button", { name: "Ver ficha de Nyx" }));
-    expect(await screen.findByRole("dialog", { name: "Ficha de Nyx" })).toBeInTheDocument();
+    await usuario.click(await screen.findByRole("button", { name: "Fichas do grupo" }));
+    expect(
+      within(painel())
+        .getAllByRole("tab")
+        .map((aba) => aba.textContent),
+    ).toEqual(["Bram Pedra-Funda", "Nyx", "Irmão Tomas"]);
   });
 });

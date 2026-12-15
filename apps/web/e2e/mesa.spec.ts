@@ -154,24 +154,35 @@ test("o Mestre passa a vez, revela uma sala, esconde um token e desfaz", async (
   await expect(faixa.getByRole("button", { name: "Desfazer" })).toBeDisabled();
 });
 
-test("o nome no grupo e o aliado no mapa abrem a ficha sobre a mesa", async ({ page }) => {
+test("as fichas abrem em abas sobre a mesa, pelo retrato e pelo aliado no mapa", async ({
+  page,
+}) => {
   await abrirMesaDoThorin(page);
   const posicoes = await posicoesDosTokens(page);
+  // Primeiro o aliado no mapa (o painel aberto cobre parte do mapa), depois o retrato.
+  const [x, y] = posicoes["seren"] ?? [0, 0];
+  await page.mouse.click(x, y);
+  const painel = page.getByRole("region", { name: "Fichas abertas" });
+  await expect(painel.getByRole("tabpanel", { name: "Irmã Seren Alvorada" })).toBeVisible();
+
   await page
     .getByRole("region", { name: "Grupo" })
     .getByRole("button", { name: "Ver ficha de Lira Folha-de-Prata" })
     .click();
-  const ficha = page.getByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" });
-  await expect(ficha).toBeVisible();
-  // A janela rola por dentro, e o axe lê pela metade o texto da linha cortada na borda
+  await expect(painel.getByRole("tab", { name: "Lira Folha-de-Prata" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  // O painel rola por dentro, e o axe lê pela metade o texto da linha cortada na borda
   // (falso "label-content-name-mismatch"). Essa regra já passa na ficha inteira em ficha.spec.ts.
   await semViolacoes(page, ["label-content-name-mismatch"]);
-  await page.keyboard.press("Escape");
-  await expect(ficha).toBeHidden();
+  await page.addStyleTag({ content: "canvas { visibility: hidden; }" });
+  await expect(page).toHaveScreenshot("mesa-fichas.png");
 
-  const [x, y] = posicoes["seren"] ?? [0, 0];
-  await page.mouse.click(x, y);
-  await expect(page.getByRole("dialog", { name: "Ficha de Irmã Seren Alvorada" })).toBeVisible();
+  await painel.getByRole("button", { name: "Minimizar" }).click();
+  await expect(painel.getByRole("tabpanel")).toBeHidden();
+  await painel.getByRole("button", { name: "Fechar todas" }).click();
+  await expect(painel).toBeHidden();
 });
 
 test("o Mestre abre a ficha resumida de uma criatura pelo menu", async ({ page }) => {
@@ -181,7 +192,9 @@ test("o Mestre abre a ficha resumida de uma criatura pelo menu", async ({ page }
   await page.mouse.click(x, y);
   const menu = page.getByRole("menu", { name: "Ações sobre Esqueleto 1" });
   await menu.getByRole("menuitem", { name: "Ficha" }).click();
-  const ficha = page.getByRole("dialog", { name: "Ficha de Esqueleto 1" });
+  const ficha = page
+    .getByRole("region", { name: "Fichas abertas" })
+    .getByRole("tabpanel", { name: "Esqueleto 1" });
   await expect(ficha.getByText("Espada curta: +4 para acertar, 1d6 + 2 de dano")).toBeVisible();
   await semViolacoes(page);
 });

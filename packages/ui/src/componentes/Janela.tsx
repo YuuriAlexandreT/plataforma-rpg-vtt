@@ -5,19 +5,14 @@ import { NAMESPACE_UI } from "../i18n/recursos.ts";
 import { cn } from "../utilitarios.ts";
 
 export interface JanelaProps {
-  /** O botão que abre a janela; sem ele, a janela é aberta só por `aberta`. */
-  gatilho?: ReactNode;
+  /** O botão que abre a janela. */
+  gatilho: ReactNode;
   titulo: string;
   /** Uma frase curta sob o título, lida por leitores de tela ao abrir. */
   descricao?: string;
   children: ReactNode;
   aberta?: boolean;
   aoMudar?: (aberta: boolean) => void;
-  /**
-   * Onde o foco cai ao abrir: no primeiro campo (padrão) ou na própria janela,
-   * para conteúdos cheios de dicas que abririam sozinhas com o foco.
-   */
-  focoInicial?: "primeiro" | "janela";
   className?: string;
 }
 
@@ -32,25 +27,16 @@ export function Janela({
   children,
   aberta,
   aoMudar,
-  focoInicial = "primeiro",
   className,
 }: JanelaProps) {
   const { t } = useTranslation(NAMESPACE_UI);
   const controle = aberta === undefined ? {} : { open: aberta };
   return (
     <Dialog.Root {...controle} {...(aoMudar === undefined ? {} : { onOpenChange: aoMudar })}>
-      {gatilho !== undefined && <Dialog.Trigger asChild>{gatilho}</Dialog.Trigger>}
+      <Dialog.Trigger asChild>{gatilho}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70" />
         <Dialog.Content
-          {...(focoInicial === "janela"
-            ? {
-                onOpenAutoFocus: (evento: Event) => {
-                  evento.preventDefault();
-                  (evento.currentTarget as HTMLElement | null)?.focus();
-                },
-              }
-            : {})}
           {...(descricao === undefined ? { "aria-describedby": undefined } : {})}
           className={cn(
             "fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2",
