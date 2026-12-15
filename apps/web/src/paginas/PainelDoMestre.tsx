@@ -49,7 +49,7 @@ export function PainelDoMestre({ campanha }: { campanha: CampanhaDemo }) {
         </Link>
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p data-sem-traducao className="font-titulo text-ouro-claro">
+            <p data-sem-traducao className="font-semibold text-ouro-claro">
               {campanha.nome}
             </p>
             <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
@@ -105,7 +105,7 @@ function Encontros({ campanhaId }: { campanhaId: string }) {
   return (
     <div className="grid gap-4 pt-4 lg:grid-cols-[16rem_1fr_18rem]">
       <section aria-labelledby="titulo-encontros" className="flex flex-col gap-2">
-        <h2 id="titulo-encontros" className="font-titulo text-ouro">
+        <h2 id="titulo-encontros" className="font-semibold text-ouro">
           {t("painel.encontros.titulo")}
         </h2>
         <ul className="flex flex-col gap-2">
@@ -161,7 +161,7 @@ function MedidorDeDificuldade({ xp, orcamento }: { xp: number; orcamento: Orcame
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-titulo text-sm text-ouro">{t("painel.encontros.dificuldade")}</span>
+        <span className="font-semibold text-sm text-ouro">{t("painel.encontros.dificuldade")}</span>
         <SeloDeDificuldade valor={valor} />
       </div>
       <div aria-hidden="true" className="relative h-3 rounded-sm bg-pedra">
@@ -255,7 +255,7 @@ function DetalheDoEncontro({ encontro, campanhaId }: { encontro: Encontro; campa
       />
       <MedidorDeDificuldade xp={xp} orcamento={orcamento} />
       <section aria-labelledby="titulo-criaturas" className="flex flex-col gap-2">
-        <h3 id="titulo-criaturas" className="font-titulo text-ouro">
+        <h3 id="titulo-criaturas" className="font-semibold text-ouro">
           {t("painel.encontros.criaturas")}
         </h3>
         {linhas.length === 0 ? (
@@ -293,7 +293,7 @@ function DetalheDoEncontro({ encontro, campanhaId }: { encontro: Encontro; campa
                 <span
                   aria-hidden="true"
                   data-sem-traducao
-                  className="w-6 text-center font-titulo text-lg"
+                  className="w-6 text-center font-semibold text-lg"
                 >
                   {quantidade}
                 </span>
@@ -349,7 +349,7 @@ function Biblioteca({ encontroId }: { encontroId: string | null }) {
   );
   return (
     <section aria-labelledby="titulo-biblioteca" className="flex flex-col gap-3">
-      <h2 id="titulo-biblioteca" className="font-titulo text-ouro">
+      <h2 id="titulo-biblioteca" className="font-semibold text-ouro">
         {t("painel.biblioteca.titulo")}
       </h2>
       <p className="text-xs text-pergaminho-suave">{t("painel.biblioteca.dica")}</p>
@@ -410,7 +410,7 @@ function Grupo() {
   return (
     <div className="flex flex-col gap-4 pt-4">
       <table className="w-full max-w-2xl border-collapse text-left">
-        <caption className="pb-2 text-left font-titulo text-ouro">
+        <caption className="pb-2 text-left font-semibold text-ouro">
           {t("painel.grupo.titulo")}
         </caption>
         <thead>

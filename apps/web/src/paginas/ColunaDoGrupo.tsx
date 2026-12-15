@@ -47,7 +47,7 @@ export function ColunaDoGrupo({
       </Link>
 
       <section aria-labelledby="titulo-do-grupo" className="flex flex-col gap-2">
-        <h2 id="titulo-do-grupo" className="font-titulo text-sm tracking-wide text-ouro">
+        <h2 id="titulo-do-grupo" className="font-semibold text-sm text-ouro">
           {t("mesa.grupo")}
         </h2>
         <ul className="flex flex-col gap-2">
@@ -152,7 +152,7 @@ function QuadroDoSelecionado({
       aria-labelledby="titulo-do-selecionado"
       className="mt-auto flex flex-col gap-1.5 border-t border-ouro-escuro/60 pt-3"
     >
-      <h2 id="titulo-do-selecionado" className="font-titulo text-sm tracking-wide text-ouro">
+      <h2 id="titulo-do-selecionado" className="font-semibold text-sm text-ouro">
         {titulo}
       </h2>
       <p className="flex items-center gap-2 text-sm">

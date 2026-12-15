@@ -19,7 +19,7 @@ export function CampoDeTexto({ rotulo, erro, ajuda, className, ...props }: Campo
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="font-titulo text-sm font-semibold tracking-wide text-ouro">
+      <label htmlFor={id} className="text-sm font-semibold text-ouro">
         {rotulo}
       </label>
       <input

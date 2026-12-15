@@ -91,7 +91,7 @@ export function CriadorDePersonagem({ campanha, passo }: Props) {
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 p-6 lg:p-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <p data-sem-traducao className="font-titulo text-ouro-claro">
+            <p data-sem-traducao className="font-semibold text-ouro-claro">
               {campanha.nome}
             </p>
             <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
@@ -301,7 +301,7 @@ function Previa() {
   return (
     <aside aria-labelledby="titulo-da-previa" className="lg:col-span-2 xl:col-span-1">
       <Painel className="flex flex-col gap-4 xl:sticky xl:top-6">
-        <h2 id="titulo-da-previa" className="font-titulo text-lg font-semibold text-ouro">
+        <h2 id="titulo-da-previa" className="text-lg font-semibold text-ouro">
           {t("criador.previa.titulo")}
         </h2>
         <div className="flex items-center gap-4">
@@ -313,9 +313,9 @@ function Previa() {
           </div>
           <div className="flex flex-col">
             {rascunho.nome.trim() === "" ? (
-              <p className="font-titulo text-lg text-pergaminho">{t("criador.previa.nome")}</p>
+              <p className="font-semibold text-lg text-pergaminho">{t("criador.previa.nome")}</p>
             ) : (
-              <p data-sem-traducao className="font-titulo text-lg text-pergaminho">
+              <p data-sem-traducao className="font-semibold text-lg text-pergaminho">
                 {rascunho.nome}
               </p>
             )}
@@ -354,7 +354,7 @@ function Previa() {
                   >
                     {sigla}
                   </abbr>
-                  <span data-sem-traducao className="font-titulo text-ouro-claro">
+                  <span data-sem-traducao className="font-semibold text-ouro-claro">
                     {valor ?? "–"}
                   </span>
                   <span data-sem-traducao className="text-[0.65rem] text-pergaminho-suave">

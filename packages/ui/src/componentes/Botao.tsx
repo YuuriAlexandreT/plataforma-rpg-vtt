@@ -5,7 +5,7 @@ import { cn } from "../utilitarios.ts";
 
 export const estilosDoBotao = cva(
   [
-    "inline-flex items-center justify-center gap-2 rounded-sm border font-titulo font-semibold tracking-wide",
+    "inline-flex items-center justify-center gap-2 rounded-sm border font-semibold",
     "transition-[background-color,border-color,box-shadow,transform] duration-100",
     "active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
     "aria-busy:cursor-progress",

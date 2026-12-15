@@ -82,7 +82,7 @@ function Sobrescrever() {
   const ataque = useMesa((estado) => ultimoAtaque(estado.registro));
   return (
     <section aria-labelledby="titulo-sobrescrever" className="flex flex-col gap-2">
-      <h2 id="titulo-sobrescrever" className="font-titulo text-sm text-ouro">
+      <h2 id="titulo-sobrescrever" className="font-semibold text-sm text-ouro">
         {t("mesa.mestre.sobrescrever.titulo")}
       </h2>
       {ataque === undefined ? (

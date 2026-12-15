@@ -309,11 +309,11 @@ function ResumoDaCena() {
   return (
     <>
       <section className="flex flex-col gap-2">
-        <h2 className="font-titulo text-lg text-ouro">{t(`editor.ferramentas.${ferramenta}`)}</h2>
+        <h2 className="font-semibold text-lg text-ouro">{t(`editor.ferramentas.${ferramenta}`)}</h2>
         <p className="text-sm text-pergaminho-suave">{t(`editor.ajuda.${ferramenta}`)}</p>
       </section>
       <section className="flex flex-col gap-2">
-        <h2 className="font-titulo text-lg text-ouro">{t("editor.resumo.titulo")}</h2>
+        <h2 className="font-semibold text-lg text-ouro">{t("editor.resumo.titulo")}</h2>
         <p className="text-sm">
           {t("editor.resumo.tamanho", {
             largura: cena.largura,
@@ -354,7 +354,7 @@ function PropriedadesDoElemento({ elemento }: { elemento: Elemento }) {
     <section className="flex flex-col gap-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-titulo text-lg text-ouro">{t(`editor.tipos.${elemento.tipo}`)}</h2>
+          <h2 className="font-semibold text-lg text-ouro">{t(`editor.tipos.${elemento.tipo}`)}</h2>
           <p className="text-xs text-pergaminho-suave">
             {t("editor.coordenadas", { x: elemento.posicao.x, y: elemento.posicao.y })}
           </p>

@@ -68,7 +68,7 @@ export function GrupoDeCartoes<V extends string>({
           <span className="flex flex-col gap-0.5">
             <span
               id={`${id}-${opcao.valor}`}
-              className="font-titulo font-semibold text-ouro group-data-[state=checked]:text-ouro-claro"
+              className="font-semibold text-ouro group-data-[state=checked]:text-ouro-claro"
             >
               {opcao.titulo}
             </span>
