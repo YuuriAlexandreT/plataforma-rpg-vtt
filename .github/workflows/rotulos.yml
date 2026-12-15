@@ -1,0 +1,17 @@
+name: Rótulos de módulo
+
+# Põe em cada PR os rótulos dos módulos que ele muda (veja .github/labeler.yml).
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  rotular:
+    name: Rotular por módulo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/labeler@v6
