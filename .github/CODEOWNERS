@@ -36,4 +36,4 @@
 
 # Arquitetura: quem pode depender de quem, e as decisões.
 /tools/fronteiras/fronteiras.json   @YuuriAlexandreT
-/docs/decisoes*                     @YuuriAlexandreT
+/docs/decisoes/                     @YuuriAlexandreT

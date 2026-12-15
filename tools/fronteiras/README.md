@@ -11,7 +11,7 @@ O que faz a tabela valer:
 - O `eslint.config.js` da raiz gera, com `regrasDeFronteira`, regras `no-restricted-imports`: um import de módulo não permitido falha no lint, e uma funcionalidade só importa outra pelo `index.ts` dela.
 - Os testes deste pacote leem todos os `package.json` e falham se algum declarar dependência interna fora da tabela, se a tabela tiver ciclo ou se existir pasta de funcionalidade fora dela. Eles também conferem que um import proibido de propósito faz o lint falhar.
 
-Mudar a tabela é uma decisão de arquitetura: registre o motivo em `docs/decisoes.md` e peça a revisão do dono de cada módulo afetado.
+Mudar a tabela é uma decisão de arquitetura: registre o motivo em `docs/decisoes/` e peça a revisão do dono de cada módulo afetado.
 
 ```
 pnpm --filter @vtt/fronteiras test:coverage
