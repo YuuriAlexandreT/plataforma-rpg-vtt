@@ -83,7 +83,7 @@ function CartaoDeCampanha({ campanha }: { campanha: CampanhaDemo }) {
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h2 data-sem-traducao className="font-titulo text-lg font-semibold text-ouro">
+          <h2 data-sem-traducao className="text-lg font-semibold text-ouro">
             {campanha.nome}
           </h2>
           <span

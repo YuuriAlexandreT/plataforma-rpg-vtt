@@ -267,7 +267,7 @@ function ContaDoNumero({
   const { t } = useTranslation();
   return (
     <div className="flex min-w-48 flex-col gap-1">
-      <p className="font-titulo text-ouro">{rotulo}</p>
+      <p className="font-semibold text-ouro">{rotulo}</p>
       <ul className="flex flex-col gap-0.5">
         {valor.partes.map((parte) => (
           <li
@@ -316,7 +316,7 @@ function Medalhao({
     <Dica
       conteudo={
         <div className="flex flex-col gap-1">
-          <p data-sem-traducao className="font-titulo text-ouro">
+          <p data-sem-traducao className="font-semibold text-ouro">
             {nome}
           </p>
           <p>{textoDaDica}</p>
@@ -432,7 +432,7 @@ function Tracos({ personagem }: { personagem: PersonagemDemo }) {
             <h3
               id={`tracos-${grupo.chave}`}
               data-sem-traducao
-              className="mb-1 font-titulo text-ouro-claro"
+              className="mb-1 font-semibold text-ouro-claro"
             >
               {grupo.nome}
             </h3>
@@ -454,7 +454,7 @@ function Tracos({ personagem }: { personagem: PersonagemDemo }) {
           <h3
             id="tracos-antecedente"
             data-sem-traducao
-            className="mb-1 font-titulo text-ouro-claro"
+            className="mb-1 font-semibold text-ouro-claro"
           >
             {antecedente?.nome}
           </h3>

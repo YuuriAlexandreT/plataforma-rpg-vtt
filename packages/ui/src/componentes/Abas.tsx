@@ -44,7 +44,7 @@ export function Abas<V extends string>({
               key={aba.valor}
               value={aba.valor}
               className={cn(
-                "-mb-px rounded-t-sm border border-transparent px-4 py-2 font-titulo text-sm tracking-wide text-pergaminho-suave",
+                "-mb-px rounded-t-sm border border-transparent px-4 py-2 font-semibold text-sm text-pergaminho-suave",
                 "hover:text-ouro-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
                 "data-[state=active]:border-ouro-escuro data-[state=active]:border-b-couro data-[state=active]:bg-couro data-[state=active]:text-ouro",
               )}

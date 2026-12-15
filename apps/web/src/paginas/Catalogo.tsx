@@ -107,7 +107,7 @@ export function Catalogo() {
         </ul>
         <ul className="mt-4 flex flex-wrap gap-6" aria-label={t("catalogo.raridades.rotulo")}>
           {raridades.map((raridade) => (
-            <li key={raridade.chave} className={`font-titulo font-semibold ${raridade.classe}`}>
+            <li key={raridade.chave} className={`font-semibold ${raridade.classe}`}>
               {t(`catalogo.raridades.${raridade.chave}`)}
             </li>
           ))}
@@ -193,7 +193,7 @@ export function Catalogo() {
             lado="right"
             conteudo={
               <span className="flex flex-col gap-1">
-                <span className="font-titulo text-ouro">{t("catalogo.dicas.magiaNome")}</span>
+                <span className="font-semibold text-ouro">{t("catalogo.dicas.magiaNome")}</span>
                 <span>{t("catalogo.dicas.magiaDescricao")}</span>
               </span>
             }

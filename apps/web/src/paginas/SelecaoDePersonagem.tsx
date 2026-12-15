@@ -17,7 +17,7 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
           {t("selecao.voltar")}
         </Link>
         <header className="flex flex-col gap-1">
-          <p data-sem-traducao className="font-titulo text-ouro-claro">
+          <p data-sem-traducao className="font-semibold text-ouro-claro">
             {campanha.nome}
           </p>
           <h1 className="font-titulo text-3xl font-bold tracking-wide text-ouro">
@@ -87,7 +87,7 @@ function CartaoDePersonagem({
         <Icone nome={personagem.icone} className="size-12 text-ouro-claro" />
       </div>
       <div className="flex flex-1 flex-col gap-2">
-        <h2 data-sem-traducao className="font-titulo text-lg font-semibold text-ouro">
+        <h2 data-sem-traducao className="text-lg font-semibold text-ouro">
           {personagem.nome}
         </h2>
         <p className="text-sm text-pergaminho-suave">

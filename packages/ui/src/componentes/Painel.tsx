@@ -37,7 +37,7 @@ export function Painel({
       {titulo !== undefined && (
         <Titulo
           className={cn(
-            "mb-3 border-b pb-2 font-titulo text-lg font-semibold tracking-wide",
+            "mb-3 border-b pb-2 text-lg font-semibold",
             pergaminho ? "border-ouro-escuro/50 text-pedra" : "border-ouro-escuro/60 text-ouro",
           )}
         >

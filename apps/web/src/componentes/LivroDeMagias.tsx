@@ -179,7 +179,7 @@ function EspacosDeMagia({ personagem, livro }: { personagem: PersonagemDemo; liv
           const disponiveis = total - gastos;
           return (
             <li key={circulo} className="flex items-center gap-2">
-              <span data-sem-traducao className="w-6 font-titulo text-sm text-ouro-claro">
+              <span data-sem-traducao className="w-6 font-semibold text-sm text-ouro-claro">
                 {circulo}º
               </span>
               <span className="flex gap-3 px-1">
@@ -226,7 +226,7 @@ function EspacosDeMagia({ personagem, livro }: { personagem: PersonagemDemo; liv
 function SecaoDoLivro({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <section aria-label={titulo} className="flex flex-col gap-3">
-      <h2 className="border-b border-ouro-escuro/60 pb-2 font-titulo text-lg font-semibold tracking-wide text-ouro">
+      <h2 className="border-b border-ouro-escuro/60 pb-2 text-lg font-semibold text-ouro">
         {titulo}
       </h2>
       {children}
@@ -293,7 +293,7 @@ function CartaoDeMagia({
           )}
         />
         <div className="flex flex-1 flex-col">
-          <h3 id={`magia-${magia.id}`} data-sem-traducao className="font-titulo text-ouro-claro">
+          <h3 id={`magia-${magia.id}`} data-sem-traducao className="font-semibold text-ouro-claro">
             {magia.nome}
           </h3>
           <p className="text-xs text-pergaminho-suave">

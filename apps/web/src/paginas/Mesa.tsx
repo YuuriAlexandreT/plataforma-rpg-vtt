@@ -360,7 +360,7 @@ function FaixaDeIniciativa({
       aria-label={t("mesa.iniciativa")}
       className="absolute top-3 left-1/2 z-10 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-3 rounded-sm border border-ouro-escuro bg-pedra/90 px-3 py-2"
     >
-      <p className="font-titulo text-sm whitespace-nowrap text-ouro">
+      <p className="font-semibold text-sm whitespace-nowrap text-ouro">
         {t("mesa.rodada", { rodada })}
       </p>
       <ol className="flex min-w-0 gap-1.5 overflow-x-auto pb-0.5">
@@ -649,7 +649,7 @@ function BarraDeAcoes({
     >
       <div className="flex w-56 shrink-0 flex-col gap-1.5">
         <p className="flex items-baseline justify-between gap-2 text-sm">
-          <span data-sem-traducao className="truncate font-titulo text-ouro">
+          <span data-sem-traducao className="truncate font-semibold text-ouro">
             {meu.nome}
           </span>
           <span className="shrink-0 text-xs text-pergaminho-suave">

@@ -559,7 +559,7 @@ function DicaDoItem({ item, comparacao }: { item: ItemDemo; comparacao: ReactNod
   const kg = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
   return (
     <div className="flex min-w-52 flex-col gap-1">
-      <p data-sem-traducao className={cn("font-titulo", textoDaRaridade[item.raridade])}>
+      <p data-sem-traducao className={cn("font-semibold", textoDaRaridade[item.raridade])}>
         {item.nome}
       </p>
       <p className="text-xs text-pergaminho-suave">

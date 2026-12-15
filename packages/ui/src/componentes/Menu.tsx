@@ -27,8 +27,7 @@ const estiloDoConteudo = cn(
   "z-50 min-w-56 rounded-sm border border-ouro-escuro bg-couro p-1 text-sm text-pergaminho",
   "shadow-[0_10px_28px_rgb(0_0_0/0.6)]",
 );
-const estiloDoTitulo =
-  "px-2 pt-2 pb-1 font-titulo text-xs font-semibold tracking-wider text-ouro uppercase";
+const estiloDoTitulo = "px-2 pt-2 pb-1 text-xs font-semibold text-ouro";
 const estiloDoSeparador = "my-1 h-px bg-ouro-escuro/50";
 const estiloDoItem = cn(
   "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 outline-none select-none",
