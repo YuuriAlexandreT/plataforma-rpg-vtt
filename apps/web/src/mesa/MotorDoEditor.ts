@@ -252,7 +252,11 @@ export class MotorDoEditor {
       }
       case "criatura": {
         const sprite = new Sprite(
-          this.texturas.token(criaturasDoEditor[elemento.criatura].icone, cores.inimigo),
+          this.texturas.token(
+            criaturasDoEditor[elemento.criatura].icone,
+            cores.inimigo,
+            "quadrada",
+          ),
         );
         sprite.anchor.set(0.5);
         sprite.width = q * 0.88;

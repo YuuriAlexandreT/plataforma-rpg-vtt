@@ -255,7 +255,7 @@ describe("Fichas sobre a mesa", () => {
     await screen.findByRole("menu", { name: "Ações sobre Goblin 1" });
     expect(quadro()).toHaveAccessibleName("Alvo");
     expect(quadro()).toHaveTextContent("Goblin 1");
-    expect(quadro()).toHaveTextContent(/CA \d+ · PV \d+\/\d+/);
+    expect(quadro()).toHaveTextContent(/CA \d+, vida \d+ de \d+/);
     expect(quadro()).toHaveTextContent(/Seu ataque: .+% de acerto|Fora de alcance/);
   });
 

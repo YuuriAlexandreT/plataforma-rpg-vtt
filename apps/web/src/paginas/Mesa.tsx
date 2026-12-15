@@ -390,7 +390,9 @@ function FaixaDeIniciativa({
               >
                 <span
                   className={cn(
-                    "flex items-center justify-center rounded-sm border-2 bg-couro",
+                    // Grupo redondo, adversário quadrado, como no mapa: a cor não é o único sinal.
+                    "flex items-center justify-center border-2 bg-couro",
+                    token.lado === "grupo" ? "rounded-full" : "rounded-sm",
                     daVez ? "size-11 border-ouro-claro" : "size-9",
                     !daVez && (token.lado === "grupo" ? "border-cura" : "border-vida"),
                     id === meuId && !daVez && "bg-couro-claro",
@@ -599,7 +601,7 @@ function Gema({ rotulo, disponivel }: { rotulo: string; disponivel: boolean }) {
         aria-hidden="true"
         className={cn(
           "size-3 rotate-45 border border-ouro",
-          disponivel ? "bg-ouro shadow-[0_0_6px_rgb(201_164_92/0.8)]" : "bg-transparent",
+          disponivel ? "bg-ouro" : "bg-transparent",
         )}
       />
       {rotulo}{" "}

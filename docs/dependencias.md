@@ -57,6 +57,7 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | MSW | Simulação de rede | MIT | 3.0.10 | Adotar |
 | Playwright | End-to-end e regressão visual | Apache-2.0 | 1.66.0 | Adotado (roda na imagem Docker oficial `mcr.microsoft.com/playwright:v1.66.0-noble`) |
 | @axe-core/playwright | Acessibilidade e contraste WCAG AA | MPL-2.0 | 4.14.1 | Adotado (só em teste) |
+| impeccable (pbakaus/impeccable) | Detector de padrões visuais de IA nas telas (`e2e/padroes.spec.ts`); regras em `docs/regras-de-interface.md` | Apache-2.0, incluindo o binário `@impeccable/cli-linux-x64` | 4.13.16 (motor 0.1.51) | Adotado em 15/12/2026, só em teste. Usado só o comando `detect`, sem as skills de agente e sem a extensão. Lê a página aberta no Chromium do Playwright; na varredura de 15/12 não tentou nenhuma conexão externa (o binário tem endereços da API do Impeccable, usados por outros comandos) |
 | k6 | Carga | AGPL-3.0 | — | Adotar (ferramenta externa) |
 | ESLint + @eslint/js | Lint | MIT | 10.17.0 / 10.0.1 | Adotado |
 | typescript-eslint | Regras de lint para TypeScript (modo estrito com tipos) | MIT | 8.76.0 | Adotado |

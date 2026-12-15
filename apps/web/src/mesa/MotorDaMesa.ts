@@ -227,7 +227,9 @@ export class MotorDaMesa {
     const q = TAMANHO_DO_QUADRADO;
     const raiz = new Container();
     const corpo = new Sprite(
-      this.texturas.token(token.icone, token.lado === "grupo" ? cores.grupo : cores.inimigo),
+      token.lado === "grupo"
+        ? this.texturas.token(token.icone, cores.grupo, "redonda")
+        : this.texturas.token(token.icone, cores.inimigo, "quadrada"),
     );
     corpo.anchor.set(0.5);
     corpo.width = q * 0.88;

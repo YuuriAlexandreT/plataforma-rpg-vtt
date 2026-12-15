@@ -306,7 +306,7 @@ export function Inventario({
             <div className="flex flex-1 flex-col items-center gap-3 pt-6">
               <div
                 aria-hidden="true"
-                className="flex h-56 w-full items-center justify-center rounded-sm bg-[radial-gradient(ellipse_at_50%_40%,rgb(201_164_92/0.18),transparent_70%)]"
+                className="flex h-56 w-full items-center justify-center rounded-sm bg-couro/60"
               >
                 <Icone nome={personagem.icone} className="size-32 text-ouro-escuro" />
               </div>
@@ -525,7 +525,7 @@ function CelulaDoInventario({
           ? "border-dashed border-ouro-escuro/60"
           : cn(bordaDaRaridade[item.raridade], fundoDaRaridade[item.raridade], "cursor-grab"),
         selecionado && "ring-2 ring-ouro-claro ring-offset-2 ring-offset-pedra",
-        destacar === "aceita" && !selecionado && "shadow-[0_0_10px_rgb(95_184_111/0.6)]",
+        destacar === "aceita" && !selecionado && "border-cura-clara",
         destacar === "recusa" && !selecionado && "opacity-50",
         sobre && "bg-cura/25",
       )}
@@ -563,7 +563,7 @@ function DicaDoItem({ item, comparacao }: { item: ItemDemo; comparacao: ReactNod
         {item.nome}
       </p>
       <p className="text-xs text-pergaminho-suave">
-        {t(`inventario.raridades.${item.raridade}`)} · {t(`inventario.tipos.${item.tipo}`)}
+        {t(`inventario.raridades.${item.raridade}`)}, {t(`inventario.tipos.${item.tipo}`)}
       </p>
       {item.dano !== undefined && <p>{t("inventario.dica.danoDoItem", { dano: item.dano })}</p>}
       {item.ca !== undefined && (

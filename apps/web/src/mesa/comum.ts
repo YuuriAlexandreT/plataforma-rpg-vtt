@@ -78,13 +78,20 @@ export class TexturasDeIcones {
 
   constructor(private readonly renderer: Renderer) {}
 
-  /** Token redondo: fundo escuro, borda colorida e o ícone dourado. */
-  token(nome: NomeDoIcone, corDaBorda: number): Texture {
-    return this.guardar(`token|${nome}|${String(corDaBorda)}`, () => {
+  /**
+   * Token: fundo escuro, borda colorida e o ícone dourado. A forma também
+   * separa os lados (redondo para o grupo, quadrado para os adversários),
+   * para a cor não ser o único sinal.
+   */
+  token(nome: NomeDoIcone, corDaBorda: number, forma: "redonda" | "quadrada" = "redonda"): Texture {
+    return this.guardar(`token|${nome}|${String(corDaBorda)}|${forma}`, () => {
       const r = TAMANHO_DA_TEXTURA / 2;
       const desenho = new Container();
-      const base = new Graphics()
-        .circle(r, r, r - 4)
+      const base = (
+        forma === "redonda"
+          ? new Graphics().circle(r, r, r - 4)
+          : new Graphics().roundRect(6, 6, TAMANHO_DA_TEXTURA - 12, TAMANHO_DA_TEXTURA - 12, 10)
+      )
         .fill(cores.pedra)
         .stroke({ width: 7, color: corDaBorda });
       const icone = new Graphics(contextoDoIcone(nome, "#e0c283"));

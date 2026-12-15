@@ -27,7 +27,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /(mesa|editor|desempenho)\.spec\.ts/,
+      testIgnore: /(mesa|editor|desempenho|padroes)\.spec\.ts/,
       use: { ...navegador },
     },
     {
@@ -53,6 +53,23 @@ export default defineConfig({
       use: {
         ...navegador,
         launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+      },
+    },
+    {
+      // Detector de padrões visuais de IA (docs/regras-de-interface.md). Lê a página
+      // aberta pela porta de depuração, por isso roda sozinho, no fim.
+      name: "padroes",
+      testMatch: /padroes\.spec\.ts/,
+      dependencies: ["desempenho"],
+      use: {
+        ...navegador,
+        launchOptions: {
+          args: [
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+            "--remote-debugging-port=9333",
+          ],
+        },
       },
     },
   ],

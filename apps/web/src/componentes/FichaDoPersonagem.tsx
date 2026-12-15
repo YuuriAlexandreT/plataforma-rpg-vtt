@@ -95,7 +95,7 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
       <header className="flex flex-wrap items-center gap-5">
         <div
           aria-hidden="true"
-          className="flex size-24 shrink-0 items-center justify-center rounded-sm border-2 border-ouro bg-pedra shadow-[0_0_24px_rgb(201_164_92/0.25)]"
+          className="flex size-24 shrink-0 items-center justify-center rounded-sm border-2 border-ouro bg-pedra"
         >
           <Icone nome={personagem.icone} className="size-16 text-ouro-claro" />
         </div>
@@ -109,9 +109,9 @@ export function FichaDoPersonagem({ personagem }: { personagem: PersonagemDemo }
           </h1>
           <p className="text-pergaminho-suave">
             <span data-sem-traducao>
-              {personagem.raca} · {personagem.classe}
-            </span>{" "}
-            · {t("ficha.nivel", { nivel: personagem.nivel })}
+              {personagem.raca}, {personagem.classe}
+            </span>
+            , {t("ficha.nivel", { nivel: personagem.nivel })}
           </p>
           <p className="text-sm text-pergaminho-suave">
             {t("ficha.antecedente", { nome: antecedente?.nome ?? "" })}
@@ -381,7 +381,7 @@ function LinhaComBonus({
           aria-hidden="true"
           className={cn(
             "size-2.5 shrink-0 rotate-45 border border-ouro",
-            proficiente ? "bg-ouro shadow-[0_0_6px_rgb(201_164_92/0.8)]" : "bg-transparent",
+            proficiente ? "bg-ouro" : "bg-transparent",
           )}
         />
         <span data-sem-traducao className={cn("flex-1", proficiente && "text-ouro-claro")}>
