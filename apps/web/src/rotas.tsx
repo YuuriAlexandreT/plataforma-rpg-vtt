@@ -239,6 +239,30 @@ const rotaDoEditor = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
+function TelaDaMesaDoMestre(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const campanha = rotaDaMesaDoMestre.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  return <Mesa campanha={campanha} />;
+}
+
+const rotaDaMesaDoMestre = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/mesa",
+  beforeLoad: exigirSessao,
+  loader: async ({ params }): Promise<CampanhaDemo> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    if (campanha?.papel !== "mestre") {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return campanha;
+  },
+  component: TelaDaMesaDoMestre,
+  pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
 function TelaDoPainel(): ReactElement {
   // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
   const campanha = rotaDoPainel.useLoaderData({ select: (dados: CampanhaDemo) => dados });
@@ -314,6 +338,7 @@ const arvore = raiz.addChildren([
   rotaDoInventario,
   rotaDasMagias,
   rotaDaMesa,
+  rotaDaMesaDoMestre,
   rotaDoEditor,
   rotaDasConfiguracoes,
   rotaDoPainel,

@@ -44,6 +44,8 @@ export interface TokenDemo {
   deslocamento: number;
   iniciativa: number;
   personagemId?: string;
+  /** Escondido dos jogadores; só o Mestre vê (meio transparente). */
+  oculto?: boolean;
 }
 
 export interface CenaDemo {
@@ -247,7 +249,12 @@ export type ChaveDoRegistro =
   | "examinar"
   | "conversar"
   | "emBreve"
-  | "movimento";
+  | "movimento"
+  | "vezDe"
+  | "inicioMestre"
+  | "novaRodada"
+  | "sobrescrito"
+  | "desfeito";
 
 /** Uma linha do registro de ações; o texto vem do arquivo de tradução. */
 export interface EntradaDoRegistro {
@@ -260,21 +267,49 @@ export type ResultadoDoAtaque =
   | { ok: false; motivo: "semAcao" | "longe" | "caido" | "naoEInimigo" }
   | { ok: true; acertou: boolean; rolagem: number; total: number; dano: number; caiu: boolean };
 
+/** O que o Desfazer do Mestre restaura. */
+interface Retrato {
+  cena: CenaDemo;
+  meuToken: string | null;
+  vez: number;
+  rodada: number;
+  recursos: Recursos;
+  salasReveladas: boolean[];
+}
+
 interface EstadoDaMesa {
   cena: CenaDemo | null;
-  /** Token que este jogador controla. */
+  /** Token que este jogador controla; para o Mestre, o token da vez. */
   meuToken: string | null;
+  /** Mesa aberta pelo Mestre: ele joga a vez de cada combatente e tem a faixa do Mestre. */
+  mestre: boolean;
   ordem: string[];
   vez: number;
   rodada: number;
   recursos: Recursos;
   registro: EntradaDoRegistro[];
-  abrir: (cena: CenaDemo, meuToken: string) => void;
+  /** Salas sem névoa; as cobertas ficam escuras (para o Mestre, meio transparentes). */
+  salasReveladas: boolean[];
+  historico: Retrato[];
+  /** meuToken null abre a mesa como Mestre. */
+  abrir: (cena: CenaDemo, meuToken: string | null, salasReveladas?: boolean[]) => void;
   mover: (destino: Quadrado) => boolean;
   atacar: (alvoId: string, sortear?: (lados: number) => number) => ResultadoDoAtaque;
   /** Passa a vez; os outros combatentes esperam, e a vez volta para o jogador. */
   encerrarTurno: () => void;
   anotar: (chave: ChaveDoRegistro, params?: Record<string, string | number>) => void;
+  alternarOculto: (id: string) => void;
+  alternarSala: (indice: number) => void;
+  /** Troca o dano de um ataque do registro e corrige a vida do alvo. */
+  sobrescrever: (entradaId: number, dano: number) => boolean;
+  desfazer: () => boolean;
+}
+
+const LIMITE_DO_HISTORICO = 30;
+
+/** Último ataque do registro, o que o Mestre pode sobrescrever. */
+export function ultimoAtaque(registro: readonly EntradaDoRegistro[]) {
+  return registro.findLast((entrada) => typeof entrada.params["alvoId"] === "string");
 }
 
 function recursosDe(token: TokenDemo | undefined): Recursos {
@@ -286,22 +321,31 @@ let proximoId = 1;
 export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
   cena: null,
   meuToken: null,
+  mestre: false,
   ordem: [],
   vez: 0,
   rodada: 1,
   recursos: recursosDe(undefined),
   registro: [],
-  abrir: (cena, meuToken) => {
+  salasReveladas: [],
+  historico: [],
+  abrir: (cena, meuToken, salasReveladas) => {
     const ordem = ordemDeIniciativa(cena.tokens);
-    const meu = cena.tokens.find((token) => token.id === meuToken);
+    const mestre = meuToken === null;
+    const vez = mestre ? 0 : Math.max(ordem.indexOf(meuToken), 0);
+    const daVez = mestre ? (ordem[0] ?? null) : meuToken;
+    const meu = cena.tokens.find((token) => token.id === daVez);
     definir({
       cena,
-      meuToken,
+      meuToken: daVez,
+      mestre,
       ordem,
-      vez: Math.max(ordem.indexOf(meuToken), 0),
+      vez,
       rodada: 1,
       recursos: recursosDe(meu),
-      registro: [{ id: proximoId++, chave: "inicio", params: {} }],
+      registro: [{ id: proximoId++, chave: mestre ? "inicioMestre" : "inicio", params: {} }],
+      salasReveladas: salasReveladas ?? cena.salas.map(() => true),
+      historico: [],
     });
   },
   mover: (destino) => {
@@ -314,6 +358,7 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     );
     const custo = distancia(meu.posicao, destino);
     if (ocupado || custo === 0 || custo > recursos.movimento) return false;
+    guardar();
     definir({
       cena: {
         ...cena,
@@ -333,7 +378,7 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     if (cena === null || meu === undefined || alvo === undefined) {
       return { ok: false, motivo: "naoEInimigo" };
     }
-    if (alvo.lado !== "inimigo") return { ok: false, motivo: "naoEInimigo" };
+    if (alvo.lado === meu.lado) return { ok: false, motivo: "naoEInimigo" };
     if (alvo.vida <= 0) return { ok: false, motivo: "caido" };
     if (!recursos.acao) return { ok: false, motivo: "semAcao" };
     if (distancia(meu.posicao, alvo.posicao) > meu.ataque.alcance) {
@@ -344,6 +389,7 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     const acertou = rolagem === 20 || (rolagem !== 1 && total >= alvo.ca);
     const dano = acertou ? rolarDano(meu.ataque.dano, sortear) * (rolagem === 20 ? 2 : 1) : 0;
     const vida = Math.max(alvo.vida - dano, 0);
+    guardar();
     definir({
       cena: {
         ...cena,
@@ -354,6 +400,8 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     anotar(acertou ? (vida === 0 ? "acertoECai" : "acerto") : "erro", {
       atacante: meu.nome,
       alvo: alvo.nome,
+      alvoId: alvo.id,
+      vidaAntes: alvo.vida,
       arma: meu.ataque.arma,
       rolagem,
       bonus: meu.ataque.bonus,
@@ -364,8 +412,33 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     return { ok: true, acertou, rolagem, total, dano, caiu: vida === 0 };
   },
   encerrarTurno: () => {
-    const { cena, ordem, vez, rodada, meuToken, anotar } = ler();
+    const { cena, ordem, vez, rodada, meuToken, anotar, mestre } = ler();
     if (cena === null) return;
+    if (mestre) {
+      // O Mestre passa a vez para o próximo combatente de pé.
+      const vivos = (id: string | undefined) =>
+        (cena.tokens.find((token) => token.id === id)?.vida ?? 0) > 0;
+      let proxima = vez;
+      for (let i = 1; i <= ordem.length; i++) {
+        const candidata = (vez + i) % ordem.length;
+        if (vivos(ordem[candidata])) {
+          proxima = candidata;
+          break;
+        }
+      }
+      const token = cena.tokens.find((item) => item.id === ordem[proxima]);
+      guardar();
+      const virou = proxima <= vez;
+      definir({
+        vez: proxima,
+        meuToken: token?.id ?? null,
+        rodada: virou ? rodada + 1 : rodada,
+        recursos: recursosDe(token),
+      });
+      if (virou) anotar("novaRodada", { rodada: rodada + 1 });
+      anotar("vezDe", { nome: token?.nome ?? "" });
+      return;
+    }
     // No protótipo os outros só esperam; a vez volta para o jogador na rodada seguinte.
     for (let i = 1; i < ordem.length; i++) {
       const id = ordem[(vez + i) % ordem.length];
@@ -381,7 +454,83 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
       registro: [...estado.registro, { id: proximoId++, chave, params }].slice(-50),
     }));
   },
+  alternarOculto: (id) => {
+    const { cena } = ler();
+    if (cena === null || !cena.tokens.some((token) => token.id === id)) return;
+    guardar();
+    definir({
+      cena: {
+        ...cena,
+        tokens: cena.tokens.map((token) =>
+          token.id === id ? { ...token, oculto: token.oculto !== true } : token,
+        ),
+      },
+    });
+  },
+  alternarSala: (indice) => {
+    const { salasReveladas } = ler();
+    if (indice < 0 || indice >= salasReveladas.length) return;
+    guardar();
+    definir({
+      salasReveladas: salasReveladas.map((revelada, i) => (i === indice ? !revelada : revelada)),
+    });
+  },
+  sobrescrever: (entradaId, dano) => {
+    const { cena, registro, anotar } = ler();
+    const entrada = registro.find((item) => item.id === entradaId);
+    const alvoId = entrada?.params["alvoId"];
+    const alvo = cena?.tokens.find((token) => token.id === alvoId);
+    if (cena === null || entrada === undefined || alvo === undefined) return false;
+    const novo = Math.max(Math.round(dano), 0);
+    const antigo = Number(entrada.params["dano"] ?? 0);
+    if (!Number.isFinite(novo) || novo === antigo) return false;
+    guardar();
+    // Conta só o dano que de fato saiu da vida (a vida não fica abaixo de zero).
+    const vidaAntes = Number(entrada.params["vidaAntes"] ?? alvo.vidaMaxima);
+    const aplicado = (dano: number) => Math.min(dano, vidaAntes);
+    const vida = Math.min(
+      Math.max(alvo.vida + aplicado(antigo) - aplicado(novo), 0),
+      alvo.vidaMaxima,
+    );
+    definir({
+      cena: {
+        ...cena,
+        tokens: cena.tokens.map((token) => (token.id === alvo.id ? { ...token, vida } : token)),
+      },
+      // O dano novo fica na entrada, para um segundo ajuste partir dele.
+      registro: registro.map((item) =>
+        item.id === entradaId ? { ...item, params: { ...item.params, dano: novo } } : item,
+      ),
+    });
+    anotar("sobrescrito", {
+      atacante: entrada.params["atacante"] ?? "",
+      alvo: alvo.nome,
+      de: antigo,
+      para: novo,
+    });
+    return true;
+  },
+  desfazer: () => {
+    const { historico, anotar } = ler();
+    const anterior = historico.at(-1);
+    if (anterior === undefined) return false;
+    definir({ ...anterior, historico: historico.slice(0, -1) });
+    anotar("desfeito");
+    return true;
+  },
 }));
+
+/** Guarda o estado antes de uma mudança, para o Desfazer do Mestre. */
+function guardar() {
+  const { mestre, cena, meuToken, vez, rodada, recursos, salasReveladas, historico } =
+    useMesa.getState();
+  if (!mestre || cena === null) return;
+  useMesa.setState({
+    historico: [...historico, { cena, meuToken, vez, rodada, recursos, salasReveladas }].slice(
+      -LIMITE_DO_HISTORICO,
+    ),
+  });
+}
 
 /** Dano médio da arma, para a previsão no menu do alvo. */
 export function previsaoDoAtaque(atacante: TokenDemo, alvo: TokenDemo) {

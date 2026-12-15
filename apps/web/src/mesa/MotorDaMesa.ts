@@ -7,7 +7,7 @@ import {
   TAMANHO_DO_QUADRADO,
   TexturasDeIcones,
 } from "./comum.ts";
-import type { CenaDemo, Quadrado, TokenDemo } from "../demo/mesa.ts";
+import type { CenaDemo, Quadrado, Sala, TokenDemo } from "../demo/mesa.ts";
 
 /*
  * Camada da mesa em PixiJS, fora do React (como pede a seção 6 do plano).
@@ -37,6 +37,7 @@ export class MotorDaMesa {
   private readonly camadaDeAlcance = new Graphics();
   private readonly camadaDoCaminho = new Graphics();
   private readonly camadaDosTokens = new Container();
+  private readonly camadaDaNevoa = new Graphics();
   private readonly camadaDeEfeitos = new Container();
   private readonly tokens = new Map<string, DesenhoDoToken>();
   private readonly texturas: TexturasDeIcones;
@@ -98,6 +99,7 @@ export class MotorDaMesa {
     this.viewport.addChild(this.camadaDeAlcance);
     this.viewport.addChild(this.camadaDoCaminho);
     this.viewport.addChild(this.camadaDosTokens);
+    this.viewport.addChild(this.camadaDaNevoa);
     this.viewport.addChild(this.camadaDeEfeitos);
     this.atualizarTokens(cena.tokens);
     this.enquadrar(larguraDoMundo, alturaDoMundo);
@@ -196,7 +198,7 @@ export class MotorDaMesa {
       }
       desenho.token = token;
       desenho.raiz.position.set(token.posicao.x * q + q / 2, token.posicao.y * q + q / 2);
-      desenho.raiz.alpha = token.vida <= 0 ? 0.35 : 1;
+      desenho.raiz.alpha = token.vida <= 0 ? 0.35 : token.oculto === true ? 0.45 : 1;
       const fracao = token.vidaMaxima > 0 ? token.vida / token.vidaMaxima : 0;
       desenho.vida.width = q * 0.72 * Math.max(fracao, 0);
       desenho.vida.tint = fracao > 0.5 ? cores.grupo : cores.inimigo;
@@ -237,6 +239,19 @@ export class MotorDaMesa {
       this.opcoes.aoClicarToken(token.id);
     });
     return { raiz, vida, token };
+  }
+
+  /** Cobre as salas na névoa; o Mestre as vê através dela (transparência menor). */
+  mostrarNevoa(cobertas: readonly Sala[], paraOMestre: boolean): void {
+    const q = TAMANHO_DO_QUADRADO;
+    this.camadaDaNevoa.clear();
+    for (const sala of cobertas) {
+      this.camadaDaNevoa.rect(sala.x * q, sala.y * q, sala.largura * q, sala.altura * q);
+    }
+    if (cobertas.length > 0) {
+      this.camadaDaNevoa.fill({ color: cores.fundo, alpha: paraOMestre ? 0.6 : 1 });
+    }
+    this.elemento.dataset["nevoa"] = String(cobertas.length);
   }
 
   destacarSelecionado(id: string | null): void {

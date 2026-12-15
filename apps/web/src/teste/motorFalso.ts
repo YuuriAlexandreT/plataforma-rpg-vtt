@@ -1,4 +1,4 @@
-import type { CenaDemo, Quadrado, TokenDemo } from "../demo/mesa.ts";
+import type { CenaDemo, Quadrado, Sala, TokenDemo } from "../demo/mesa.ts";
 import type { OpcoesDaMesa } from "../mesa/MotorDaMesa.ts";
 
 /**
@@ -26,6 +26,9 @@ export class MotorDaMesa {
 
   atualizarTokens(tokens: readonly TokenDemo[]): void {
     this.tokens = tokens;
+  }
+  mostrarNevoa(cobertas: readonly Sala[], paraOMestre: boolean): void {
+    this.chamadas.push(`névoa ${String(cobertas.length)}${paraOMestre ? " mestre" : ""}`);
   }
   destacarSelecionado(id: string | null): void {
     this.chamadas.push(`destacar ${String(id)}`);
