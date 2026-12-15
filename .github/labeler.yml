@@ -1,0 +1,35 @@
+# Rótulos de módulo nos PRs, pelas pastas que eles mudam (workflow rotulos.yml).
+
+"módulo: protocol":
+  - changed-files:
+      - any-glob-to-any-file: packages/protocol/**
+"módulo: rules-5e":
+  - changed-files:
+      - any-glob-to-any-file: packages/rules-5e/**
+"módulo: content-srd":
+  - changed-files:
+      - any-glob-to-any-file: packages/content-srd/**
+"módulo: ui":
+  - changed-files:
+      - any-glob-to-any-file: packages/ui/**
+"módulo: renderer":
+  - changed-files:
+      - any-glob-to-any-file: packages/renderer/**
+"módulo: db":
+  - changed-files:
+      - any-glob-to-any-file: packages/db/**
+"módulo: api":
+  - changed-files:
+      - any-glob-to-any-file: apps/api/**
+"módulo: game-server":
+  - changed-files:
+      - any-glob-to-any-file: apps/game-server/**
+"módulo: web":
+  - changed-files:
+      - any-glob-to-any-file: apps/web/**
+"arquitetura":
+  - changed-files:
+      - any-glob-to-any-file:
+          - tools/fronteiras/**
+          - docs/decisoes/**
+          - .github/**

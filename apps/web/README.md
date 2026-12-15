@@ -34,4 +34,6 @@ pnpm --filter @vtt/web test:coverage   # testes de componentes e telas (jsdom)
 docker compose run --rm interface      # testes no navegador e capturas, na imagem do CI
 ```
 
-Projetos Playwright: `chromium` (telas), `mesa` (em série, com SwiftShader), `desempenho` (fps, sozinho) e `padroes` (detector de padrões visuais de IA).
+Os testes de navegador ficam em `e2e/<funcionalidade>/` (e `e2e/transversal/` para os que passam por todas as telas), e as capturas em `e2e/capturas/<funcionalidade>/`. Para rodar só os de uma funcionalidade: `pnpm --filter @vtt/web e2e mesa/` (fora do Docker, as capturas podem diferir por alguns pixels).
+
+Projetos Playwright: `chromium` (telas), `mesa` (mesa e editor, em série, com SwiftShader), `desempenho` (fps, sozinho) e `padroes` (detector de padrões visuais de IA).

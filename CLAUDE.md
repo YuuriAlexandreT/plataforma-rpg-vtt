@@ -18,7 +18,7 @@ O projeto tem 9 módulos (M1 `protocol`, M2 `rules-5e`, M3 `content-srd`, M4 `ui
 ## Fluxo de trabalho
 
 - Cada módulo evolui numa branch `modulo/<nome>`, em versões com escopo fechado. Tarefas saem dela em branches próprias e voltam por PR, revisado por outra pessoa que trabalha no projeto. A integração de uma versão inteira na `main` é revisada pelo Yuri.
-- PRs pequenos (até 1 hora de revisão), com a seção "Como revisar".
+- PRs pequenos (até 1 hora de revisão), com a seção "Como revisar". O CI de um PR roda tipos, testes e interface só nos módulos afetados (`turbo --affected`); na `main`, roda tudo. Cada PR recebe sozinho os rótulos `módulo: <nome>` das pastas que muda.
 - Antes de abrir o PR: `pnpm check` (formatação, lint, tipos, testes com cobertura e licenças). Cobertura mínima: 90% no `rules-5e`, 70% no resto.
 - Capturas de tela de referência só se gravam na imagem do CI: `ATUALIZAR_CAPTURAS=1 docker compose run --rm interface`. A regravação só acontece se a diferença passar de 0,2% dos pixels; para mudanças pequenas, apague o PNG antes.
 - Decisões de produto ou arquitetura: um arquivo novo em `docs/decisoes/` (veja o README da pasta).

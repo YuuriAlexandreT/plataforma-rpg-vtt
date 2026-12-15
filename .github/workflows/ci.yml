@@ -15,13 +15,53 @@ concurrency:
 env:
   TURBO_TELEMETRY_DISABLED: "1"
 
+# Num PR, tipos, testes e interface rodam só nos módulos que o PR afeta (e nos
+# que dependem deles), pelo turbo --affected. Na main, tudo roda sempre.
 jobs:
+  escopo:
+    name: Módulos afetados
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      filtro: ${{ steps.escopo.outputs.filtro }}
+      web: ${{ steps.escopo.outputs.web }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Calcular o escopo
+        id: escopo
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "filtro=" >> "$GITHUB_OUTPUT"
+            echo "web=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "filtro=--affected" >> "$GITHUB_OUTPUT"
+          pnpm exec turbo ls --affected --output=json > afetados.json
+          node -e '
+            const afetados = require("./afetados.json").packages.items.map((p) => p.name);
+            const tabela = require("./tools/fronteiras/fronteiras.json").pacotes;
+            const doWeb = ["@vtt/web", ...tabela["@vtt/web"].pode];
+            console.log("Afetados:", afetados.join(", ") || "nenhum");
+            console.log("web=" + afetados.some((nome) => doWeb.includes(nome)));
+          ' | tee /dev/stderr | grep '^web=' >> "$GITHUB_OUTPUT"
+
   verificacao:
     name: Formatação, lint, tipos, testes e licenças
+    needs: escopo
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -32,15 +72,20 @@ jobs:
         run: pnpm format:check
       - name: Lint
         run: pnpm lint
+      - name: Fronteiras entre módulos
+        run: pnpm --filter @vtt/fronteiras test
       - name: Verificação de tipos
-        run: pnpm typecheck
+        run: pnpm turbo run typecheck ${{ needs.escopo.outputs.filtro }}
       - name: Testes com cobertura mínima
-        run: pnpm test:coverage
+        run: pnpm turbo run test:coverage ${{ needs.escopo.outputs.filtro }}
       - name: Verificação de licenças
         run: pnpm licenses:check
 
   interface:
     name: Interface no navegador (acessibilidade e regressão visual)
+    needs: escopo
+    # Só quando o PR mexe no web ou num módulo de que ele depende.
+    if: needs.escopo.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # A mesma imagem usada para gravar as capturas de referência (veja compose.yaml).
