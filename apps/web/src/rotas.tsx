@@ -294,7 +294,7 @@ function TelaDoEspacoDoMestre(): ReactElement {
   // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
   const campanha = rotaDoEspacoDoMestre.useLoaderData({ select: (dados: CampanhaDemo) => dados });
   return (
-    <EspacoDoMestre campanha={campanha} ferramenta="roteiro">
+    <EspacoDoMestre campanha={campanha}>
       <Roteiro />
     </EspacoDoMestre>
   );

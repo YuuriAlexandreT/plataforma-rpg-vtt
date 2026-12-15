@@ -876,34 +876,6 @@
     "titulo": "Espaço do Mestre",
     "abrirMesa": "Abrir a mesa",
     "carregando": "Abrindo o espaço do Mestre…",
-    "modos": {
-      "preparacao": "Preparação",
-      "sessaoEmBreve": "O modo Sessão chega no próximo passo."
-    },
-    "ferramentas": {
-      "rotulo": "Ferramentas do Mestre",
-      "emBreve": "Em breve",
-      "roteiro": {
-        "nome": "Roteiro",
-        "descricao": "Cartões ligados da aventura"
-      },
-      "cenas": {
-        "nome": "Cenas",
-        "descricao": "Mapas, salas e luz"
-      },
-      "encontros": {
-        "nome": "Encontros",
-        "descricao": "Criaturas e orçamento de XP"
-      },
-      "personagens": {
-        "nome": "Personagens do Mestre",
-        "descricao": "NPCs e ameaças com retrato"
-      },
-      "palco": {
-        "nome": "Palco",
-        "descricao": "O que os jogadores veem"
-      }
-    },
     "tipos": {
       "local": "Local",
       "cena": "Cena",
@@ -913,7 +885,7 @@
     },
     "roteiro": {
       "titulo": "Roteiro",
-      "comoUsar": "Arraste os cartões para organizar; com um cartão em foco, as setas do teclado também movem. Clique para editar e ligar ao próximo.",
+      "comoUsar": "Clique num cartão para editar o texto e ligar ao próximo. Arraste, ou use as setas do teclado, para mudar de lugar.",
       "contagem_one": "{{count}} cartão no roteiro",
       "contagem_other": "{{count}} cartões no roteiro",
       "quadro": "Quadro do roteiro",
