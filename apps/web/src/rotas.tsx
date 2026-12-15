@@ -28,6 +28,8 @@ import { Ficha } from "./paginas/Ficha.tsx";
 import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
 import { Mesa } from "./paginas/Mesa.tsx";
 import { EditorDeCena } from "./paginas/EditorDeCena.tsx";
+import { EspacoDoMestre } from "./paginas/EspacoDoMestre.tsx";
+import { Roteiro } from "./paginas/Roteiro.tsx";
 import { PainelDoMestre } from "./paginas/PainelDoMestre.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
@@ -70,7 +72,8 @@ function TextoDeCarga({
     | "selecao.carregando"
     | "ficha.carregando"
     | "inventario.carregando"
-    | "magias.carregando";
+    | "magias.carregando"
+    | "mestre.carregando";
 }) {
   const { t } = useTranslation();
   return <Carregando mensagem={t(chave)} />;
@@ -287,6 +290,34 @@ const rotaDoPainel = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
+function TelaDoEspacoDoMestre(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const campanha = rotaDoEspacoDoMestre.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  return (
+    <EspacoDoMestre campanha={campanha} ferramenta="roteiro">
+      <Roteiro />
+    </EspacoDoMestre>
+  );
+}
+
+const rotaDoEspacoDoMestre = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/mestre",
+  beforeLoad: exigirSessao,
+  loader: async ({ params }): Promise<CampanhaDemo> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    if (campanha?.papel !== "mestre") {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return campanha;
+  },
+  component: TelaDoEspacoDoMestre,
+  pendingComponent: () => <TextoDeCarga chave="mestre.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
 function ehPasso(valor: unknown): valor is Passo {
   return typeof valor === "string" && (passos as readonly string[]).includes(valor);
 }
@@ -342,6 +373,7 @@ const arvore = raiz.addChildren([
   rotaDoEditor,
   rotaDasConfiguracoes,
   rotaDoPainel,
+  rotaDoEspacoDoMestre,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
   createRoute({ getParentRoute: () => raiz, path: "/creditos", component: Creditos }),
 ]);

@@ -259,7 +259,8 @@
     "verFicha": "Ver ficha de {{nome}}",
     "verFichaCurto": "Ver ficha",
     "abrirEditor": "Abrir o editor de cena",
-    "abrirMesa": "Abrir a mesa como Mestre"
+    "abrirMesa": "Abrir a mesa como Mestre",
+    "abrirEspaco": "Abrir o espaço do Mestre"
   },
   "configuracoes": {
     "titulo": "Configurações",
@@ -867,6 +868,92 @@
     "notas": {
       "rotulo": "Notas secretas",
       "ajuda": "Só você, o Mestre, vê estas notas."
+    }
+  },
+  "mestre": {
+    "demo": "Protótipo: o roteiro é de exemplo e fica só neste navegador.",
+    "voltar": "Voltar à campanha",
+    "titulo": "Espaço do Mestre",
+    "abrirMesa": "Abrir a mesa",
+    "carregando": "Abrindo o espaço do Mestre…",
+    "modos": {
+      "preparacao": "Preparação",
+      "sessaoEmBreve": "O modo Sessão chega no próximo passo."
+    },
+    "ferramentas": {
+      "rotulo": "Ferramentas do Mestre",
+      "emBreve": "Em breve",
+      "roteiro": {
+        "nome": "Roteiro",
+        "descricao": "Cartões ligados da aventura"
+      },
+      "cenas": {
+        "nome": "Cenas",
+        "descricao": "Mapas, salas e luz"
+      },
+      "encontros": {
+        "nome": "Encontros",
+        "descricao": "Criaturas e orçamento de XP"
+      },
+      "personagens": {
+        "nome": "Personagens do Mestre",
+        "descricao": "NPCs e ameaças com retrato"
+      },
+      "palco": {
+        "nome": "Palco",
+        "descricao": "O que os jogadores veem"
+      }
+    },
+    "tipos": {
+      "local": "Local",
+      "cena": "Cena",
+      "npc": "NPC",
+      "pista": "Pista",
+      "encontro": "Encontro"
+    },
+    "roteiro": {
+      "titulo": "Roteiro",
+      "comoUsar": "Arraste os cartões para organizar; com um cartão em foco, as setas do teclado também movem. Clique para editar e ligar ao próximo.",
+      "contagem_one": "{{count}} cartão no roteiro",
+      "contagem_other": "{{count}} cartões no roteiro",
+      "quadro": "Quadro do roteiro",
+      "novo": "Novo cartão:",
+      "detalhe": "Cartão escolhido",
+      "nenhum": "Escolha um cartão no quadro para editar o texto, as notas e as ligações.",
+      "legenda": "Tipos de cartão",
+      "explicacao": {
+        "local": "Um lugar por onde o grupo passa.",
+        "cena": "Um momento com mapa na mesa.",
+        "npc": "Alguém com quem o grupo pode falar.",
+        "pista": "Algo a descobrir, com teste ou sem.",
+        "encontro": "Um combate, com as criaturas e a dificuldade."
+      },
+      "semTitulo": {
+        "local": "Novo local",
+        "cena": "Nova cena",
+        "npc": "Novo NPC",
+        "pista": "Nova pista",
+        "encontro": "Novo encontro"
+      },
+      "campos": {
+        "titulo": "Título",
+        "resumo": "Resumo no cartão",
+        "lerEmVozAlta": "Para ler em voz alta",
+        "notas": "Notas só do Mestre"
+      },
+      "ligacoes": {
+        "titulo": "Ligações",
+        "vemDe": "Vem de: {{nomes}}",
+        "nenhuma": "Este cartão ainda não leva a nenhum outro.",
+        "levaA": "Leva a",
+        "escolha": "Escolha um cartão",
+        "ligar": "Ligar",
+        "desfazer": "Desfazer",
+        "desfazerRotulo": "Desfazer a ligação com {{nome}}",
+        "feita": "Ligado a {{nome}}.",
+        "desfeita": "Ligação com {{nome}} desfeita."
+      },
+      "excluir": "Excluir cartão"
     }
   }
 }

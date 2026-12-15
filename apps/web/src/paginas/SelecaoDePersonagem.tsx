@@ -33,6 +33,11 @@ export function SelecaoDePersonagem({ campanha }: { campanha: CampanhaDemo }) {
               </Link>
             </Botao>
             <Botao comoFilho variante="secundario">
+              <Link to="/campanhas/$id/mestre" params={{ id: campanha.id }}>
+                {t("selecao.abrirEspaco")}
+              </Link>
+            </Botao>
+            <Botao comoFilho variante="secundario">
               <Link to="/campanhas/$id/editor" params={{ id: campanha.id }}>
                 {t("selecao.abrirEditor")}
               </Link>
