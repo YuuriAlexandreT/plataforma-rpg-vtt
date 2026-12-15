@@ -70,6 +70,8 @@ test("200 tokens no mapa quase não pesam a mais que 6", async ({ page }) => {
     description: `6 tokens: ${base.toFixed(1)}; 206 tokens: ${comDuzentos.toFixed(1)}`,
   });
   // O navegador de teste desenha por software (sem GPU), então a meta de 60 fps
-  // vira uma comparação: com 206 tokens, mantém pelo menos 75% dos quadros de 6.
-  expect(comDuzentos).toBeGreaterThanOrEqual(base * 0.75);
+  // vira uma comparação entre 206 e 6 tokens. Nas máquinas do GitHub essa razão
+  // oscila entre 0,59 e 0,8 sem mudança de código; quando cada token era um
+  // Graphics próprio, ela caía para 0,25. O limite de 0,5 separa os dois casos.
+  expect(comDuzentos).toBeGreaterThanOrEqual(base * 0.5);
 });
