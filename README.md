@@ -48,6 +48,8 @@ Quando uma tela muda de propósito, as capturas de referência precisam ser regr
 ATUALIZAR_CAPTURAS=1 docker compose run --rm interface
 ```
 
+No fim, o projeto `padroes` passa o detector do [Impeccable](https://github.com/pbakaus/impeccable) por todas as telas e falha se achar um padrão visual de IA (brilho colorido, cartão dentro de cartão, texto pequeno demais, entre outros). As regras de interface estão em [`docs/regras-de-interface.md`](docs/regras-de-interface.md).
+
 As capturas ficam em `apps/web/e2e/capturas`. Elas são sempre gravadas na imagem Docker oficial do Playwright, a mesma do CI, porque fontes renderizadas em outro sistema mudam alguns pixels.
 
 O banco PostgreSQL das próximas etapas já pode ser iniciado com:
