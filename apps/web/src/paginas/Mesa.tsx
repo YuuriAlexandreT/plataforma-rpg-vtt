@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BarraDeVida, Botao, cn, Dica, Icone, type NomeDoIcone } from "@vtt/ui";
+import { BarraDeVida, Botao, cn, Dica, Icone, Janela, type NomeDoIcone } from "@vtt/ui";
 import {
   useCallback,
   useEffect,
@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { comSinal, FichaDoPersonagem } from "../componentes/FichaDoPersonagem.tsx";
 import type { CampanhaDemo, PersonagemDemo } from "../demo/campanhas.ts";
 import {
   distancia,
@@ -20,7 +21,7 @@ import {
   type Quadrado,
   type TokenDemo,
 } from "../demo/mesa.ts";
-import { montarCenaDoMestre, salasReveladasDoMestre } from "../demo/mestre.ts";
+import { montarCenaDoMestre, personagensDaCripta, salasReveladasDoMestre } from "../demo/mestre.ts";
 import type { MotorDaMesa } from "../mesa/MotorDaMesa.ts";
 import { FaixaDoMestre } from "./FaixaDoMestre.tsx";
 
@@ -46,6 +47,8 @@ export function Mesa({
   const [motorPronto, setMotorPronto] = useState(false);
   const [alvo, setAlvo] = useState<string | null>(null);
   const [mira, setMira] = useState(false);
+  /** Token cuja ficha está aberta sobre a mesa. */
+  const [fichaDe, setFichaDe] = useState<string | null>(null);
   const [, redesenharMenu] = useState(0);
   const cena = useMesa((estado) => estado.cena);
   const recursos = useMesa((estado) => estado.recursos);
@@ -88,9 +91,11 @@ export function Mesa({
   );
   const abrirMenuRef = useRef(abrirMenu);
   const alvoRef = useRef(alvo);
+  const mirandoRef = useRef(mira);
   useLayoutEffect(() => {
     abrirMenuRef.current = abrirMenu;
     alvoRef.current = alvo;
+    mirandoRef.current = mira;
   });
 
   // Cria a mesa PixiJS quando há cena; a biblioteca só carrega nesta tela.
@@ -103,6 +108,20 @@ export function Mesa({
     void import("../mesa/MotorDaMesa.ts").then(async ({ MotorDaMesa }) => {
       const criado = await MotorDaMesa.criar(elemento, cenaAtual, {
         aoClicarToken: (id) => {
+          // Um aliado (do mesmo lado de quem joga) abre a ficha; um adversário, o menu.
+          const estado = useMesa.getState();
+          const token = estado.cena?.tokens.find((item) => item.id === id);
+          const daVez = estado.cena?.tokens.find((item) => item.id === estado.meuToken);
+          if (
+            token !== undefined &&
+            daVez !== undefined &&
+            token.lado === daVez.lado &&
+            !mirandoRef.current
+          ) {
+            setAlvo(null);
+            setFichaDe(id);
+            return;
+          }
           abrirMenuRef.current(id);
         },
         aoClicarChao: (quadrado) => {
@@ -171,6 +190,8 @@ export function Mesa({
   }
 
   const tokenDoAlvo = cena?.tokens.find((token) => token.id === alvo);
+  const tokenDaFicha = cena?.tokens.find((token) => token.id === fichaDe);
+  const personagensDaMesa = mestre ? personagensDaCripta : campanha.personagens;
   const posicaoDoMenu = alvo === null ? null : (motor.current?.posicaoNaTela(alvo) ?? null);
 
   return (
@@ -213,9 +234,11 @@ export function Mesa({
             <RetratosDoGrupo
               tokens={cena.tokens.filter((token) => token.lado === "grupo")}
               meuId={meuId}
-              aoEscolher={(id) => {
-                abrirMenu(id);
+              aoCentralizar={(id) => {
+                setAlvo(null);
+                motor.current?.centralizarEm(id);
               }}
+              aoVerFicha={setFichaDe}
             />
             <RegistroDeAcoes />
             {mestre && (
@@ -251,6 +274,23 @@ export function Mesa({
             }}
             aoFechar={() => {
               setAlvo(null);
+            }}
+            {...(mestre || tokenDoAlvo.personagemId !== undefined
+              ? {
+                  aoVerFicha: () => {
+                    setAlvo(null);
+                    setFichaDe(tokenDoAlvo.id);
+                  },
+                }
+              : {})}
+          />
+        )}
+        {tokenDaFicha !== undefined && (
+          <FichaNaMesa
+            token={tokenDaFicha}
+            personagem={personagensDaMesa.find((item) => item.id === tokenDaFicha.personagemId)}
+            aoFechar={() => {
+              setFichaDe(null);
             }}
           />
         )}
@@ -348,11 +388,13 @@ function FaixaDeIniciativa({
 function RetratosDoGrupo({
   tokens,
   meuId,
-  aoEscolher,
+  aoCentralizar,
+  aoVerFicha,
 }: {
   tokens: readonly TokenDemo[];
   meuId: string;
-  aoEscolher: (id: string) => void;
+  aoCentralizar: (id: string) => void;
+  aoVerFicha: (id: string) => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -361,26 +403,37 @@ function RetratosDoGrupo({
       className="absolute top-20 left-3 z-10 flex w-52 flex-col gap-2"
     >
       {tokens.map((token) => (
-        <button
+        <div
           key={token.id}
-          type="button"
-          aria-label={t("mesa.centralizar", { nome: token.nome })}
-          onClick={() => {
-            aoEscolher(token.id);
-          }}
           className={cn(
-            "flex items-center gap-2 rounded-sm border bg-pedra/90 p-2 text-left",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
+            "flex items-center gap-2 rounded-sm border bg-pedra/90 p-2",
             token.id === meuId ? "border-ouro" : "border-ouro-escuro",
           )}
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-cura bg-couro">
+          <button
+            type="button"
+            aria-label={t("mesa.centralizar", { nome: token.nome })}
+            onClick={() => {
+              aoCentralizar(token.id);
+            }}
+            className={cn(
+              "flex size-10 shrink-0 items-center justify-center rounded-sm border border-cura bg-couro hover:border-ouro",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro",
+            )}
+          >
             <Icone nome={token.icone} className="size-7 text-ouro-claro" />
-          </span>
+          </button>
           <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span data-sem-traducao className="truncate text-sm">
-              {token.nome}
-            </span>
+            <button
+              type="button"
+              onClick={() => {
+                aoVerFicha(token.id);
+              }}
+              className="truncate text-left text-sm underline-offset-2 hover:text-ouro-claro hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro-claro"
+            >
+              <span className="sr-only">{t("mesa.verFicha")}</span>{" "}
+              <span data-sem-traducao>{token.nome}</span>
+            </button>
             <BarraDeVida
               atual={token.vida}
               maximo={token.vidaMaxima}
@@ -388,9 +441,71 @@ function RetratosDoGrupo({
               tamanho="pequeno"
             />
           </span>
-        </button>
+        </div>
       ))}
     </section>
+  );
+}
+
+/** Ficha sobre a mesa: a ficha completa de um personagem ou a resumida de uma criatura. */
+function FichaNaMesa({
+  token,
+  personagem,
+  aoFechar,
+}: {
+  token: TokenDemo;
+  personagem: PersonagemDemo | undefined;
+  aoFechar: () => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const metros = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
+  return (
+    <Janela
+      aberta
+      aoMudar={(aberta) => {
+        if (!aberta) aoFechar();
+      }}
+      focoInicial="janela"
+      titulo={t("mesa.ficha.titulo", { nome: token.nome })}
+      {...(personagem === undefined ? { descricao: t("mesa.ficha.criatura.descricao") } : {})}
+      {...(personagem === undefined
+        ? {}
+        : {
+            className: "max-h-[calc(100vh-4rem)] w-[min(72rem,calc(100vw-2rem))] overflow-y-auto",
+          })}
+    >
+      {personagem === undefined ? (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.ca")}</dt>
+          <dd data-sem-traducao>{token.ca}</dd>
+          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.vida")}</dt>
+          <dd>
+            {t("mesa.ficha.criatura.vidaValor", { vida: token.vida, vidaMaxima: token.vidaMaxima })}
+          </dd>
+          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.ataque")}</dt>
+          <dd>
+            {t("mesa.ficha.criatura.ataqueValor", {
+              arma: token.ataque.arma,
+              bonus: comSinal(token.ataque.bonus),
+              dano: token.ataque.dano,
+            })}
+          </dd>
+          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.deslocamento")}</dt>
+          <dd>
+            {t("mesa.ficha.criatura.deslocamentoValor", {
+              metros: metros.format(token.deslocamento * METROS_POR_QUADRADO),
+            })}
+          </dd>
+          <dt className="text-pergaminho-suave">{t("mesa.ficha.criatura.iniciativa")}</dt>
+          <dd data-sem-traducao>{token.iniciativa}</dd>
+          {token.oculto === true && (
+            <dd className="col-span-2 text-magia-clara">{t("mesa.ficha.criatura.escondido")}</dd>
+          )}
+        </dl>
+      ) : (
+        <FichaDoPersonagem personagem={{ ...personagem, vidaAtual: token.vida }} />
+      )}
+    </Janela>
   );
 }
 
@@ -441,6 +556,7 @@ function MenuDoAlvo({
   aoExaminar,
   aoConversar,
   aoFechar,
+  aoVerFicha,
 }: {
   alvo: TokenDemo;
   atacante: TokenDemo;
@@ -449,6 +565,8 @@ function MenuDoAlvo({
   aoExaminar: () => void;
   aoConversar: () => void;
   aoFechar: () => void;
+  /** Com ficha, o menu ganha um quarto item e as opções formam uma cruz. */
+  aoVerFicha?: () => void;
 }) {
   const { t } = useTranslation();
   const menu = useRef<HTMLDivElement>(null);
@@ -511,15 +629,26 @@ function MenuDoAlvo({
       icone: "examinar",
       rotulo: t("mesa.menu.examinar"),
       aoEscolher: aoExaminar,
-      lugar: "-translate-x-24 translate-y-12",
+      lugar: aoVerFicha === undefined ? "-translate-x-24 translate-y-12" : "-translate-x-24",
     },
     {
       chave: "conversar",
       icone: "interagir",
       rotulo: t("mesa.menu.conversar"),
       aoEscolher: aoConversar,
-      lugar: "translate-x-24 translate-y-12",
+      lugar: aoVerFicha === undefined ? "translate-x-24 translate-y-12" : "translate-x-24",
     },
+    ...(aoVerFicha === undefined
+      ? []
+      : [
+          {
+            chave: "ficha",
+            icone: "pergaminho" as const,
+            rotulo: t("mesa.menu.ficha"),
+            aoEscolher: aoVerFicha,
+            lugar: "translate-y-24",
+          },
+        ]),
   ];
 
   return (
@@ -564,7 +693,10 @@ function MenuDoAlvo({
       {!longe && (
         <p
           data-sem-traducao
-          className="pointer-events-none absolute top-full left-1/2 mt-6 -translate-x-1/2 rounded-sm border border-ouro-escuro bg-pedra/95 px-2 py-1 text-xs whitespace-nowrap text-ouro-claro"
+          className={cn(
+            "pointer-events-none absolute top-full left-1/2 -translate-x-1/2 rounded-sm border border-ouro-escuro bg-pedra/95 px-2 py-1 text-xs whitespace-nowrap text-ouro-claro",
+            aoVerFicha === undefined ? "mt-6" : "mt-16",
+          )}
         >
           {t("mesa.menu.previsao", {
             arma: previsao.arma,

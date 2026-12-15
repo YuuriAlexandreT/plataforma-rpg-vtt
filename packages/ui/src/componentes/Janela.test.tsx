@@ -61,4 +61,15 @@ describe("Janela", () => {
     await usuario.keyboard("{Escape}");
     expect(screen.getByText("fechada")).toBeInTheDocument();
   });
+
+  it("sem gatilho, abre pelo estado; com foco na janela, nenhum campo recebe o foco", () => {
+    render(
+      <Janela aberta focoInicial="janela" titulo="Ficha de Nyx">
+        <input aria-label="Nome" />
+      </Janela>,
+    );
+    const janela = screen.getByRole("dialog", { name: "Ficha de Nyx" });
+    expect(screen.getByRole("textbox", { name: "Nome" })).not.toHaveFocus();
+    expect(janela).toHaveFocus();
+  });
 });

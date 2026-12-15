@@ -591,7 +591,8 @@
       "examinar": "Examinar",
       "conversar": "Conversar",
       "previsao": "{{arma}} {{chance}}% {{dano}}",
-      "longe": "Fora de alcance: aproxime-se primeiro"
+      "longe": "Fora de alcance: aproxime-se primeiro",
+      "ficha": "Ficha"
     },
     "motivos": {
       "semAcao": "Você já usou sua ação neste turno.",
@@ -658,6 +659,22 @@
       "notas": {
         "rotulo": "Notas secretas",
         "ajuda": "As mesmas notas do painel do Mestre. Só você vê."
+      }
+    },
+    "verFicha": "Ver ficha de",
+    "ficha": {
+      "titulo": "Ficha de {{nome}}",
+      "criatura": {
+        "descricao": "Ficha resumida da criatura, só para o Mestre.",
+        "ca": "Classe de Armadura",
+        "vida": "Vida",
+        "vidaValor": "{{vida}} de {{vidaMaxima}}",
+        "ataque": "Ataque",
+        "ataqueValor": "{{arma}}: {{bonus}} para acertar, {{dano}} de dano",
+        "deslocamento": "Deslocamento",
+        "deslocamentoValor": "{{metros}} m",
+        "iniciativa": "Iniciativa",
+        "escondido": "Escondido dos jogadores"
       }
     }
   },

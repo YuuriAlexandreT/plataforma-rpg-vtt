@@ -3,9 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 /* Mesa de jogo: mapa em PixiJS e HUD (issue #7, parte 1). */
 
-async function semViolacoes(page: Page) {
+async function semViolacoes(page: Page, regrasDeFora: string[] = []) {
   const resultado = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .disableRules(regrasDeFora)
     .analyze();
   expect(
     resultado.violations.map(
@@ -151,4 +152,36 @@ test("o Mestre passa a vez, revela uma sala, esconde um token e desfaz", async (
   await page.keyboard.press("Control+z");
   await expect(faixa.getByText("Na vez: Bram Pedra-Funda")).toBeVisible();
   await expect(faixa.getByRole("button", { name: "Desfazer" })).toBeDisabled();
+});
+
+test("o nome no grupo e o aliado no mapa abrem a ficha sobre a mesa", async ({ page }) => {
+  await abrirMesaDoThorin(page);
+  const posicoes = await posicoesDosTokens(page);
+  await page
+    .getByRole("region", { name: "Grupo" })
+    .getByRole("button", { name: "Ver ficha de Lira Folha-de-Prata" })
+    .click();
+  const ficha = page.getByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" });
+  await expect(ficha).toBeVisible();
+  // A janela rola por dentro, e o axe lê pela metade o texto da linha cortada na borda
+  // (falso "label-content-name-mismatch"). Essa regra já passa na ficha inteira em ficha.spec.ts.
+  await semViolacoes(page, ["label-content-name-mismatch"]);
+  await page.keyboard.press("Escape");
+  await expect(ficha).toBeHidden();
+
+  const [x, y] = posicoes["seren"] ?? [0, 0];
+  await page.mouse.click(x, y);
+  await expect(page.getByRole("dialog", { name: "Ficha de Irmã Seren Alvorada" })).toBeVisible();
+});
+
+test("o Mestre abre a ficha resumida de uma criatura pelo menu", async ({ page }) => {
+  await abrirMesaDoMestre(page);
+  const posicoes = await posicoesDosTokens(page);
+  const [x, y] = posicoes["esqueleto-1"] ?? [0, 0];
+  await page.mouse.click(x, y);
+  const menu = page.getByRole("menu", { name: "Ações sobre Esqueleto 1" });
+  await menu.getByRole("menuitem", { name: "Ficha" }).click();
+  const ficha = page.getByRole("dialog", { name: "Ficha de Esqueleto 1" });
+  await expect(ficha.getByText("Espada curta: +4 para acertar, 1d6 + 2 de dano")).toBeVisible();
+  await semViolacoes(page);
 });

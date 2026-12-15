@@ -34,7 +34,8 @@ describe("Mesa de jogo", () => {
     expect(within(iniciativa).getByText("Rodada 1")).toBeInTheDocument();
 
     const grupo = screen.getByRole("region", { name: "Grupo" });
-    expect(within(grupo).getAllByRole("button")).toHaveLength(3);
+    expect(within(grupo).getAllByRole("button", { name: /centralizar no mapa$/ })).toHaveLength(3);
+    expect(within(grupo).getAllByRole("button", { name: /^Ver ficha de / })).toHaveLength(3);
 
     const barra = screen.getByRole("region", { name: "Barra de ações" });
     expect(within(barra).getByText("Mov. 9/9 m")).toBeInTheDocument();
@@ -166,3 +167,69 @@ async function aguardar(condicao: () => boolean) {
     expect(condicao()).toBe(true);
   });
 }
+
+describe("Fichas sobre a mesa", () => {
+  beforeEach(() => {
+    MotorDaMesa.semWebgl = false;
+    useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
+  });
+
+  it("o nome no grupo abre a ficha do personagem com a vida da mesa, e Esc fecha", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    const grupo = screen.getByRole("region", { name: "Grupo" });
+    await usuario.click(
+      within(grupo).getByRole("button", { name: "Ver ficha de Lira Folha-de-Prata" }),
+    );
+    const ficha = await screen.findByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" });
+    expect(within(ficha).getByRole("heading", { name: "Atributos" })).toBeInTheDocument();
+    await usuario.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // A mesa continua de pé: a vez e o registro não mudaram.
+    expect(screen.getByRole("log")).toHaveTextContent("O combate começou. É a sua vez.");
+  });
+
+  it("clicar num aliado no mapa abre a ficha; num inimigo, o menu sem ficha para o jogador", async () => {
+    await abrirMesa();
+    await aguardar(() => MotorDaMesa.ultimo !== null);
+    act(() => {
+      motor().opcoes.aoClicarToken("lira");
+    });
+    expect(
+      await screen.findByRole("dialog", { name: "Ficha de Lira Folha-de-Prata" }),
+    ).toBeInTheDocument();
+    await userEvent.setup().keyboard("{Escape}");
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-1");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 1" });
+    expect(within(menu).queryByRole("menuitem", { name: "Ficha" })).toBeNull();
+  });
+
+  it("o Mestre vê a ficha resumida da criatura pelo menu", async () => {
+    const usuario = userEvent.setup();
+    await renderizarRota("/campanhas/cripta-do-rei/mesa");
+    await screen.findByRole("complementary", { name: "Faixa do Mestre" });
+    await aguardar(() => MotorDaMesa.ultimo !== null);
+    act(() => {
+      motor().opcoes.aoClicarToken("guardiao");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Guardião esqueleto" });
+    await usuario.click(within(menu).getByRole("menuitem", { name: "Ficha" }));
+    const ficha = await screen.findByRole("dialog", { name: "Ficha de Guardião esqueleto" });
+    expect(ficha).toHaveAccessibleDescription("Ficha resumida da criatura, só para o Mestre.");
+    expect(
+      within(ficha).getByText("Espada longa: +5 para acertar, 1d8 + 3 de dano"),
+    ).toBeInTheDocument();
+    expect(within(ficha).getByText("26 de 26")).toBeInTheDocument();
+    expect(within(ficha).getByText("Escondido dos jogadores")).toBeInTheDocument();
+  });
+
+  it("o Mestre abre a ficha de um personagem do grupo da Cripta", async () => {
+    const usuario = userEvent.setup();
+    await renderizarRota("/campanhas/cripta-do-rei/mesa");
+    const grupo = await screen.findByRole("region", { name: "Grupo" });
+    await usuario.click(within(grupo).getByRole("button", { name: "Ver ficha de Nyx" }));
+    expect(await screen.findByRole("dialog", { name: "Ficha de Nyx" })).toBeInTheDocument();
+  });
+});
