@@ -27,20 +27,31 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /mesa\.spec\.ts/,
+      testIgnore: /(mesa|editor|desempenho)\.spec\.ts/,
       use: { ...navegador },
     },
     {
       // A mesa desenha WebGL por software e ocupa a CPU: roda depois das outras,
       // um teste por vez, para não atrasar capturas nem distorcer a medida de quadros.
       name: "mesa",
-      testMatch: /mesa\.spec\.ts/,
+      testMatch: /(mesa|editor)\.spec\.ts/,
       dependencies: ["chromium"],
-      fullyParallel: false,
+      // Um worker só: duas telas com WebGL por software ao mesmo tempo esgotam a CPU do CI.
+      workers: 1,
       use: {
         ...navegador,
         // WebGL por software (SwiftShader) para a mesa PixiJS no navegador sem GPU.
         // Só aqui: nas outras telas, deixa as capturas de página inteira lentas.
+        launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+      },
+    },
+    {
+      // A medida de quadros por segundo roda sozinha, no fim.
+      name: "desempenho",
+      testMatch: /desempenho\.spec\.ts/,
+      dependencies: ["mesa"],
+      use: {
+        ...navegador,
         launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
       },
     },

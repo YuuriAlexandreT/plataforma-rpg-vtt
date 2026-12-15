@@ -70,7 +70,12 @@
     "goblin": "Goblin",
     "lobo": "Lobo",
     "esqueleto": "Esqueleto",
-    "aranha": "Aranha"
+    "aranha": "Aranha",
+    "selecionar": "Selecionar",
+    "parede": "Parede",
+    "porta": "Porta",
+    "luz": "Luz",
+    "nevoa": "Névoa"
   },
   "janela": {
     "fechar": "Fechar"

@@ -27,6 +27,7 @@ import { Creditos } from "./paginas/Creditos.tsx";
 import { Ficha } from "./paginas/Ficha.tsx";
 import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
 import { Mesa } from "./paginas/Mesa.tsx";
+import { EditorDeCena } from "./paginas/EditorDeCena.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
@@ -214,6 +215,30 @@ const rotaDaMesa = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
+function TelaDoEditor(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const campanha = rotaDoEditor.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  return <EditorDeCena campanha={campanha} />;
+}
+
+const rotaDoEditor = createRoute({
+  getParentRoute: () => raiz,
+  path: "/campanhas/$id/editor",
+  beforeLoad: exigirSessao,
+  loader: async ({ params }): Promise<CampanhaDemo> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    if (campanha === null) {
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
+      throw notFound();
+    }
+    return campanha;
+  },
+  component: TelaDoEditor,
+  pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
+});
+
 function ehRecursoEmBreve(valor: string): valor is RecursoEmBreve {
   return (recursosEmBreve as readonly string[]).includes(valor);
 }
@@ -285,6 +310,7 @@ const arvore = raiz.addChildren([
   rotaDoInventario,
   rotaDasMagias,
   rotaDaMesa,
+  rotaDoEditor,
   rotaDasConfiguracoes,
   rotaEmBreve,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
