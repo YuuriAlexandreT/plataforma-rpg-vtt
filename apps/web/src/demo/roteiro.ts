@@ -44,7 +44,7 @@ const cartoesIniciais: Cartao[] = [
       "A estrada de terra sobe a colina entre pinheiros tortos. No alto, uma porta de pedra meio coberta de musgo espera.",
     notas: "",
     x: 16,
-    y: 96,
+    y: 128,
   },
   {
     id: "portoes",
@@ -55,7 +55,7 @@ const cartoesIniciais: Cartao[] = [
       "Dois portões de bronze, verdes de musgo. Entre eles, um arco de pedra traz letras que ninguém lê há séculos.",
     notas: "",
     x: 240,
-    y: 96,
+    y: 128,
   },
   {
     id: "aldric",
@@ -66,7 +66,7 @@ const cartoesIniciais: Cartao[] = [
       "Um velho de manto cinza se levanta de um banco de pedra. — Ninguém entra sem a palavra.",
     notas: "Pede um favor em troca da palavra: levar uma vela acesa até o altar.",
     x: 464,
-    y: 16,
+    y: 32,
   },
   {
     id: "inscricao",
@@ -77,7 +77,7 @@ const cartoesIniciais: Cartao[] = [
       "Letras antigas, gastas pelo tempo, cobrem o arco de pedra. Algumas ainda brilham fracas quando a tocha se aproxima.",
     notas: "Se passar: a porta abre com a palavra Vigília.",
     x: 464,
-    y: 176,
+    y: 224,
   },
   {
     id: "guardioes",
@@ -87,7 +87,7 @@ const cartoesIniciais: Cartao[] = [
     lerEmVozAlta: "Ossos estalam no escuro. Quatro figuras se erguem dos nichos das paredes.",
     notas: "Só acordam quando alguém pisa no círculo de runas.",
     x: 688,
-    y: 96,
+    y: 128,
   },
   {
     id: "camara",
@@ -97,7 +97,7 @@ const cartoesIniciais: Cartao[] = [
     lerEmVozAlta: "",
     notas: "",
     x: 688,
-    y: 304,
+    y: 288,
   },
   {
     id: "rei",
@@ -106,8 +106,8 @@ const cartoesIniciais: Cartao[] = [
     resumo: "Chefe, difícil",
     lerEmVozAlta: "",
     notas: "",
-    x: 464,
-    y: 400,
+    x: 688,
+    y: 448,
   },
 ];
 

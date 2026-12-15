@@ -22,27 +22,18 @@ describe("Espaço do Mestre", () => {
     expect(await screen.findByText(/não encontrada/i)).toBeInTheDocument();
   });
 
-  it("a campanha do Mestre leva ao espaço, com as ferramentas à esquerda", async () => {
+  it("a campanha do Mestre leva ao roteiro, com o atalho para a mesa", async () => {
     const usuario = userEvent.setup();
     await renderizarRota("/campanhas/cripta-do-rei");
     await usuario.click(await screen.findByRole("link", { name: "Abrir o espaço do Mestre" }));
     await screen.findByRole("heading", { level: 1, name: "Roteiro" });
-    const ferramentas = screen.getByRole("navigation", { name: "Ferramentas do Mestre" });
-    expect(within(ferramentas).getByText("Roteiro").closest("[aria-current]")).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    expect(within(ferramentas).getByRole("link", { name: /Cenas/ })).toHaveAttribute(
-      "href",
-      "/campanhas/cripta-do-rei/editor",
-    );
-    expect(within(ferramentas).getByRole("link", { name: /Encontros/ })).toHaveAttribute(
-      "href",
-      "/campanhas/cripta-do-rei/painel",
-    );
     expect(screen.getByRole("link", { name: "Abrir a mesa" })).toHaveAttribute(
       "href",
       "/campanhas/cripta-do-rei/mesa",
+    );
+    expect(screen.getByRole("link", { name: "Voltar à campanha" })).toHaveAttribute(
+      "href",
+      "/campanhas/cripta-do-rei",
     );
   });
 
