@@ -5,19 +5,23 @@ import { useTranslation } from "react-i18next";
 import type { CampanhaDemo } from "../demo/campanhas.ts";
 
 export type FerramentaDoMestre = "roteiro" | "cenas" | "encontros" | "personagens" | "palco";
+export type ModoDoMestre = "preparacao" | "sessao";
 
 /**
  * Espaço do Mestre (issue #7, revisão do Yuri): um lugar só para preparar e
- * conduzir a aventura, com as ferramentas sempre à esquerda. Por enquanto só
- * o Roteiro mora aqui; Cenas e Encontros levam ao editor e ao painel de hoje.
+ * conduzir a aventura, com as ferramentas sempre à esquerda. Em Preparação, o
+ * Roteiro se edita; em Sessão, o Mestre conduz o grupo por ele. Cenas e
+ * Encontros ainda levam ao editor e ao painel de hoje.
  */
 export function EspacoDoMestre({
   campanha,
   ferramenta,
+  modo,
   children,
 }: {
   campanha: CampanhaDemo;
   ferramenta: FerramentaDoMestre;
+  modo: ModoDoMestre;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -32,7 +36,7 @@ export function EspacoDoMestre({
     { chave: "personagens" },
     { chave: "palco" },
   ];
-  const emBreve: FerramentaDoMestre[] = ["personagens", "palco"];
+  const emBreve: FerramentaDoMestre[] = ["personagens"];
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-pedra text-pergaminho">
@@ -51,12 +55,26 @@ export function EspacoDoMestre({
             {campanha.nome}
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="rounded-sm border border-ouro-claro bg-ouro px-4 py-1.5 text-sm font-semibold text-pedra">
-            {t("mestre.modos.preparacao")}
-          </span>
-          <span className="text-xs text-pergaminho-suave">{t("mestre.modos.sessaoEmBreve")}</span>
-        </div>
+        <nav aria-label={t("mestre.modos.rotulo")} className="flex">
+          {(["preparacao", "sessao"] as const).map((opcao, indice) => (
+            <Link
+              key={opcao}
+              to="/campanhas/$id/mestre"
+              params={params}
+              search={opcao === "sessao" ? { modo: "sessao" } : {}}
+              aria-current={opcao === modo ? "page" : undefined}
+              className={cn(
+                "border px-4 py-1.5 text-sm font-semibold",
+                indice === 0 ? "rounded-l-sm" : "-ml-px rounded-r-sm",
+                opcao === modo
+                  ? "border-ouro-claro bg-ouro text-pedra"
+                  : "border-ouro-escuro text-pergaminho hover:bg-couro-claro",
+              )}
+            >
+              {t(`mestre.modos.${opcao}`)}
+            </Link>
+          ))}
+        </nav>
         <Link
           to="/campanhas/$id/mesa"
           params={params}
@@ -86,7 +104,9 @@ export function EspacoDoMestre({
                 <span className="text-xs text-pergaminho-suave">
                   {emBreve.includes(chave)
                     ? t("mestre.ferramentas.emBreve")
-                    : t(`mestre.ferramentas.${chave}.descricao`)}
+                    : chave === "roteiro" && modo === "sessao"
+                      ? t("mestre.ferramentas.roteiro.descricaoNaSessao")
+                      : t(`mestre.ferramentas.${chave}.descricao`)}
                 </span>
               </>
             );
@@ -94,6 +114,19 @@ export function EspacoDoMestre({
               "flex flex-col rounded-sm border px-3 py-2.5",
               atual ? "border-ouro bg-couro-claro" : "border-transparent",
             );
+            if (chave === "palco" && modo === "preparacao") {
+              return (
+                <Link
+                  key={chave}
+                  to="/campanhas/$id/mestre"
+                  params={params}
+                  search={{ modo: "sessao" }}
+                  className={cn(classes, "hover:border-ouro-escuro")}
+                >
+                  {conteudo}
+                </Link>
+              );
+            }
             if (para !== undefined) {
               return (
                 <Link

@@ -35,6 +35,7 @@ const telas: [nome: string, rota: string][] = [
   ["editor de cena", "/campanhas/cripta-do-rei/editor"],
   ["painel do Mestre", "/campanhas/cripta-do-rei/painel"],
   ["espaço do Mestre", "/campanhas/cripta-do-rei/mestre"],
+  ["espaço do Mestre em sessão", "/campanhas/cripta-do-rei/mestre?modo=sessao"],
   ["configurações", "/configuracoes"],
   ["catálogo", "/catalogo"],
   ["créditos", "/creditos"],
@@ -46,7 +47,7 @@ async function irPara(page: Page, rota: string) {
     window.history.pushState({}, "", destino);
     window.dispatchEvent(new PopStateEvent("popstate"));
   }, rota);
-  await expect(page).toHaveURL(new RegExp(`${rota.replace(/\//g, "\\/")}$`));
+  await expect(page).toHaveURL(new RegExp(`${rota.replace(/[/?.]/g, "\\$&")}$`));
   await page.evaluate(() => document.fonts.ready);
   // A mesa e o editor carregam o PixiJS sob demanda.
   const mesa = page.getByTestId("mesa");

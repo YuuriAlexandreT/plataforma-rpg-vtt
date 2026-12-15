@@ -55,3 +55,19 @@ test("arrastar um cartão o move e a seta acompanha", async ({ page }) => {
   // Arrastar não abre o cartão; clicar sim.
   await expect(page.getByText(/^Escolha um cartão no quadro/)).toBeVisible();
 });
+
+test("o modo Sessão passa no axe e tem captura de referência, depois de seguir e revelar", async ({
+  page,
+}) => {
+  await abrirEspaco(page);
+  await page
+    .getByRole("navigation", { name: "Modo" })
+    .getByRole("link", { name: "Sessão" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "Agora" })).toBeVisible();
+  await page.getByRole("button", { name: "Revelar aos jogadores: Inscrição na porta" }).click();
+  await page.getByRole("button", { name: "Seguir para Irmão Aldric" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Irmão Aldric" })).toBeVisible();
+  await semViolacoes(page);
+  await expect(page).toHaveScreenshot("mestre-sessao.png");
+});

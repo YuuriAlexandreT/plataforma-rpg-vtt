@@ -871,21 +871,23 @@
     }
   },
   "mestre": {
-    "demo": "Protótipo: o roteiro é de exemplo e fica só neste navegador.",
+    "demo": "Protótipo: o roteiro e a sessão são de exemplo e ficam só neste navegador.",
     "voltar": "Voltar à campanha",
     "titulo": "Espaço do Mestre",
     "abrirMesa": "Abrir a mesa",
     "carregando": "Abrindo o espaço do Mestre…",
     "modos": {
+      "rotulo": "Modo",
       "preparacao": "Preparação",
-      "sessaoEmBreve": "O modo Sessão chega no próximo passo."
+      "sessao": "Sessão"
     },
     "ferramentas": {
       "rotulo": "Ferramentas do Mestre",
       "emBreve": "Em breve",
       "roteiro": {
         "nome": "Roteiro",
-        "descricao": "Cartões ligados da aventura"
+        "descricao": "Cartões ligados da aventura",
+        "descricaoNaSessao": "Onde o grupo está agora"
       },
       "cenas": {
         "nome": "Cenas",
@@ -901,7 +903,7 @@
       },
       "palco": {
         "nome": "Palco",
-        "descricao": "O que os jogadores veem"
+        "descricao": "No modo Sessão, ao lado"
       }
     },
     "tipos": {
@@ -954,6 +956,47 @@
         "desfeita": "Ligação com {{nome}} desfeita."
       },
       "excluir": "Excluir cartão"
+    },
+    "sessao": {
+      "agora": "Agora",
+      "roteiroVazio": "O roteiro está vazio. Crie cartões no modo Preparação.",
+      "semTexto": "Este cartão não tem texto para ler em voz alta.",
+      "soParaVoce": "Só para você:",
+      "anotarLeitura": "Anotar a leitura no registro",
+      "voltarPara": "Voltar para {{titulo}}",
+      "proximos": "Daqui o grupo pode ir para",
+      "fimDoCaminho": "Este é o fim deste caminho do roteiro.",
+      "seguir": "Seguir",
+      "seguirRotulo": "Seguir para {{titulo}}",
+      "revelar": "Revelar aos jogadores",
+      "revelarRotulo": "Revelar aos jogadores: {{titulo}}",
+      "revelado": "Revelado aos jogadores",
+      "lateral": "Palco, grupo e registro",
+      "grupo": "Grupo",
+      "palco": {
+        "rotulo": "O que os jogadores veem",
+        "explicacao": "O que os jogadores veem agora.",
+        "opcoes": {
+          "mesa": "Mesa",
+          "retrato": "Retrato",
+          "pausa": "Pausa"
+        },
+        "descricoes": {
+          "mesa": "Os jogadores veem o mapa da cena com os tokens.",
+          "retrato": "Os jogadores veem o retrato e o nome do NPC em cena.",
+          "pausa": "Os jogadores veem uma tela de pausa; o mapa fica escondido."
+        },
+        "prototipo": "No protótipo, a escolha só aparece aqui. Com o servidor, ela muda a tela dos jogadores."
+      },
+      "registro": {
+        "titulo": "Registro da sessão",
+        "vazio": "Nada anotado ainda nesta sessão.",
+        "seguiu": "O grupo seguiu para {{titulo}}.",
+        "voltou": "O grupo voltou para {{titulo}}.",
+        "revelou": "Cartão revelado: {{titulo}}.",
+        "leu": "Texto lido em voz alta: {{titulo}}.",
+        "palco": "Palco mudou para {{opcao}}."
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
+import { useConducao } from "../demo/conducao.ts";
 import { useRoteiro } from "../demo/roteiro.ts";
 import { useSessao } from "../demo/sessao.ts";
 import { renderizarRota } from "../teste/renderizar.tsx";
@@ -15,6 +16,7 @@ describe("Espaço do Mestre", () => {
   beforeEach(() => {
     useSessao.getState().entrar({ nome: "Ana", email: "ana@exemplo.com" });
     useRoteiro.getState().reiniciar();
+    useConducao.getState().reiniciar();
   });
 
   it("só o Mestre entra; o jogador vê a campanha não encontrada", async () => {
@@ -107,5 +109,78 @@ describe("Espaço do Mestre", () => {
     await usuario.keyboard("{ArrowRight}{ArrowRight}{ArrowDown}");
     expect(nova.style.left).toBe(`${String(Number.parseInt(antes.left) + 32)}px`);
     expect(nova.style.top).toBe(`${String(Number.parseInt(antes.top) + 16)}px`);
+  });
+
+  it("o modo Sessão mostra o cartão atual e conduz o grupo pelo roteiro", async () => {
+    const usuario = userEvent.setup();
+    await abrirEspaco();
+    const modos = screen.getByRole("navigation", { name: "Modo" });
+    expect(within(modos).getByRole("link", { name: "Preparação" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await usuario.click(within(modos).getByRole("link", { name: "Sessão" }));
+    await screen.findByRole("heading", { level: 1, name: "Agora" });
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Os portões selados" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Dois portões de bronze/)).toBeInTheDocument();
+
+    const registro = screen.getByRole("region", { name: "Registro da sessão" });
+    expect(within(registro).getByText("Nada anotado ainda nesta sessão.")).toBeInTheDocument();
+
+    await usuario.click(
+      screen.getByRole("button", { name: "Revelar aos jogadores: Inscrição na porta" }),
+    );
+    expect(screen.getByText("Revelado aos jogadores")).toBeInTheDocument();
+    expect(within(registro).getByText("Cartão revelado: Inscrição na porta.")).toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("button", { name: "Seguir para Irmão Aldric" }));
+    expect(screen.getByRole("heading", { level: 2, name: "Irmão Aldric" })).toBeInTheDocument();
+    expect(screen.getByText(/^Pede um favor em troca/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Seguir para Guardiões esqueletos" }),
+    ).toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("button", { name: "Voltar para Os portões selados" }));
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Os portões selados" }),
+    ).toBeInTheDocument();
+    const linhas = within(registro)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+    expect(linhas).toEqual([
+      "O grupo voltou para Os portões selados.",
+      "O grupo seguiu para Irmão Aldric.",
+      "Cartão revelado: Inscrição na porta.",
+    ]);
+  });
+
+  it("o Palco escolhe o que os jogadores veem e o grupo mostra a vida", async () => {
+    const usuario = userEvent.setup();
+    await renderizarRota("/campanhas/cripta-do-rei/mestre?modo=sessao");
+    await screen.findByRole("heading", { level: 1, name: "Agora" });
+    const palco = screen.getByRole("group", { name: "O que os jogadores veem" });
+    expect(within(palco).getByRole("button", { name: "Mesa" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await usuario.click(within(palco).getByRole("button", { name: "Pausa" }));
+    expect(within(palco).getByRole("button", { name: "Pausa" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText(/tela de pausa/)).toBeInTheDocument();
+    expect(screen.getByText("Palco mudou para Pausa.")).toBeInTheDocument();
+    expect(screen.getByRole("meter", { name: /Vida de Bram/ })).toBeInTheDocument();
+  });
+
+  it("o Palco, na barra de ferramentas, leva ao modo Sessão", async () => {
+    const usuario = userEvent.setup();
+    await abrirEspaco();
+    const ferramentas = screen.getByRole("navigation", { name: "Ferramentas do Mestre" });
+    await usuario.click(within(ferramentas).getByRole("link", { name: /Palco/ }));
+    await screen.findByRole("heading", { level: 1, name: "Agora" });
+    expect(within(ferramentas).getByText("Onde o grupo está agora")).toBeInTheDocument();
   });
 });

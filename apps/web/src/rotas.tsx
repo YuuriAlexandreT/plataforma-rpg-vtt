@@ -30,6 +30,7 @@ import { Mesa } from "./paginas/Mesa.tsx";
 import { EditorDeCena } from "./paginas/EditorDeCena.tsx";
 import { EspacoDoMestre } from "./paginas/EspacoDoMestre.tsx";
 import { Roteiro } from "./paginas/Roteiro.tsx";
+import { ConducaoDaSessao } from "./paginas/ConducaoDaSessao.tsx";
 import { PainelDoMestre } from "./paginas/PainelDoMestre.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
@@ -293,9 +294,12 @@ const rotaDoPainel = createRoute({
 function TelaDoEspacoDoMestre(): ReactElement {
   // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
   const campanha = rotaDoEspacoDoMestre.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  const { modo } = rotaDoEspacoDoMestre.useSearch({
+    select: (busca: { modo?: "sessao" }) => busca,
+  });
   return (
-    <EspacoDoMestre campanha={campanha} ferramenta="roteiro">
-      <Roteiro />
+    <EspacoDoMestre campanha={campanha} ferramenta="roteiro" modo={modo ?? "preparacao"}>
+      {modo === "sessao" ? <ConducaoDaSessao campanha={campanha} /> : <Roteiro />}
     </EspacoDoMestre>
   );
 }
@@ -303,6 +307,8 @@ function TelaDoEspacoDoMestre(): ReactElement {
 const rotaDoEspacoDoMestre = createRoute({
   getParentRoute: () => raiz,
   path: "/campanhas/$id/mestre",
+  validateSearch: (busca: Record<string, unknown>): { modo?: "sessao" } =>
+    busca["modo"] === "sessao" ? { modo: "sessao" } : {},
   beforeLoad: exigirSessao,
   loader: async ({ params }): Promise<CampanhaDemo> => {
     const campanha = await buscarCampanhaDemo(params.id);
