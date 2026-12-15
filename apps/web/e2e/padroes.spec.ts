@@ -34,6 +34,7 @@ const telas: [nome: string, rota: string][] = [
   ["mesa do Mestre", "/campanhas/cripta-do-rei/mesa"],
   ["editor de cena", "/campanhas/cripta-do-rei/editor"],
   ["painel do Mestre", "/campanhas/cripta-do-rei/painel"],
+  ["espaço do Mestre", "/campanhas/cripta-do-rei/mestre"],
   ["configurações", "/configuracoes"],
   ["catálogo", "/catalogo"],
   ["créditos", "/creditos"],
