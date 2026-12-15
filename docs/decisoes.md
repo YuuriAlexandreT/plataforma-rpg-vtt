@@ -22,3 +22,6 @@
 | 14/12/2026 | Teste de i18n por marcação: em modo de verificação, todo texto traduzido aparece entre ⟦ ⟧ e o teste acusa qualquer texto visível ou atributo acessível sem a marca | Pega texto fixo de verdade, inclusive `aria-label`, sem depender de regra de lint |
 | 14/12/2026 | Contas do protótipo são simuladas no navegador (`apps/web/src/demo`), com a senha `demo1234` | A autenticação de verdade é da Etapa 3; o protótipo precisa mostrar carregamento e erro |
 | 14/12/2026 | Mensagens de validação são chaves de tradução dentro dos esquemas Zod | Mantém a regra de nenhum texto fixo no código |
+| 15/12/2026 | Projeto dividido em 9 módulos com dono, interface pública única e branches `modulo/<nome>`; a Fase 0 só muda código de lugar | Permitir que várias pessoas, cada uma usando o Claude, trabalhem em paralelo sem conflito. Proposta aprovada pelo Yuri |
+| 15/12/2026 | Pacotes internos publicam o código-fonte na condição de export `fonte`; o app web compila direto dele, e serviços Node usam o `dist` | O app não precisa esperar o build dos pacotes, e o `tsc` continua gerando o pacote para o servidor |
+| 15/12/2026 | Tipos com ícone recebem o tipo do ícone como parâmetro (`Personagem<NomeDoIcone>`) | O contrato não depende do pacote de interface |

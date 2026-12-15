@@ -1,3 +1,9 @@
+import type {
+  CriaturaDaBiblioteca as CriaturaDoContrato,
+  Dificuldade,
+  Encontro,
+  Orcamento,
+} from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -8,17 +14,8 @@ import { create } from "zustand";
  * moderada e alta por personagem); a biblioteca completa vem na Etapa 4.
  */
 
-export interface CriaturaDaBiblioteca {
-  id: string;
-  nome: string;
-  icone: NomeDoIcone;
-  /** Nível de desafio como no SRD: "1/4", "1", "2"... */
-  nd: string;
-  xp: number;
-  tipo: string;
-  /** Criatura que o editor de cena sabe pôr no mapa. */
-  noEditor: "goblin" | "lobo" | "esqueleto" | "aranha";
-}
+export type { Dificuldade, Encontro, Orcamento };
+export type CriaturaDaBiblioteca = CriaturaDoContrato<NomeDoIcone>;
 
 export const bibliotecaDeCriaturas: CriaturaDaBiblioteca[] = [
   {
@@ -106,12 +103,6 @@ const orcamentoPorNivel: readonly (readonly [number, number, number])[] = [
   [6400, 13200, 22000],
 ];
 
-export interface Orcamento {
-  baixa: number;
-  moderada: number;
-  alta: number;
-}
-
 /** Soma o orçamento de cada personagem do grupo. */
 export function orcamentoDoGrupo(niveis: readonly number[]): Orcamento {
   return niveis.reduce<Orcamento>(
@@ -127,8 +118,6 @@ export function orcamentoDoGrupo(niveis: readonly number[]): Orcamento {
   );
 }
 
-export type Dificuldade = "vazio" | "baixa" | "moderada" | "alta" | "acimaDoOrcamento";
-
 /**
  * O encontro cabe na menor faixa cujo orçamento comporta o XP dele, como no
  * SRD: o Mestre escolhe a dificuldade e gasta o orçamento com criaturas.
@@ -139,13 +128,6 @@ export function dificuldade(xp: number, orcamento: Orcamento): Dificuldade {
   if (xp <= orcamento.moderada) return "moderada";
   if (xp <= orcamento.alta) return "alta";
   return "acimaDoOrcamento";
-}
-
-export interface Encontro {
-  id: string;
-  nome: string;
-  /** Criaturas do encontro: id da biblioteca e quantidade. */
-  criaturas: Record<string, number>;
 }
 
 export function xpDoEncontro(encontro: Encontro): number {

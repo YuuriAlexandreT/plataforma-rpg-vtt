@@ -1,9 +1,22 @@
 import type { DescricaoDoModulo } from "./modulo.js";
 
-export type { DescricaoDoModulo } from "./modulo.js";
+export type { DescricaoDoModulo, EstadoDoModulo } from "./modulo.js";
 
 export const modulo: DescricaoDoModulo = {
   nome: "@vtt/protocol",
-  descricao: "Comandos, eventos e esquemas Zod",
-  estado: "estrutura",
+  descricao: "Contratos: tipos do domínio, comandos, eventos e esquemas Zod",
+  estado: "demonstrativo",
 };
+
+/**
+ * Versão do contrato. A versão maior sobe quando uma mudança quebra quem usa
+ * o pacote (veja o README).
+ */
+export const versaoDoProtocolo = "0.1.0";
+
+export * from "./dominio/personagem.js";
+export * from "./dominio/itens.js";
+export * from "./dominio/magias.js";
+export * from "./dominio/mesa.js";
+export * from "./dominio/editor.js";
+export * from "./dominio/mestre.js";

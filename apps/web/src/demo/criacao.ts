@@ -1,3 +1,10 @@
+import type {
+  Atributo,
+  EscolhaDeEquipamento,
+  IdDaClasse,
+  IdDaRaca,
+  IdDoAntecedente,
+} from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 
@@ -119,7 +126,7 @@ export const racas = [
       { nome: "Forma grande", descricao: "Fica Grande a partir do nível 5." },
     ],
   },
-] as const satisfies readonly OpcaoDeCriacao[];
+] as const satisfies readonly OpcaoDeCriacao<IdDaRaca>[];
 
 export const classes = [
   {
@@ -166,7 +173,7 @@ export const classes = [
       { nome: "Ritualista", descricao: "Conjura rituais direto do livro." },
     ],
   },
-] as const satisfies readonly OpcaoDeCriacao[];
+] as const satisfies readonly OpcaoDeCriacao<IdDaClasse>[];
 
 export const antecedentes = [
   {
@@ -213,11 +220,15 @@ export const antecedentes = [
       { nome: "Atributos", descricao: "Força, Destreza ou Constituição.", detalhe: true },
     ],
   },
-] as const satisfies readonly OpcaoDeCriacao[];
+] as const satisfies readonly OpcaoDeCriacao<IdDoAntecedente>[];
 
-export type IdDaRaca = (typeof racas)[number]["id"];
-export type IdDaClasse = (typeof classes)[number]["id"];
-export type IdDoAntecedente = (typeof antecedentes)[number]["id"];
+export type {
+  Atributo,
+  EscolhaDeEquipamento,
+  IdDaClasse,
+  IdDaRaca,
+  IdDoAntecedente,
+} from "@vtt/protocol";
 
 /** Os 7 passos do assistente, na ordem. */
 export const passos = [
@@ -240,8 +251,7 @@ export const atributos = [
   { id: "inteligencia", nome: "Inteligência", sigla: "INT" },
   { id: "sabedoria", nome: "Sabedoria", sigla: "SAB" },
   { id: "carisma", nome: "Carisma", sigla: "CAR" },
-] as const;
-export type Atributo = (typeof atributos)[number]["id"];
+] as const satisfies readonly { id: Atributo; nome: string; sigla: string }[];
 
 /** Os seis valores que o jogador distribui (o "conjunto padrão"). */
 export const valoresDosAtributos = [15, 14, 13, 12, 10, 8] as const;
@@ -340,8 +350,6 @@ export const beneficiosDoAntecedente: Record<
   sabio: { pericias: ["Arcanismo", "História"], talento: "Iniciado em magia (mago)" },
   soldado: { pericias: ["Atletismo", "Intimidação"], talento: "Atacante selvagem" },
 };
-
-export type EscolhaDeEquipamento = "pacote" | "ouro";
 
 /** As duas opções de equipamento inicial de cada classe. */
 export const equipamentoDaClasse: Record<IdDaClasse, Record<EscolhaDeEquipamento, string>> = {

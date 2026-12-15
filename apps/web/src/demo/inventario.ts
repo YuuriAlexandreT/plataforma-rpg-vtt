@@ -1,3 +1,14 @@
+import {
+  ESPACOS,
+  RARIDADES,
+  type Celula as CelulaDoContrato,
+  type Espaco,
+  type Inventario,
+  type Item,
+  type Lugar,
+  type Raridade,
+  type TipoDeItem,
+} from "@vtt/protocol";
 import type { NomeDoIcone } from "@vtt/ui";
 import { create } from "zustand";
 import type { PersonagemDemo } from "./campanhas.ts";
@@ -9,59 +20,11 @@ import type { IdDaClasse } from "./criacao.ts";
  * proficiência com armas) chegam com o motor na Etapa 4.
  */
 
-export const raridades = ["comum", "incomum", "raro", "muitoRaro", "lendario"] as const;
-export type Raridade = (typeof raridades)[number];
-
-export type TipoDeItem =
-  | "arma"
-  | "distancia"
-  | "armadura"
-  | "escudo"
-  | "cabeca"
-  | "pescoco"
-  | "capa"
-  | "maos"
-  | "pes"
-  | "anel"
-  | "consumivel"
-  | "equipamento";
-
-export interface ItemDemo {
-  id: string;
-  nome: string;
-  icone: NomeDoIcone;
-  raridade: Raridade;
-  tipo: TipoDeItem;
-  /** Peso em quilos, por unidade. */
-  peso: number;
-  descricao: string;
-  /** Dano da arma, como "2d6 cortante". */
-  dano?: string;
-  /** Armadura: CA base. Escudo e itens mágicos: bônus na CA. */
-  ca?: number;
-  /** Armadura: quanto da Destreza soma na CA; null é sem limite. */
-  destrezaMaxima?: number | null;
-  duasMaos?: true;
-  /** Arma leve: cabe na mão secundária. */
-  leve?: true;
-  quantidade?: number;
-}
+export const raridades = RARIDADES;
+export type { Espaco, Lugar, Raridade, TipoDeItem };
 
 /** Os espaços do boneco, na ordem em que aparecem na tela. */
-export const espacos = [
-  "cabeca",
-  "pescoco",
-  "capa",
-  "corpo",
-  "maos",
-  "pes",
-  "anel1",
-  "anel2",
-  "maoPrincipal",
-  "maoSecundaria",
-  "distancia",
-] as const;
-export type Espaco = (typeof espacos)[number];
+export const espacos = ESPACOS;
 
 const tipoDoEspaco: Record<Espaco, TipoDeItem> = {
   cabeca: "cabeca",
@@ -333,14 +296,9 @@ function item(id: IdDoCatalogo, sufixo = ""): ItemDemo {
 export const TAMANHO_DA_MOCHILA = 24;
 export const TAMANHO_DO_BAU = 12;
 
-export type Celula = ItemDemo | null;
-
-export interface InventarioDemo {
-  equipados: Partial<Record<Espaco, ItemDemo>>;
-  /** Grade da mochila; a posição de cada item importa para arrastar. */
-  mochila: Celula[];
-  ouro: number;
-}
+export type ItemDemo = Item<NomeDoIcone>;
+export type Celula = CelulaDoContrato<NomeDoIcone>;
+export type InventarioDemo = Inventario<NomeDoIcone>;
 
 function grade(itens: ItemDemo[], tamanho: number): Celula[] {
   return Array.from({ length: tamanho }, (_, indice) => itens[indice] ?? null);
@@ -448,12 +406,6 @@ export function bauInicial(): Celula[] {
     TAMANHO_DO_BAU,
   );
 }
-
-/** Onde um item está: num espaço do boneco, na mochila ou no baú do grupo. */
-export type Lugar =
-  | { onde: "espaco"; espaco: Espaco }
-  | { onde: "mochila"; indice: number }
-  | { onde: "bau"; indice: number };
 
 export type ResultadoDaMudanca =
   | { ok: true; item: ItemDemo; destino: Lugar; trocouCom?: ItemDemo }

@@ -1,3 +1,4 @@
+import { TIPOS_DE_CARTAO, type Cartao, type Ligacao, type TipoDeCartao } from "@vtt/protocol";
 import { create } from "zustand";
 
 /*
@@ -6,29 +7,8 @@ import { create } from "zustand";
  * Fica só neste navegador; o roteiro salvo no servidor vem com as cenas (Etapa 5).
  */
 
-export const tiposDeCartao = ["local", "cena", "npc", "pista", "encontro"] as const;
-export type TipoDeCartao = (typeof tiposDeCartao)[number];
-
-export interface Cartao {
-  id: string;
-  tipo: TipoDeCartao;
-  titulo: string;
-  /** Uma linha que aparece no próprio cartão. */
-  resumo: string;
-  /** Texto para o Mestre ler em voz alta. */
-  lerEmVozAlta: string;
-  /** Notas que só o Mestre vê. */
-  notas: string;
-  /** Posição no quadro, em pixels, do canto de cima à esquerda. */
-  x: number;
-  y: number;
-}
-
-/** Seta de um cartão para o próximo. */
-export interface Ligacao {
-  de: string;
-  para: string;
-}
+export const tiposDeCartao = TIPOS_DE_CARTAO;
+export type { Cartao, Ligacao, TipoDeCartao };
 
 export const LARGURA_DO_CARTAO = 192;
 export const ALTURA_DO_CARTAO = 84;

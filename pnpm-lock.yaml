@@ -54,6 +54,9 @@ importers:
       '@tanstack/react-router':
         specifier: 1.171.0
         version: 1.171.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@vtt/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
       '@vtt/ui':
         specifier: workspace:*
         version: link:../../packages/ui
