@@ -28,8 +28,8 @@ import { Ficha } from "./paginas/Ficha.tsx";
 import { PaginaDasMagias } from "./paginas/PaginaDasMagias.tsx";
 import { Mesa } from "./paginas/Mesa.tsx";
 import { EditorDeCena } from "./paginas/EditorDeCena.tsx";
+import { PainelDoMestre } from "./paginas/PainelDoMestre.tsx";
 import { PaginaDoInventario } from "./paginas/PaginaDoInventario.tsx";
-import { EmBreve, recursosEmBreve, type RecursoEmBreve } from "./paginas/EmBreve.tsx";
 import { Configuracoes } from "./paginas/Configuracoes.tsx";
 import { CriadorDePersonagem } from "./paginas/CriadorDePersonagem.tsx";
 import { Entrar } from "./paginas/Entrar.tsx";
@@ -239,24 +239,28 @@ const rotaDoEditor = createRoute({
   errorComponent: ErroDasCampanhas,
 });
 
-function ehRecursoEmBreve(valor: string): valor is RecursoEmBreve {
-  return (recursosEmBreve as readonly string[]).includes(valor);
+function TelaDoPainel(): ReactElement {
+  // O tipo do roteador registrado é circular neste arquivo; o select tipado evita o any.
+  const campanha = rotaDoPainel.useLoaderData({ select: (dados: CampanhaDemo) => dados });
+  return <PainelDoMestre campanha={campanha} />;
 }
 
-const rotaEmBreve = createRoute({
+const rotaDoPainel = createRoute({
   getParentRoute: () => raiz,
-  path: "/em-breve/$recurso",
+  path: "/campanhas/$id/painel",
   beforeLoad: exigirSessao,
-  loader: ({ params }): RecursoEmBreve => {
-    if (!ehRecursoEmBreve(params.recurso)) {
+  loader: async ({ params }): Promise<CampanhaDemo> => {
+    const campanha = await buscarCampanhaDemo(params.id);
+    if (campanha === null) {
       // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
       throw notFound();
     }
-    return params.recurso;
+    return campanha;
   },
-  component: function TelaEmBreve(): ReactElement {
-    return <EmBreve recurso={rotaEmBreve.useLoaderData()} />;
-  },
+  component: TelaDoPainel,
+  pendingComponent: () => <TextoDeCarga chave="selecao.carregando" />,
+  notFoundComponent: CampanhaNaoEncontrada,
+  errorComponent: ErroDasCampanhas,
 });
 
 function ehPasso(valor: unknown): valor is Passo {
@@ -312,7 +316,7 @@ const arvore = raiz.addChildren([
   rotaDaMesa,
   rotaDoEditor,
   rotaDasConfiguracoes,
-  rotaEmBreve,
+  rotaDoPainel,
   createRoute({ getParentRoute: () => raiz, path: "/catalogo", component: Catalogo }),
   createRoute({ getParentRoute: () => raiz, path: "/creditos", component: Creditos }),
 ]);

@@ -80,3 +80,17 @@ test("pôr uma criatura e escondê-la dos jogadores", async ({ page }) => {
   await page.getByRole("checkbox", { name: "Escondida dos jogadores" }).click();
   await expect(page.getByRole("checkbox", { name: "Escondida dos jogadores" })).toBeChecked();
 });
+
+test("o encontro do painel do Mestre chega ao editor com as criaturas escondidas", async ({
+  page,
+}) => {
+  await page.goto("/entrar");
+  await page.getByRole("button", { name: "Entrar com a conta de teste" }).click();
+  await page.getByRole("link", { name: /A Cripta do Rei Esquecido/ }).click();
+  await page.getByRole("link", { name: "Abrir o painel do Mestre" }).click();
+  await page.getByRole("button", { name: /O rei e sua guarda/ }).click();
+  await page.getByRole("button", { name: "Levar para o editor de cena" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Editor de cena");
+  await expect(page.getByTestId("editor")).toHaveAttribute("data-pronta", "sim");
+  await expect(page.getByText("5 criaturas")).toBeVisible();
+});

@@ -25,7 +25,7 @@ describe("todos os textos visíveis vêm do arquivo de tradução", () => {
     "/campanhas/cripta-do-rei",
     "/campanhas/farol-de-brumaclara",
     "/campanhas/campanha-que-nao-existe",
-    "/em-breve/mesa",
+    "/campanhas/cripta-do-rei/painel",
     "/configuracoes",
     "/campanhas/farol-de-brumaclara/novo-personagem",
     "/campanhas/farol-de-brumaclara/novo-personagem?passo=atributos",

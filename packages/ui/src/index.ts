@@ -1,3 +1,4 @@
+export { Abas, type Aba, type AbasProps } from "./componentes/Abas.tsx";
 export { AreaDeTexto, type AreaDeTextoProps } from "./componentes/AreaDeTexto.tsx";
 export {
   BarraDeVida,

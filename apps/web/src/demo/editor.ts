@@ -249,6 +249,8 @@ interface EstadoDoEditor {
   desfazer: () => void;
   refazer: () => void;
   reiniciar: () => void;
+  /** Põe criaturas nos primeiros quadrados livres (de um encontro do painel). Devolve quantas couberam. */
+  adicionarCriaturas: (criaturas: readonly { criatura: TipoDeCriatura; nome: string }[]) => number;
 }
 
 export type ResultadoDoEditor =
@@ -397,6 +399,32 @@ export const useEditor = create<EstadoDoEditor>((definir, ler) => {
           ? selecionado
           : null,
       });
+    },
+    adicionarCriaturas: (criaturas) => {
+      const { cena } = ler();
+      const ocupados = new Set(cena.elementos.map((elemento) => chaveDo(elemento.posicao)));
+      const livres: Quadrado[] = [];
+      for (let y = 1; y < cena.altura - 1; y++) {
+        for (let x = 1; x < cena.largura - 1; x++) {
+          if (!ocupados.has(chaveDo({ x, y }))) livres.push({ x, y });
+        }
+      }
+      const novas: Elemento[] = criaturas.slice(0, livres.length).map(({ criatura, nome }, i) => {
+        const modelo = criaturasDoEditor[criatura];
+        return {
+          id: novoId("criatura"),
+          tipo: "criatura",
+          posicao: livres[i] ?? { x: 1, y: 1 },
+          criatura,
+          nome,
+          vida: modelo.vidaMaxima,
+          vidaMaxima: modelo.vidaMaxima,
+          ca: modelo.ca,
+          oculta: true,
+        };
+      });
+      if (novas.length > 0) mudarCena({ ...cena, elementos: [...cena.elementos, ...novas] }, null);
+      return novas.length;
     },
     reiniciar: () => {
       definir({

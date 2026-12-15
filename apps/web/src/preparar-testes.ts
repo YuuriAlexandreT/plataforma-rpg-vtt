@@ -37,6 +37,7 @@ const { useInventario } = await import("./demo/inventario.ts");
 const { useMagias } = await import("./demo/magias.ts");
 const { useMesa } = await import("./demo/mesa.ts");
 const { useEditor } = await import("./demo/editor.ts");
+const { usePainel } = await import("./demo/painel.ts");
 definirAtrasoDaDemo(0);
 definirAtrasoDasCampanhas(0);
 afterEach(() => {
@@ -47,6 +48,7 @@ afterEach(() => {
   useInventario.getState().reiniciar();
   useMagias.getState().reiniciar();
   useEditor.getState().reiniciar();
+  usePainel.getState().reiniciar();
   useMesa.setState({ cena: null, meuToken: null, registro: [] });
   localStorage.clear();
 });

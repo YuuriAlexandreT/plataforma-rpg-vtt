@@ -260,11 +260,6 @@
     "verFichaCurto": "Ver ficha",
     "abrirEditor": "Abrir o editor de cena"
   },
-  "emBreve": {
-    "titulo": "Em breve",
-    "painel": "O painel do Mestre chega no protótipo da issue #7.",
-    "voltar": "Voltar ao salão"
-  },
   "configuracoes": {
     "titulo": "Configurações",
     "salvasNaHora": "As mudanças valem na hora e ficam guardadas neste navegador.",
@@ -718,6 +713,61 @@
       },
       "cobriu": "Quadrado {{x}}, {{y}} escondido pela névoa.",
       "revelou": "Quadrado {{x}}, {{y}} revelado."
+    }
+  },
+  "painel": {
+    "demo": "Protótipo: encontros, grupo e notas são de exemplo e ficam só neste navegador.",
+    "titulo": "Painel do Mestre",
+    "abas": {
+      "rotulo": "Seções do painel",
+      "encontros": "Encontros",
+      "grupo": "Grupo",
+      "notas": "Notas secretas"
+    },
+    "dificuldade": {
+      "vazio": "Sem criaturas",
+      "baixa": "Baixa",
+      "moderada": "Moderada",
+      "alta": "Alta",
+      "acimaDoOrcamento": "Acima do orçamento"
+    },
+    "encontros": {
+      "titulo": "Encontros da campanha",
+      "novo": "Novo encontro",
+      "novoNome": "Novo encontro",
+      "nenhum": "Nenhum encontro. Crie um ao lado.",
+      "detalhe": "Encontro escolhido",
+      "nome": "Nome do encontro",
+      "dificuldade": "Dificuldade para o grupo",
+      "xp": "{{xp}} XP. Orçamento do grupo: baixa até {{baixa}}, moderada até {{moderada}}, alta até {{alta}}.",
+      "criaturas": "Criaturas",
+      "vazio": "Arraste criaturas da biblioteca para cá ou use o + ao lado delas.",
+      "menos": "Tirar um {{nome}}",
+      "mais": "Pôr mais um {{nome}}",
+      "quantidade": "{{quantidade}} × {{nome}}",
+      "levar": "Levar para o editor de cena",
+      "apagar": "Apagar encontro"
+    },
+    "biblioteca": {
+      "titulo": "Biblioteca de criaturas",
+      "dica": "Arraste uma criatura até o encontro ou use o botão +.",
+      "buscar": "Buscar por nome ou tipo",
+      "detalhe": "ND {{nd}} · {{xp}} XP ·",
+      "xpCada": "{{xp}} XP cada",
+      "adicionar": "Pôr {{nome}} no encontro",
+      "nada": "Nenhuma criatura encontrada."
+    },
+    "grupo": {
+      "titulo": "Personagens da campanha",
+      "personagem": "Personagem",
+      "classe": "Classe",
+      "nivel": "Nível",
+      "jogador": "Jogador",
+      "orcamento": "Orçamento de XP do grupo por encontro: baixa {{baixa}}, moderada {{moderada}}, alta {{alta}}."
+    },
+    "notas": {
+      "rotulo": "Notas secretas",
+      "ajuda": "Só você, o Mestre, vê estas notas."
     }
   }
 }
