@@ -12,7 +12,7 @@ export const modulo: DescricaoDoModulo = {
  * Versão do contrato. A versão maior sobe quando uma mudança quebra quem usa
  * o pacote (veja o README).
  */
-export const versaoDoProtocolo = "0.1.0";
+export const versaoDoProtocolo = "0.2.0";
 
 export * from "./dominio/personagem.js";
 export * from "./dominio/itens.js";
@@ -20,3 +20,6 @@ export * from "./dominio/magias.js";
 export * from "./dominio/mesa.js";
 export * from "./dominio/editor.js";
 export * from "./dominio/mestre.js";
+export * from "./contas.js";
+export * from "./campanhas.js";
+export * from "./api.js";
