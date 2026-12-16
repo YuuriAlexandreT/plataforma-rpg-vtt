@@ -15,8 +15,9 @@ concurrency:
 env:
   TURBO_TELEMETRY_DISABLED: "1"
 
-# Num PR, tipos, testes e interface rodam só nos módulos que o PR afeta (e nos
-# que dependem deles), pelo turbo --affected. Na main, tudo roda sempre.
+# Num PR de tarefa, tipos, testes e interface rodam só nos módulos que o PR
+# afeta (e nos que dependem deles), pelo turbo --affected. Na main e no PR de
+# integração de um módulo (modulo/<nome> para main), tudo roda sempre.
 jobs:
   escopo:
     name: Módulos afetados
@@ -38,7 +39,7 @@ jobs:
       - name: Calcular o escopo
         id: escopo
         run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
+          if [ "${{ github.event_name }}" != "pull_request" ] || { [ "${{ github.base_ref }}" = "main" ] && [[ "${{ github.head_ref }}" == modulo/* ]]; }; then
             echo "filtro=" >> "$GITHUB_OUTPUT"
             echo "web=true" >> "$GITHUB_OUTPUT"
             exit 0
