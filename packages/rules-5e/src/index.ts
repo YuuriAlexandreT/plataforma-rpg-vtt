@@ -42,7 +42,18 @@ export {
   type Locais,
   type ResultadoDaMudanca,
 } from "./regras/inventario.js";
-export { danoMedio, rolarDano } from "./regras/dados.js";
+export {
+  criarGerador,
+  danoMedio,
+  lerExpressao,
+  rolarD20,
+  rolarDano,
+  rolarExpressao,
+  sorteioDeAleatorio,
+  type Expressao,
+  type ModoDoD20,
+  type Sorteio,
+} from "./regras/dados.js";
 export {
   chanceDeAcerto,
   distancia,
