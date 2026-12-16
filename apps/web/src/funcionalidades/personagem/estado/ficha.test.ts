@@ -11,7 +11,9 @@ import {
   periciaDoPersonagem,
   testeDeResistencia,
   vidaMaxima,
+  type ChaveDaParte,
 } from "./ficha.ts";
+import textosDoPersonagem from "../textos.pt-BR.json" with { type: "json" };
 import { inventarioInicial, type ItemDemo } from "../../inventario/index.ts";
 
 function item(nome: string): ItemDemo {
@@ -203,5 +205,40 @@ describe("montarPersonagem", () => {
 
   it("não monta com o rascunho incompleto", () => {
     expect(montarPersonagem({ ...completo, nome: "K" }, "kaya")).toBeNull();
+  });
+});
+
+describe("textos das partes da ficha", () => {
+  // Um Record com todas as chaves: o compilador acusa se o motor ganhar uma chave nova.
+  const todas: Record<ChaveDaParte, true> = {
+    semArmadura: true,
+    armadura: true,
+    destreza: true,
+    destrezaLimitada: true,
+    escudo: true,
+    itemMagico: true,
+    atributo: true,
+    proficienciaDaClasse: true,
+    proficienciaDoAntecedente: true,
+    talentoAlerta: true,
+    base: true,
+    dadoNoNivel1: true,
+    mediaDosNiveis: true,
+    constituicao: true,
+    robustezAna: true,
+    proficienciaPorNivel: true,
+    deslocamentoDaRaca: true,
+    deslocamentoDaLinhagem: true,
+    proficienciaDaRaca: true,
+    especializacao: true,
+    ordemTaumaturgo: true,
+    estiloDefesa: true,
+  };
+
+  it("cada chave de origem do motor tem texto", () => {
+    const partes = textosDoPersonagem.ficha.partes as Record<string, string>;
+    for (const chave of Object.keys(todas)) {
+      expect(partes[chave] ?? partes[`${chave}_other`], chave).toBeTruthy();
+    }
   });
 });
