@@ -70,6 +70,12 @@ describe("conteúdo do SRD", () => {
         arma: { ...espadaLonga.arma, dano: "d8" },
       }).success,
     ).toBe(false);
+    expect(
+      esquemaDeEquipamentoDoSrd.safeParse({
+        ...espadaLonga,
+        arma: { ...espadaLonga.arma, dano: "1" },
+      }).success,
+    ).toBe(true);
     const cota = {
       ...espadaLonga,
       id: "chain-mail",

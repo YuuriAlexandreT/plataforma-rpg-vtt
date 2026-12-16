@@ -14,8 +14,8 @@ import { ANTECEDENTES, ATRIBUTOS, CLASSES, RACAS } from "./dominio/personagem.js
 const id = z.string().min(1);
 const texto = z.string().min(1);
 const atributo = z.enum(ATRIBUTOS);
-/** Notação de dados, como 1d8 ou 2d6 + 3. */
-const dados = z.string().regex(/^\d+d\d+( ?[+-] ?\d+)?$/);
+/** Notação de dados, como 1d8 ou 2d6 + 3, ou um valor fixo, como o 1 da zarabatana. */
+const dados = z.string().regex(/^(\d+d\d+( ?[+-] ?\d+)?|\d+)$/);
 /** Distância em metros (múltiplos de 1,5 no SRD). */
 const metros = z.number().min(0);
 
