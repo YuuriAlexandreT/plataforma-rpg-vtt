@@ -29,11 +29,11 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | rot.js | ondras/rot.js | Campo de visão, A*, masmorras | BSD-3-Clause | 2.2.1 / 13/11/2024 | Avaliar | Parado há 2 anos | Aviso BSD |
 | EasyStar.js | prettymuchbryce/easystarjs | Caminho A* | MIT | 23/01/2024 | Alternativa | Parado | Aviso MIT |
 | Colyseus | colyseus/colyseus | Salas autoritativas em tempo real | MIT | 0.18.12 / 12/12/2026 | Adotar | Versão 0.x; fixar a versão | Aviso MIT |
-| NestJS | nestjs/nest | API | MIT | 12.6.3 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
-| Fastify | fastify/fastify | Servidor HTTP | MIT | 5.12.9 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
+| NestJS | nestjs/nest | API | MIT | 12.6.3 / 14/12/2026 | Não adotado (16/12/2026): a API usa Fastify direto, veja docs/decisoes/ | Baixo | Aviso MIT |
+| Fastify | fastify/fastify | Servidor HTTP | MIT | 5.12.10 / 16/12/2026 | Adotado na API (com @fastify/cookie, MIT) | Baixo | Aviso MIT |
 | Prisma ORM | prisma/orm | Acesso ao banco e migrações | Apache-2.0 | 7.10.1 (8.0 em RC) | Adotado no @vtt/db (prisma, @prisma/client, @prisma/adapter-pg) | Não usar a RC | Aviso Apache |
 | node-postgres (pg) | brianc/node-postgres | Driver do PostgreSQL usado pelo adaptador do Prisma e pelas migrações de descida | MIT | 8.23.1 / 16/12/2026 | Adotado no @vtt/db | Baixo | Aviso MIT |
-| Better Auth | better-auth/better-auth | Autenticação | MIT | 1.7.30 / 14/12/2026 | Adotar | Biblioteca jovem | Aviso MIT |
+| Better Auth | better-auth/better-auth | Autenticação | MIT | 1.7.30 / 14/12/2026 | Adotado na API | Biblioteca jovem | Aviso MIT |
 | Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotado (contratos no protocol e formulários do cliente) | Baixo | Aviso MIT |
 | Yjs | yjs/yjs | Edição colaborativa | MIT | 13.6.33 / 14/12/2026 | Depois (Etapa 11) | Baixo | Aviso MIT |
 | BullMQ | taskforcesh/bullmq | Filas | MIT | 6.7.14 | Depois | Exige Redis | Aviso MIT |
@@ -110,6 +110,7 @@ O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o p
 | Pacote | Licença | Chega por | Análise | Data |
 | --- | --- | --- | --- | --- |
 | elkjs 0.11.1 | EPL-2.0 | `prisma` → `@prisma/studio-core` (o `@prisma/client` declara o `prisma` como dependência par, por isso aparece também no produto) | Usado só para desenhar o diagrama do Prisma Studio, uma ferramenta local de desenvolvimento. O app, a API e o servidor de jogo nunca carregam o pacote, e ele não é modificado nem empacotado. A EPL-2.0 é copyleft fraco por arquivo e só pede o código-fonte de arquivos EPL modificados e distribuídos, o que não acontece aqui | 16/12/2026 |
+| lightningcss 1.33.0 (e o binário lightningcss-linux-x64-gnu) | MPL-2.0 | `better-auth` → `vitest` (dependência par) → `vite` | O vitest já é ferramenta de teste do projeto, e a MPL-2.0 já é aceita em desenvolvimento. O pacote só aparece no produto porque o better-auth declara o vitest como dependência par para os utilitários de teste dele; a API não importa esses utilitários e nunca carrega o lightningcss | 16/12/2026 |
 
 ## Dados de regras
 

@@ -25,6 +25,8 @@
   },
   "excecoes": {
     "$comentario": "Pacote -> motivo. Cada exceção precisa de uma linha em docs/dependencias.md.",
-    "elkjs": "EPL-2.0. Só o Prisma Studio (ferramenta de desenvolvimento) usa; nada do app carrega. Análise em docs/dependencias.md."
+    "elkjs": "EPL-2.0. Só o Prisma Studio (ferramenta de desenvolvimento) usa; nada do app carrega. Análise em docs/dependencias.md.",
+    "lightningcss": "MPL-2.0, já aceita em desenvolvimento. Chega ao produto só porque o better-auth declara o vitest como dependência par; nada da API carrega. Análise em docs/dependencias.md.",
+    "lightningcss-linux-x64-gnu": "MPL-2.0, já aceita em desenvolvimento. Chega ao produto só porque o better-auth declara o vitest como dependência par; nada da API carrega. Análise em docs/dependencias.md."
   }
 }
