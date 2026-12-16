@@ -143,7 +143,8 @@
     },
     "srd": {
       "titulo": "Regras de D&D",
-      "texto": "Os nomes de raças (chamadas de espécies no SRD), classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast."
+      "texto": "Os nomes de raças (chamadas de espécies no SRD), classes, antecedentes e regras vêm do SRD 5.2.1, publicado pela Wizards of the Coast sob a licença CC BY 4.0. A plataforma não é afiliada nem endossada pela Wizards of the Coast.",
+      "traducao": "Os textos em português vêm da tradução do projeto <projeto>5e-srd-api</projeto> (5e-bits), adaptada pela plataforma: distâncias convertidas para metros e pesos para quilos."
     },
     "codigo": {
       "titulo": "Código",
