@@ -5,3 +5,4 @@ LICENSE
 .turbo
 *.md
 packages/ui/src/icones/gerados.ts
+packages/content-srd/src/dados

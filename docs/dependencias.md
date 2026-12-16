@@ -111,7 +111,7 @@ O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o p
 | Nome | Repositório | Licença | Situação | Decisão |
 | --- | --- | --- | --- | --- |
 | SRD 5.2.1 (PDF oficial) | dndbeyond.com/srd | CC-BY-4.0 | Publicado pela Wizards of the Coast | Fonte de verdade |
-| 5e-srd-api (pasta packages/5e-database) | 5e-bits/5e-srd-api | Código MIT; conteúdo CC-BY-4.0 | Ativo; tem modelos 2024 | Adotar como fonte de importação |
+| 5e-srd-api (pasta packages/5e-database) | 5e-bits/5e-srd-api | Código MIT; conteúdo CC-BY-4.0 | Ativo; tem modelos 2024 e tradução pt-BR | Adotado (16/12/2026): importado no `content-srd`, commit ed73ede de 15/12/2026, textos da tradução pt-BR do próprio repositório |
 | 5e-database | 5e-bits/5e-database | MIT | Arquivado em 02/10/2026 | Não usar (foi incorporado acima) |
 | dnd5e para Foundry | foundryvtt/dnd5e | MIT | Ativo | Referência |
 
