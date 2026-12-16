@@ -3,9 +3,9 @@ import { Botao, CampoDeTexto, Icone, Janela } from "@vtt/ui";
 import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Fundo } from "../../nucleo/componentes/Fundo.tsx";
+import { dados } from "../../nucleo/dados/fonte.ts";
 import {
   CODIGO_DE_CONVITE_DEMO,
-  entrarComConviteDemo,
   type CampanhaDemo,
   type ErroDeConvite,
 } from "../../nucleo/demo/campanhas.ts";
@@ -21,7 +21,11 @@ const fundoDaCor: Record<CampanhaDemo["cor"], string> = {
 export function Campanhas({ campanhas }: { campanhas: readonly CampanhaDemo[] }) {
   const { t } = useTranslation();
   const conta = useSessao((estado) => estado.conta);
-  const sair = useSessao((estado) => estado.sair);
+  const sairDaSessao = useSessao((estado) => estado.sair);
+  const sair = () => {
+    sairDaSessao();
+    void dados().contas.sair();
+  };
 
   return (
     <Fundo>
@@ -118,7 +122,7 @@ function JanelaDeConvite() {
   const { t } = useTranslation();
   const roteador = useRouter();
   const [aberta, setAberta] = useState(false);
-  const [erro, setErro] = useState<ErroDeConvite | null>(null);
+  const [erro, setErro] = useState<ErroDeConvite | "rede" | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
 
@@ -126,7 +130,16 @@ function JanelaDeConvite() {
     evento.preventDefault();
     const codigo = new FormData(evento.currentTarget).get("codigo");
     setEnviando(true);
-    const resultado = await entrarComConviteDemo(typeof codigo === "string" ? codigo : "");
+    let resultado: Awaited<ReturnType<ReturnType<typeof dados>["campanhas"]["entrarPorConvite"]>>;
+    try {
+      resultado = await dados().campanhas.entrarPorConvite(
+        typeof codigo === "string" ? codigo : "",
+      );
+    } catch {
+      setEnviando(false);
+      setErro("rede");
+      return;
+    }
     setEnviando(false);
     if ("erro" in resultado) {
       setErro(resultado.erro);
@@ -154,9 +167,11 @@ function JanelaDeConvite() {
         descricao={t("campanhas.convite.descricao")}
       >
         <form onSubmit={(evento) => void enviar(evento)} className="flex flex-col gap-4">
-          <p className="text-sm text-pergaminho-suave">
-            {t("campanhas.convite.dicaDemo", { codigo: CODIGO_DE_CONVITE_DEMO })}
-          </p>
+          {dados().tipo === "demo" && (
+            <p className="text-sm text-pergaminho-suave">
+              {t("campanhas.convite.dicaDemo", { codigo: CODIGO_DE_CONVITE_DEMO })}
+            </p>
+          )}
           <CampoDeTexto
             rotulo={t("campanhas.convite.campo")}
             name="codigo"

@@ -39,9 +39,12 @@ const { useMagias } = await import("./funcionalidades/magias/estado/magias.ts");
 const { useMesa } = await import("./funcionalidades/mesa/estado/mesa.ts");
 const { useEditor } = await import("./funcionalidades/mestre/estado/editor.ts");
 const { usePainel } = await import("./funcionalidades/mestre/estado/painel.ts");
+const { definirFonteDeDados } = await import("./funcionalidades/nucleo/dados/fonte.ts");
+const { fonteDaDemo } = await import("./funcionalidades/nucleo/dados/fonteDaDemo.ts");
 definirAtrasoDaDemo(0);
 definirAtrasoDasCampanhas(0);
 afterEach(() => {
+  definirFonteDeDados(fonteDaDemo);
   useSessao.getState().sair();
   useCampanhasDemo.getState().reiniciar();
   useConfiguracoes.getState().restaurarPadrao();

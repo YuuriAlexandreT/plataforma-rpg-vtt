@@ -8,6 +8,7 @@ import {
   useConfiguracoes,
   type Configuracoes,
 } from "../../nucleo/demo/configuracoes.ts";
+import { dados } from "../../nucleo/dados/fonte.ts";
 import { useSessao } from "../../nucleo/demo/sessao.ts";
 import {
   errosPorCampo,
@@ -109,22 +110,25 @@ function SecaoDaConta() {
   const [erro, setErro] = useState<ChaveDeErro | undefined>(undefined);
   const [aviso, setAviso] = useState<string | null>(null);
 
-  function salvar(evento: SubmitEvent<HTMLFormElement>) {
+  async function salvar(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
     const resultado = esquemaDoNome.safeParse(lerFormulario(evento.currentTarget));
     setErro(errosPorCampo(resultado)["nome"]);
-    if (!resultado.success) {
-      setAviso(null);
-      return;
+    setAviso(null);
+    if (!resultado.success) return;
+    try {
+      const conta = await dados().contas.renomear(resultado.data.nome);
+      renomear(conta.nome);
+      setAviso(t("configuracoes.conta.salvo"));
+    } catch {
+      setAviso(t("formularios.erros.rede"));
     }
-    renomear(resultado.data.nome);
-    setAviso(t("configuracoes.conta.salvo"));
   }
 
   if (conta === null) return null;
   return (
     <Painel titulo={t("configuracoes.conta.titulo")}>
-      <form onSubmit={salvar} noValidate className="flex flex-col gap-4">
+      <form onSubmit={(evento) => void salvar(evento)} noValidate className="flex flex-col gap-4">
         <CampoDeTexto
           rotulo={t("configuracoes.conta.nome")}
           ajuda={t("cadastro.nomeAjuda")}

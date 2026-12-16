@@ -19,7 +19,12 @@
       "nomeCurto": "O nome precisa de pelo menos 2 caracteres.",
       "credenciais": "E-mail ou senha incorretos.",
       "emailEmUso": "Já existe uma conta com este e-mail.",
-      "rede": "Não foi possível falar com o servidor. Tente de novo."
+      "rede": "Não foi possível falar com o servidor. Tente de novo.",
+      "senhaLonga": "A senha pode ter no máximo 128 caracteres.",
+      "nomeLongo": "O nome pode ter no máximo 60 caracteres.",
+      "codigoInvalido": "Código inválido. Confira com quem convidou você.",
+      "tokenInvalido": "Este link de recuperação não vale mais. Peça um novo.",
+      "muitasTentativas": "Muitas tentativas seguidas. Espere um pouco e tente de novo."
     }
   },
   "entrar": {
@@ -48,5 +53,13 @@
     "enviar": "Enviar link",
     "enviado": "Se existir uma conta com {{email}}, o link chega em alguns minutos.",
     "voltarParaEntrar": "Voltar para Entrar"
+  },
+  "novaSenha": {
+    "titulo": "Criar senha nova",
+    "senha": "Senha nova",
+    "enviar": "Salvar senha",
+    "pronta": "Senha nova salva. Entre com ela.",
+    "irParaEntrar": "Ir para Entrar",
+    "pedirOutroLink": "Pedir outro link"
   }
 }

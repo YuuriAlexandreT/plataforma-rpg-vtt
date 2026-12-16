@@ -3,7 +3,8 @@ import type { ParseKeys } from "i18next";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Carregando, ErroDeCarga } from "./componentes/EstadosDeCarga.tsx";
-import { buscarCampanhaDemo, type CampanhaDemo, type PersonagemDemo } from "./demo/campanhas.ts";
+import { dados } from "./dados/fonte.ts";
+import type { CampanhaDemo, PersonagemDemo } from "./demo/campanhas.ts";
 import { aplicarNoDocumento, useConfiguracoes } from "./demo/configuracoes.ts";
 import { useSessao } from "./demo/sessao.ts";
 
@@ -30,12 +31,18 @@ function Raiz() {
 
 export const raiz = createRootRoute({ component: Raiz });
 
-/** As telas de dentro só abrem com alguém conectado; sem sessão, vão para Entrar. */
-export function exigirSessao() {
-  if (useSessao.getState().conta === null) {
+/**
+ * As telas de dentro só abrem com alguém conectado; sem sessão, vão para
+ * Entrar. Com a API, a sessão do cookie é recuperada na primeira tela.
+ */
+export async function exigirSessao() {
+  if (useSessao.getState().conta !== null) return;
+  const conta = await dados().contas.contaAtual();
+  if (conta === null) {
     // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador redireciona
     throw redirect({ to: "/entrar" });
   }
+  useSessao.getState().entrar(conta);
 }
 
 export function TextoDeCarga({ chave }: { chave: ParseKeys }) {
@@ -60,7 +67,7 @@ export function PersonagemNaoEncontrado() {
 
 /** A campanha da rota; sem ela, "não encontrada". Com `doMestre`, só se a pessoa for o Mestre. */
 export async function carregarCampanha(id: string, doMestre = false): Promise<CampanhaDemo> {
-  const campanha = await buscarCampanhaDemo(id);
+  const campanha = await dados().campanhas.buscar(id);
   if (campanha === null || (doMestre && campanha.papel !== "mestre")) {
     // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"
     throw notFound();
@@ -77,7 +84,7 @@ export async function carregarPersonagem(params: {
   id: string;
   personagemId: string;
 }): Promise<DadosDaFicha> {
-  const campanha = await buscarCampanhaDemo(params.id);
+  const campanha = await dados().campanhas.buscar(params.id);
   const personagem = campanha?.personagens.find((item) => item.id === params.personagemId);
   if (campanha === null || personagem === undefined) {
     // eslint-disable-next-line @typescript-eslint/only-throw-error -- é assim que o roteador indica "não encontrado"

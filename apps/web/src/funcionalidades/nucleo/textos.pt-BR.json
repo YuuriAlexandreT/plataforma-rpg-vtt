@@ -2,7 +2,8 @@
   "app": {
     "titulo": "Plataforma de RPG digital",
     "demonstrativo": "Protótipo: as contas e os dados são de exemplo.",
-    "voltar": "Voltar"
+    "voltar": "Voltar",
+    "emDesenvolvimento": "Em desenvolvimento: contas e campanhas são reais; personagens, mesa e ferramentas do Mestre ainda são de exemplo."
   },
   "personagem": {
     "secoes": "Seções de {{nome}}",
