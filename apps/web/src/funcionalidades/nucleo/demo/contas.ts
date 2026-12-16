@@ -4,21 +4,16 @@
  * A autenticação de verdade (Better Auth) chega na Etapa 3.
  */
 
+import { FalhaDeConta } from "../dados/tipos.ts";
+
+export { FalhaDeConta, type ErroDeConta } from "../dados/tipos.ts";
+
 export const SENHA_DEMO = "demo1234";
 export const EMAIL_JA_CADASTRADO = "mestre@exemplo.com";
 
 export interface ContaDemo {
   nome: string;
   email: string;
-}
-
-export type ErroDeConta = "credenciais" | "emailEmUso";
-
-export class FalhaDeConta extends Error {
-  constructor(readonly codigo: ErroDeConta) {
-    super(codigo);
-    this.name = "FalhaDeConta";
-  }
 }
 
 let atrasoEmMs = 600;

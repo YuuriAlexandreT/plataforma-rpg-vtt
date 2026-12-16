@@ -1,37 +1,38 @@
+import { esquemaDeEmail, esquemaDeNome, esquemaDeSenha, type ErroDeValidacao } from "@vtt/protocol";
 import { z } from "zod";
 
 /*
- * Validação dos formulários. As mensagens são chaves de tradução
- * (formularios.erros.*), traduzidas na hora de mostrar.
+ * Validação dos formulários, sobre os esquemas do protocolo (os mesmos que a
+ * API usa). As mensagens são chaves de tradução (formularios.erros.*),
+ * traduzidas na hora de mostrar.
  */
 
-export type ChaveDeErro =
-  "emailInvalido" | "obrigatorio" | "senhaCurta" | "senhasDiferentes" | "nomeCurto";
-
-const email = z.string().trim().min(1, "obrigatorio").pipe(z.email("emailInvalido"));
+export type ChaveDeErro = ErroDeValidacao | "senhasDiferentes";
 
 export const esquemaDeEntrada = z.object({
-  email,
+  email: esquemaDeEmail,
   senha: z.string().min(1, "obrigatorio"),
 });
 
-const nome = z.string().trim().min(1, "obrigatorio").min(2, "nomeCurto");
+const confirmacao = z.string().min(1, "obrigatorio");
+
+/** A confirmação precisa ser igual à senha; o erro aparece no campo da confirmação. */
+function senhasIguais(dados: { senha: string; confirmacao: string }) {
+  return dados.senha === dados.confirmacao;
+}
+const erroDeConfirmacao = { error: "senhasDiferentes", path: ["confirmacao"] };
 
 export const esquemaDeCadastro = z
-  .object({
-    nome,
-    email,
-    senha: z.string().min(1, "obrigatorio").min(8, "senhaCurta"),
-    confirmacao: z.string().min(1, "obrigatorio"),
-  })
-  .refine((dados) => dados.senha === dados.confirmacao, {
-    error: "senhasDiferentes",
-    path: ["confirmacao"],
-  });
+  .object({ nome: esquemaDeNome, email: esquemaDeEmail, senha: esquemaDeSenha, confirmacao })
+  .refine(senhasIguais, erroDeConfirmacao);
 
-export const esquemaDeRecuperacao = z.object({ email });
+export const esquemaDeNovaSenha = z
+  .object({ senha: esquemaDeSenha, confirmacao })
+  .refine(senhasIguais, erroDeConfirmacao);
 
-export const esquemaDoNome = z.object({ nome });
+export const esquemaDeRecuperacao = z.object({ email: esquemaDeEmail });
+
+export const esquemaDoNome = z.object({ nome: esquemaDeNome });
 
 /** Primeiro erro de cada campo, como chave de tradução. */
 export function errosPorCampo(

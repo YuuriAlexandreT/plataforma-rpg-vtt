@@ -1,6 +1,6 @@
 import { createRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
-import { listarCampanhasDemo } from "../nucleo/demo/campanhas.ts";
+import { dados } from "../nucleo/dados/fonte.ts";
 import {
   CampanhaNaoEncontrada,
   carregarCampanha,
@@ -16,7 +16,7 @@ const rotaDasCampanhas = createRoute({
   getParentRoute: () => raiz,
   path: "/campanhas",
   beforeLoad: exigirSessao,
-  loader: () => listarCampanhasDemo(),
+  loader: () => dados().campanhas.listar(),
   component: function TelaDasCampanhas(): ReactElement {
     return <Campanhas campanhas={rotaDasCampanhas.useLoaderData()} />;
   },

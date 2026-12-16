@@ -8,8 +8,8 @@ O código fica em `src/funcionalidades/<nome>`, cada uma com `paginas/`, `compon
 
 | Funcionalidade | O que tem |
 | --- | --- |
-| `nucleo` | Rota raiz, sessão, adaptadores de dados de demonstração (campanhas, contas, configurações), i18n, fundo, estados de carga, moldura do personagem |
-| `conta` | Tela inicial, Entrar, Criar conta, Recuperar senha |
+| `nucleo` | Rota raiz, sessão, fonte de dados (demonstração ou API), i18n, fundo, estados de carga, moldura do personagem |
+| `conta` | Tela inicial, Entrar, Criar conta, Recuperar senha, Senha nova |
 | `campanhas` | Salão das campanhas, convite, seleção de personagem |
 | `personagem` | Criador em 7 passos e ficha |
 | `inventario` | Inventário com arrastar e baú |
@@ -21,7 +21,16 @@ O código fica em `src/funcionalidades/<nome>`, cada uma com `paginas/`, `compon
 
 Uma funcionalidade usa o `nucleo` à vontade e as outras só pelo `index.ts`, e só as que `tools/fronteiras/fronteiras.json` permite. O lint recusa o resto. `src/rotas.tsx` e `src/textos.ts` só juntam as rotas e os textos de todas.
 
-O que é demonstrativo: não há servidor ainda. Os dados vêm dos adaptadores em `nucleo/demo` e da amostra do `@vtt/content-srd`, e ficam no navegador.
+## Fonte de dados
+
+As telas de conta e campanhas usam só a interface `FonteDeDados` (`nucleo/dados/tipos.ts`), por `dados()`. Há duas fontes:
+
+- **Demonstração** (padrão, e a do protótipo publicado): `nucleo/dados/fonteDaDemo.ts`, sobre os adaptadores de `nucleo/demo`. Tudo fica no navegador.
+- **API** (`VITE_FONTE_DE_DADOS=api`): `nucleo/dados/fonteDaApi.ts`, que monta as chamadas com o `CONTRATO_DA_API` do `@vtt/protocol` e valida as respostas. Em desenvolvimento, o Vite repassa `/api` para a API local (`API_LOCAL`, padrão `http://localhost:3000`). `VITE_CONTA_DE_TESTE=sim` liga o atalho com a conta de exemplo da API.
+
+Para rodar com a API: suba a API (veja `apps/api/README.md`) e então `VITE_FONTE_DE_DADOS=api VITE_CONTA_DE_TESTE=sim pnpm --filter @vtt/web dev`.
+
+O que é demonstrativo: personagens, inventário, magias, mesa e as ferramentas do Mestre ainda usam só os adaptadores de `nucleo/demo` e a amostra do `@vtt/content-srd`. Com a API, as campanhas chegam sem personagens até o M6 v2.
 
 ## Dependências
 

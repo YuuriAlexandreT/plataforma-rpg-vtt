@@ -34,6 +34,17 @@ test("o jogador percorre todas as telas de entrada só com cliques", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plataforma de RPG digital");
 });
 
+test("a tela de senha nova, aberta pelo link do e-mail, é acessível", async ({ page }) => {
+  await page.goto("/nova-senha?token=codigo-de-exemplo");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Criar senha nova");
+  await semViolacoes(page);
+  await page.getByLabel("Senha nova").fill("nova12345");
+  await page.getByLabel("Confirmar senha").fill("nova12345");
+  await page.getByRole("button", { name: "Salvar senha" }).click();
+  await expect(page.getByRole("status")).toHaveText("Senha nova salva. Entre com ela.");
+  await semViolacoes(page);
+});
+
 test("Entrar mostra o carregamento, o erro e depois entra", async ({ page }) => {
   await page.goto("/entrar");
   await page.getByLabel("E-mail").fill("ana@exemplo.com");
