@@ -54,6 +54,18 @@ describe("personagem e campanha", () => {
 
   it("recusa nível, atributo ou classe fora do escopo", () => {
     expect(esquemaDePersonagem.safeParse({ ...thorin, nivel: 21 }).success).toBe(false);
+    const completo = {
+      ...thorin,
+      nivel: 3,
+      subclasse: "champion",
+      estiloDeLuta: "defesa",
+      especializacoes: [],
+      periciasDaRaca: [],
+    };
+    expect(esquemaDePersonagem.parse(completo)).toEqual(completo);
+    expect(esquemaDePersonagem.safeParse({ ...thorin, ordemDivina: "guerreiro" }).success).toBe(
+      false,
+    );
     expect(esquemaDePersonagem.safeParse({ ...thorin, idDaClasse: "bardo" }).success).toBe(false);
     expect(
       esquemaDePersonagem.safeParse({ ...thorin, atributos: { ...thorin.atributos, forca: 0 } })
