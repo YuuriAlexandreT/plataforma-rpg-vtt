@@ -4,6 +4,8 @@ import { defineConfig } from "vitest/config";
 const coberturaMinima = 70;
 
 export default defineConfig({
+  // Os pacotes do monorepo entram pelo código-fonte (condição "fonte"), sem esperar o build.
+  ssr: { resolve: { conditions: ["fonte", "module", "node", "development|production"] } },
   test: {
     include: ["src/**/*.test.ts"],
     coverage: {
