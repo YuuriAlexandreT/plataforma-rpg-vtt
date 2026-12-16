@@ -4,16 +4,29 @@ Esquema Prisma, migrações e repositórios por entidade (campanhas, personagens
 
 ## Interface pública
 
-`src/index.ts`. Hoje só descreve o módulo; os repositórios chegam com a onda de persistência.
+- `@vtt/db`: `criarCliente({ url, esquema? })` abre a conexão (Prisma 7 com o adaptador `pg`).
+- `@vtt/db/teste`: `criarBancoDeTeste()` cria um esquema novo do PostgreSQL com as migrações aplicadas e devolve o cliente e `descartar()`. Serve para os testes da API e do servidor de jogo.
 
-Estado: Estrutura: ainda vazio.
+Estado: demonstrativo. Funcional: esquema de usuários, sessões, contas de acesso, verificações, campanhas, participações e convites, com migração que sobe e desce. Falta (issue #52): repositórios validando com o `protocol` e os dados de exemplo.
+
+## Esquema e migrações
+
+- `prisma/schema.prisma`: modelos e campos em português; tabelas e colunas em snake_case. `Usuario`, `Sessao`, `ContaDeAcesso` e `Verificacao` são os modelos que o Better Auth usa; a API mapeia os nomes dele para estes.
+- `prisma/migracoes/<data>_<nome>/`: `migration.sql` sobe e `down.sql` desce. O Prisma não desce migrações; `desfazerMigracoes` aplica os `down.sql` na ordem inversa.
+- Migração nova: `DATABASE_URL=... pnpm --filter @vtt/db exec prisma migrate dev --name <nome> --create-only`, depois gere a descida com `prisma migrate diff --from-schema prisma/schema.prisma --to-schema <esquema anterior> --script > down.sql` e confira à mão.
+- O cliente gerado fica em `src/gerado/` (fora do git). `typecheck`, `test` e `build` geram antes.
 
 ## Dependências
 
-`@vtt/protocol`.
+`@vtt/protocol`. Externas: `@prisma/client`, `@prisma/adapter-pg`, `pg` e, em desenvolvimento, `prisma`.
 
 ## Como testar
 
+Os testes usam um PostgreSQL de verdade. Localmente:
+
 ```
+docker compose up -d banco
 pnpm --filter @vtt/db test:coverage
 ```
+
+O endereço vem de `DATABASE_URL_TESTE` (padrão `postgresql://vtt:vtt_local@localhost:5432/vtt`). No CI, o job de verificação sobe um PostgreSQL 18 como serviço.
