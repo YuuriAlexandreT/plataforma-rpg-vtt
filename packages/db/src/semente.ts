@@ -103,10 +103,12 @@ export async function semearExemplos(
       },
     ];
 
-    for (const { mestre, jogadores, ...campanha } of campanhas) {
+    // Datas de criação fixas e em sequência: a lista sai sempre na mesma ordem.
+    for (const [indice, { mestre, jogadores, ...campanha }] of campanhas.entries()) {
       await tx.campanha.create({
         data: {
           ...campanha,
+          criadoEm: new Date(Date.UTC(2026, 11, 1, 12, indice)),
           participacoes: {
             create: [
               { usuarioId: mestre, papel: "mestre" },

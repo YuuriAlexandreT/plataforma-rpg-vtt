@@ -18,10 +18,10 @@ describe("dados de exemplo", () => {
     const campanhas = await criarRepositorioDeCampanhas(banco.cliente).listarDoUsuario(
       "exemplo-conta-de-teste",
     );
-    expect(campanhas.map((c) => [c.nome, c.papel, c.jogadores]).sort()).toEqual([
+    expect(campanhas.map((c) => [c.nome, c.papel, c.jogadores])).toEqual([
+      ["Sombras sobre Valdoria", "jogador", 3],
       ["A Cripta do Rei Esquecido", "mestre", 3],
       ["O Farol de Brumaclara", "jogador", 3],
-      ["Sombras sobre Valdoria", "jogador", 3],
     ]);
   });
 
