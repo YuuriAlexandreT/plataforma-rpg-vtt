@@ -9,13 +9,18 @@ Tudo sai de `src/index.ts`.
 - Básicas: `modificador`, `bonusDeProficiencia`, `mediaDoDado`, `nivelNaFaixa`.
 - Tabelas do SRD: `DADO_DE_VIDA`, `RESISTENCIAS_DA_CLASSE`, `DESLOCAMENTO_DA_RACA`, `PERICIAS`, `BENEFICIOS_DO_ANTECEDENTE`.
 - Ficha: `vidaMaxima`, `classeDeArmadura`, `proficiencia` e `criarCalculosDaFicha(rotulos)`, que devolve iniciativa, deslocamento, testes de resistência, perícias, percepção passiva, CD e ataque de magia. Cada número vem como `ValorComOrigem` (total e partes). Os cálculos que citam um nome recebem os rótulos do idioma da interface, para o motor não guardar textos.
+- Progressão das classes (níveis 1 a 20): `recursosDaClasse` (Retomar o Fôlego, Surto de Ação, Indomável, maestrias, Ataque Furtivo, Canalizar Divindade, Recuperação Arcana, grimório), `ataquesPorAcao`, `margemDeCritico` (Campeão), `aumentosDeAtributo`, `limiteDeAtributo`, `resistenciasPorNivel` (Mente Escorregadia), `limiteDeEspecializacoes` e `caracteristicasAteONivel(classe, nivel, caracteristicas, subclasse?)`, que recebe o conteúdo do SRD injetado e troca os marcadores de subclasse pelas características dela.
+- Raças: `visaoNoEscuro(raca, linhagem?)`, `soproDraconico(nivel)` e o elfo da floresta a 10,5 m.
+- A ficha considera as escolhas opcionais do personagem: perícias da raça, Especialização, Ordem Divina Taumaturgo (Arcanismo e Religião) e estilo de luta Defesa na CA.
 - Magias: `ehConjurador`, `ATRIBUTO_DE_CONJURACAO`, `espacosDeMagia`, `maiorCirculo`, `limiteDePreparadas`, `quantosTruques`.
 - Inventário: `cabeNoEspaco`, `espacoParaEquipar`, `moverItem`, `destinoAutomatico`, `cargaTotal`, `capacidadeDeCarga`.
 - Dados: `danoMedio`, `rolarDano(expressao, sortear)`.
 - Mesa: `ehChao`, `distancia`, `chanceDeAcerto`, `ordemDeIniciativa`.
 - Encontros: `orcamentoDoGrupo`, `dificuldade`, `xpDoEncontro(encontro, xpDe)`.
 
-O que é demonstrativo: os cálculos cobrem só o que o protótipo mostra hoje. O ciclo `resolver(estado, comando, dados)` que devolve eventos chega com a versão de combate.
+Os testes conferem as tabelas do motor contra as tabelas de nível do SRD publicadas pelo 5e-srd-api (`src/regras/referencia/niveis-do-srd.json`) e calculam a ficha das 2.880 combinações do MVP (4 classes, 20 níveis, 9 raças, 4 antecedentes) contra uma conta feita à parte.
+
+O que ainda não existe: o ciclo `resolver(estado, comando, dados)` que devolve eventos chega com a versão de combate.
 
 ## Dependências
 

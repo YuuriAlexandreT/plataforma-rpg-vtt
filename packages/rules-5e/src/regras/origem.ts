@@ -20,7 +20,12 @@ export type ChaveDaParte =
   | "constituicao"
   | "robustezAna"
   | "proficienciaPorNivel"
-  | "deslocamentoDaRaca";
+  | "deslocamentoDaRaca"
+  | "deslocamentoDaLinhagem"
+  | "proficienciaDaRaca"
+  | "especializacao"
+  | "ordemTaumaturgo"
+  | "estiloDefesa";
 
 export interface Parte {
   chave: ChaveDaParte;

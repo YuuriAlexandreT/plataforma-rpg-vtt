@@ -51,3 +51,20 @@ export {
   ordemDeIniciativa,
 } from "./regras/mesa.js";
 export { dificuldade, orcamentoDoGrupo, xpDoEncontro } from "./regras/encontros.js";
+export {
+  ataquesPorAcao,
+  aumentosDeAtributo,
+  caracteristicasAteONivel,
+  LINHAGEM_DROW,
+  LINHAGEM_ELFO_DA_FLORESTA,
+  limiteDeAtributo,
+  limiteDeEspecializacoes,
+  margemDeCritico,
+  NIVEL_DA_SUBCLASSE,
+  recursosDaClasse,
+  resistenciasPorNivel,
+  soproDraconico,
+  visaoNoEscuro,
+  type ChaveDoRecurso,
+  type RecursoDeClasse,
+} from "./regras/progressao.js";
