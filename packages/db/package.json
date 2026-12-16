@@ -7,14 +7,32 @@
   "type": "module",
   "exports": {
     ".": {
+      "fonte": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./teste": {
+      "fonte": "./src/teste/index.ts",
+      "types": "./dist/teste/index.d.ts",
+      "default": "./dist/teste/index.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "postinstall": "prisma generate",
+    "gerar": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "typecheck": "prisma generate && tsc --noEmit",
+    "test": "prisma generate && vitest run",
+    "test:coverage": "prisma generate && vitest run --coverage",
+    "migrar": "prisma migrate deploy"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "8.23.1"
   }
 }
