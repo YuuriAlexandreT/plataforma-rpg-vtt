@@ -34,4 +34,19 @@ describe("Créditos e licenças", () => {
     }
     expect(screen.getAllByText(/SIL OPEN FONT LICENSE Version 1\.1/)).toHaveLength(3);
   });
+
+  it("traz a atribuição do SRD com os links e o crédito da tradução", async () => {
+    await renderizarRota("/creditos");
+    expect(screen.getByRole("link", { name: "https://www.dndbeyond.com/srd" })).toHaveAttribute(
+      "href",
+      "https://www.dndbeyond.com/srd",
+    );
+    expect(
+      screen.getByRole("link", { name: "https://creativecommons.org/licenses/by/4.0/legalcode" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "5e-srd-api" })).toHaveAttribute(
+      "href",
+      "https://github.com/5e-bits/5e-srd-api",
+    );
+  });
 });
