@@ -11,6 +11,7 @@ import {
 } from "@vtt/protocol";
 import { bonusDeProficiencia, mediaDoDado, modificador } from "./basicas.js";
 import { ATRIBUTO_DE_CONJURACAO } from "./magias.js";
+import { LINHAGEM_ELFO_DA_FLORESTA, resistenciasPorNivel } from "./progressao.js";
 import { somar, type Parte, type ValorComOrigem } from "./origem.js";
 import {
   BENEFICIOS_DO_ANTECEDENTE,
@@ -95,6 +96,10 @@ export function classeDeArmadura(
       });
     }
   }
+  // Estilo de luta Defesa: +1 na CA vestindo armadura.
+  if (armadura?.ca !== undefined && personagem.estiloDeLuta === "defesa") {
+    partes.push({ chave: "estiloDefesa", valor: 1 });
+  }
   for (const espaco of ESPACOS) {
     const item = equipados[espaco];
     if (espaco === "corpo" || item?.ca === undefined) continue;
@@ -137,14 +142,18 @@ export function criarCalculosDaFicha(rotulos: RotulosDaFicha) {
   }
 
   function deslocamento(personagem: Personagem): ValorComOrigem {
-    return somar([
+    const partes: Parte[] = [
       {
         chave: "deslocamentoDaRaca",
         valor: DESLOCAMENTO_DA_RACA[personagem.idDaRaca],
         absoluto: true,
         params: { raca: rotulos.raca(personagem.idDaRaca) },
       },
-    ]);
+    ];
+    if (personagem.idDaRaca === "elfo" && personagem.linhagem === LINHAGEM_ELFO_DA_FLORESTA) {
+      partes.push({ chave: "deslocamentoDaLinhagem", valor: 1.5 });
+    }
+    return somar(partes);
   }
 
   function testeDeResistencia(
@@ -152,7 +161,9 @@ export function criarCalculosDaFicha(rotulos: RotulosDaFicha) {
     atributo: Atributo,
   ): ValorComOrigem & { proficiente: boolean } {
     const partes = [parteDoAtributo(personagem, atributo)];
-    const proficiente = RESISTENCIAS_DA_CLASSE[personagem.idDaClasse].includes(atributo);
+    const proficiente =
+      RESISTENCIAS_DA_CLASSE[personagem.idDaClasse].includes(atributo) ||
+      resistenciasPorNivel(personagem.idDaClasse, personagem.nivel).includes(atributo);
     if (proficiente) {
       partes.push({
         chave: "proficienciaDaClasse",
@@ -172,6 +183,7 @@ export function criarCalculosDaFicha(rotulos: RotulosDaFicha) {
     const partes = [parteDoAtributo(personagem, atributo)];
     const bonus = bonusDeProficiencia(personagem.nivel);
     const doAntecedente = BENEFICIOS_DO_ANTECEDENTE[personagem.idDoAntecedente].pericias;
+    let proficiente = true;
     if (doAntecedente.includes(nome)) {
       partes.push({
         chave: "proficienciaDoAntecedente",
@@ -184,8 +196,31 @@ export function criarCalculosDaFicha(rotulos: RotulosDaFicha) {
         valor: bonus,
         params: { classe: rotulos.classe(personagem.idDaClasse) },
       });
+    } else if (personagem.periciasDaRaca?.includes(nome)) {
+      partes.push({
+        chave: "proficienciaDaRaca",
+        valor: bonus,
+        params: { raca: rotulos.raca(personagem.idDaRaca) },
+      });
+    } else {
+      proficiente = false;
     }
-    return { ...somar(partes), proficiente: partes.length > 1, atributo };
+    // Especialização dobra a proficiência; só vale em perícia em que já é proficiente.
+    if (proficiente && personagem.especializacoes?.includes(nome)) {
+      partes.push({ chave: "especializacao", valor: bonus });
+    }
+    // Ordem Divina Taumaturgo: soma a Sabedoria (mínimo +1) em Arcanismo e Religião.
+    if (
+      personagem.idDaClasse === "clerigo" &&
+      personagem.ordemDivina === "taumaturgo" &&
+      (nome === "Arcanismo" || nome === "Religião")
+    ) {
+      partes.push({
+        chave: "ordemTaumaturgo",
+        valor: Math.max(1, modificador(personagem.atributos.sabedoria)),
+      });
+    }
+    return { ...somar(partes), proficiente, atributo };
   }
 
   /** Percepção passiva: 10 + o bônus de Percepção. */
