@@ -18,6 +18,7 @@
     }
   },
   "scripts": {
+    "postinstall": "prisma generate",
     "gerar": "prisma generate",
     "build": "prisma generate && tsc -p tsconfig.build.json",
     "typecheck": "prisma generate && tsc --noEmit",
