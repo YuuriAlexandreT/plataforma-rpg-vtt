@@ -14,7 +14,7 @@ Estado: demonstrativo. Funcional: esquema de usuários, sessões, contas de aces
 - `prisma/schema.prisma`: modelos e campos em português; tabelas e colunas em snake_case. `Usuario`, `Sessao`, `ContaDeAcesso` e `Verificacao` são os modelos que o Better Auth usa; a API mapeia os nomes dele para estes.
 - `prisma/migracoes/<data>_<nome>/`: `migration.sql` sobe e `down.sql` desce. O Prisma não desce migrações; `desfazerMigracoes` aplica os `down.sql` na ordem inversa.
 - Migração nova: `DATABASE_URL=... pnpm --filter @vtt/db exec prisma migrate dev --name <nome> --create-only`, depois gere a descida com `prisma migrate diff --from-schema prisma/schema.prisma --to-schema <esquema anterior> --script > down.sql` e confira à mão.
-- O cliente gerado fica em `src/gerado/` (fora do git). `typecheck`, `test` e `build` geram antes.
+- O cliente gerado fica em `src/gerado/` (fora do git). O `pnpm install` gera (postinstall), e `typecheck`, `test` e `build` geram de novo antes.
 
 ## Dependências
 
