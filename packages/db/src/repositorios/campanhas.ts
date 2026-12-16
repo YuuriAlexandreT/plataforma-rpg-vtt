@@ -45,7 +45,7 @@ function paraOProtocolo(campanha: CampanhaDoBanco, usuarioId: string): Campanha 
 }
 
 export interface RepositorioDeCampanhas {
-  /** Campanhas não arquivadas de que o usuário participa, da mais nova para a mais antiga. */
+  /** Campanhas não arquivadas de que o usuário participa, na ordem em que foram criadas (como na demonstração). */
   listarDoUsuario: (usuarioId: string) => Promise<Campanha[]>;
   /** A campanha, se o usuário participa dela e ela não está arquivada. */
   buscarParaUsuario: (campanhaId: string, usuarioId: string) => Promise<Campanha | null>;
@@ -65,7 +65,7 @@ export function criarRepositorioDeCampanhas(banco: PrismaClient): RepositorioDeC
       const campanhas = await banco.campanha.findMany({
         where: { arquivadaEm: null, participacoes: { some: { usuarioId } } },
         include: comParticipacoes,
-        orderBy: { criadoEm: "desc" },
+        orderBy: [{ criadoEm: "asc" }, { id: "asc" }],
       });
       return campanhas.map((campanha) => paraOProtocolo(campanha, usuarioId));
     },
