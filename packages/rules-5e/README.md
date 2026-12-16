@@ -11,7 +11,7 @@ Tudo sai de `src/index.ts`.
 - Ficha: `vidaMaxima`, `classeDeArmadura`, `proficiencia` e `criarCalculosDaFicha(rotulos)`, que devolve iniciativa, deslocamento, testes de resistência, perícias, percepção passiva, CD e ataque de magia. Cada número vem como `ValorComOrigem` (total e partes). Os cálculos que citam um nome recebem os rótulos do idioma da interface, para o motor não guardar textos.
 - Magias: `ehConjurador`, `ATRIBUTO_DE_CONJURACAO`, `espacosDeMagia`, `maiorCirculo`, `limiteDePreparadas`, `quantosTruques`.
 - Inventário: `cabeNoEspaco`, `espacoParaEquipar`, `moverItem`, `destinoAutomatico`, `cargaTotal`, `capacidadeDeCarga`.
-- Dados: `danoMedio`, `rolarDano(expressao, sortear)`.
+- Dados: `lerExpressao`, `danoMedio`, `rolarExpressao(expressao, sortear)`, `rolarDano`, `rolarD20(sortear, modo)` com vantagem e desvantagem. O `Sorteio` é sempre injetado; `sorteioDeAleatorio(fonte)` adapta uma fonte uniforme e `criarGerador(semente)` dá uma sequência repetível para testes. O teste estatístico rola 100 mil vezes cada dado (d4 a d100), a vantagem e 2d6 e aplica o qui-quadrado a 0,1%.
 - Mesa: `ehChao`, `distancia`, `chanceDeAcerto`, `ordemDeIniciativa`.
 - Encontros: `orcamentoDoGrupo`, `dificuldade`, `xpDoEncontro(encontro, xpDe)`.
 
