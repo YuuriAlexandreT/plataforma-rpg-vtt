@@ -34,7 +34,7 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | Prisma ORM | prisma/orm | Acesso ao banco e migrações | Apache-2.0 | 7.10.1 (8.0 em RC) | Adotado no @vtt/db (prisma, @prisma/client, @prisma/adapter-pg) | Não usar a RC | Aviso Apache |
 | node-postgres (pg) | brianc/node-postgres | Driver do PostgreSQL usado pelo adaptador do Prisma e pelas migrações de descida | MIT | 8.23.1 / 16/12/2026 | Adotado no @vtt/db | Baixo | Aviso MIT |
 | Better Auth | better-auth/better-auth | Autenticação | MIT | 1.7.30 / 14/12/2026 | Adotar | Biblioteca jovem | Aviso MIT |
-| Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotado (formulários do cliente) | Baixo | Aviso MIT |
+| Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotado (contratos no protocol e formulários do cliente) | Baixo | Aviso MIT |
 | Yjs | yjs/yjs | Edição colaborativa | MIT | 13.6.33 / 14/12/2026 | Depois (Etapa 11) | Baixo | Aviso MIT |
 | BullMQ | taskforcesh/bullmq | Filas | MIT | 6.7.14 | Depois | Exige Redis | Aviso MIT |
 | Pino | pinojs/pino | Logs | MIT | 10.4.0 | Adotar | Baixo | Aviso MIT |
