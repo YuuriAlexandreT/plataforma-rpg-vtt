@@ -1,6 +1,7 @@
 import {
   ESPACOS,
   type Celula,
+  type IdDaRaca,
   type Espaco,
   type Inventario,
   type Item,
@@ -187,7 +188,10 @@ export function cargaTotal(inventario: Inventario): number {
   return itens.reduce((soma, atual) => soma + atual.peso * (atual.quantidade ?? 1), 0);
 }
 
-/** Capacidade de carga: Força × 7,5 kg (15 libras por ponto). */
-export function capacidadeDeCarga(forca: number): number {
-  return forca * 7.5;
+/**
+ * Capacidade de carga: Força × 7,5 kg (15 libras por ponto). O golias conta
+ * como um tamanho maior (Constituição Poderosa), o que dobra a capacidade.
+ */
+export function capacidadeDeCarga(forca: number, raca?: IdDaRaca): number {
+  return forca * 7.5 * (raca === "golias" ? 2 : 1);
 }

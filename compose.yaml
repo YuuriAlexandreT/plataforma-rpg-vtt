@@ -8,6 +8,10 @@ services:
     environment:
       CI: "true"
       TURBO_TELEMETRY_DISABLED: "1"
+      DATABASE_URL_TESTE: postgresql://vtt:vtt_local@banco:5432/vtt
+    depends_on:
+      banco:
+        condition: service_healthy
     volumes:
       - .:/fonte:ro
     command:
@@ -42,7 +46,7 @@ services:
              pnpm --filter @vtt/web e2e;
            fi
 
-  # Banco de dados para as próximas issues (API e persistência).
+  # PostgreSQL local, para os testes do @vtt/db e da API: docker compose up -d banco
   banco:
     image: postgres:18-alpine
     profiles: ["banco"]

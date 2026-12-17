@@ -1,0 +1,70 @@
+[
+ {
+  "id": "acolito",
+  "idDoSrd": "acolyte",
+  "nome": "Acólito",
+  "atributos": [
+   "inteligencia",
+   "sabedoria",
+   "carisma"
+  ],
+  "talento": "Iniciado em Magia (Clérigo)",
+  "pericias": [
+   "Intuição",
+   "Religião"
+  ],
+  "ferramenta": "Suprimentos de Calígrafo",
+  "equipamento": "Escolha A ou B: (A) Suprimentos de Calígrafo, Livro (preces), Símbolo Sagrado, Pergaminho (10 folhas), Manto, 8 po; ou (B) 50 po"
+ },
+ {
+  "id": "criminoso",
+  "idDoSrd": "criminal",
+  "nome": "Criminoso",
+  "atributos": [
+   "destreza",
+   "constituicao",
+   "inteligencia"
+  ],
+  "talento": "Alerta",
+  "pericias": [
+   "Prestidigitação",
+   "Furtividade"
+  ],
+  "ferramenta": "Ferramentas de Ladrão",
+  "equipamento": "Escolha A ou B: (A) 2 Adagas, Ferramentas de Ladrão, Pé de cabra, 2 Algibeiras, Roupas de Viajante, 16 po; ou (B) 50 po"
+ },
+ {
+  "id": "sabio",
+  "idDoSrd": "sage",
+  "nome": "Sábio",
+  "atributos": [
+   "constituicao",
+   "inteligencia",
+   "sabedoria"
+  ],
+  "talento": "Iniciado em Magia (Mago)",
+  "pericias": [
+   "Arcanismo",
+   "História"
+  ],
+  "ferramenta": "Suprimentos de Calígrafo",
+  "equipamento": "Escolha A ou B: (A) Bordão, Suprimentos de Calígrafo, Livro (história), Pergaminho (8 folhas), Manto, 8 po; ou (B) 50 po"
+ },
+ {
+  "id": "soldado",
+  "idDoSrd": "soldier",
+  "nome": "Soldado",
+  "atributos": [
+   "forca",
+   "destreza",
+   "constituicao"
+  ],
+  "talento": "Atacante Selvagem",
+  "pericias": [
+   "Atletismo",
+   "Intimidação"
+  ],
+  "ferramenta": null,
+  "equipamento": "Escolha A ou B: (A) Lança, Arco Curto, 20 Flechas, Conjunto de Jogo (o mesmo acima), Kit de Curandeiro, Aljava, Roupas de Viajante, 14 po; ou (B) 50 po"
+ }
+]

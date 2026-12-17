@@ -59,6 +59,22 @@ jobs:
     needs: escopo
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # PostgreSQL real para os testes do @vtt/db e de quem usa o banco.
+    services:
+      banco:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: vtt
+          POSTGRES_PASSWORD: vtt_local
+          POSTGRES_DB: vtt
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vtt -d vtt"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_TESTE: postgresql://vtt:vtt_local@localhost:5432/vtt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -103,5 +119,43 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: relatorio-playwright
+          path: apps/web/playwright-report
+          retention-days: 7
+
+  fluxos-com-api:
+    name: Fluxos de ponta a ponta com a API
+    needs: escopo
+    if: needs.escopo.outputs.web == 'true' || needs.escopo.outputs.filtro == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    services:
+      banco:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: vtt
+          POSTGRES_PASSWORD: vtt_local
+          POSTGRES_DB: vtt
+        options: >-
+          --health-cmd "pg_isready -U vtt -d vtt"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://vtt:vtt_local@banco:5432/vtt
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - name: Compilar a API
+        run: pnpm turbo run build --filter @vtt/api...
+      - name: Fluxos com a API e o banco de verdade
+        run: pnpm --filter @vtt/web e2e:api
+      - name: Relatório quando falhar
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-fluxos-com-api
           path: apps/web/playwright-report
           retention-days: 7
