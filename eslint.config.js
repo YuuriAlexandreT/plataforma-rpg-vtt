@@ -8,7 +8,15 @@ import tabelaDeFronteiras from "./tools/fronteiras/fronteiras.json" with { type:
 import { regrasDeFronteira } from "./tools/fronteiras/src/regras.ts";
 
 export default defineConfig(
-  { ignores: ["**/dist/**", "**/coverage/**", "**/node_modules/**", "**/.turbo/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/coverage/**",
+      "**/node_modules/**",
+      "**/.turbo/**",
+      "packages/db/src/gerado/**",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {

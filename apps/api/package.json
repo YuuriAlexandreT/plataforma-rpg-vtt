@@ -3,10 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "API NestJS: contas, campanhas, biblioteca e arquivos",
+  "description": "API Fastify: contas, campanhas, convites e permissões",
   "type": "module",
   "exports": {
     ".": {
+      "fonte": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
@@ -15,6 +16,16 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "iniciar": "node --env-file-if-exists=.env dist/principal.js",
+    "semear": "node --env-file-if-exists=.env dist/semear.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@vtt/db": "workspace:*",
+    "@vtt/protocol": "workspace:*",
+    "better-auth": "1.7.30",
+    "fastify": "5.12.10",
+    "zod": "4.6.7"
   }
 }

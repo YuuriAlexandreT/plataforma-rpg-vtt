@@ -192,5 +192,6 @@ describe("conteúdo do SRD", () => {
   it("traz a atribuição da licença", () => {
     expect(ATRIBUICAO_DO_SRD).toContain("Creative Commons Attribution 4.0");
     expect(ATRIBUICAO_DO_SRD).toContain("5.2.1");
+    expect(ATRIBUICAO_DO_SRD).toContain("https://www.dndbeyond.com/srd");
   });
 });
