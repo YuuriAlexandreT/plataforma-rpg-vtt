@@ -1,0 +1,144 @@
+// Esquema do banco (M6). Modelos e campos em português; as tabelas e colunas
+// usam snake_case com @@map/@map. Os quatro primeiros modelos são os que o
+// Better Auth usa (a API mapeia os nomes dele para estes).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/gerado"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id              String   @id
+  nome            String
+  email           String   @unique
+  emailVerificado Boolean  @default(false) @map("email_verificado")
+  imagem          String?
+  criadoEm        DateTime @default(now()) @map("criado_em")
+  atualizadoEm    DateTime @updatedAt @map("atualizado_em")
+
+  sessoes         Sessao[]
+  contasDeAcesso  ContaDeAcesso[]
+  participacoes   Participacao[]
+  convitesCriados Convite[]
+
+  @@map("usuarios")
+}
+
+model Sessao {
+  id           String   @id
+  token        String   @unique
+  expiraEm     DateTime @map("expira_em")
+  enderecoIp   String?  @map("endereco_ip")
+  navegador    String?
+  usuarioId    String   @map("usuario_id")
+  criadoEm     DateTime @default(now()) @map("criado_em")
+  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("sessoes")
+}
+
+/// Forma de entrar: e-mail e senha hoje, outros provedores depois.
+model ContaDeAcesso {
+  id                String    @id
+  idNoProvedor      String    @map("id_no_provedor")
+  provedor          String
+  usuarioId         String    @map("usuario_id")
+  tokenDeAcesso     String?   @map("token_de_acesso")
+  tokenDeRenovacao  String?   @map("token_de_renovacao")
+  tokenDeIdentidade String?   @map("token_de_identidade")
+  acessoExpiraEm    DateTime? @map("acesso_expira_em")
+  renovacaoExpiraEm DateTime? @map("renovacao_expira_em")
+  escopo            String?
+  /// Hash da senha (nunca a senha).
+  senha             String?
+  criadoEm          DateTime  @default(now()) @map("criado_em")
+  atualizadoEm      DateTime  @updatedAt @map("atualizado_em")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("contas_de_acesso")
+}
+
+/// Códigos temporários, como o de recuperação de senha.
+model Verificacao {
+  id            String   @id
+  identificador String
+  valor         String
+  expiraEm      DateTime @map("expira_em")
+  criadoEm      DateTime @default(now()) @map("criado_em")
+  atualizadoEm  DateTime @updatedAt @map("atualizado_em")
+
+  @@index([identificador])
+  @@map("verificacoes")
+}
+
+enum Papel {
+  mestre
+  jogador
+
+  @@map("papel")
+}
+
+enum CorDaCampanha {
+  vida
+  magia
+  cura
+  ouro
+
+  @@map("cor_da_campanha")
+}
+
+model Campanha {
+  id            String        @id @default(uuid(7))
+  nome          String
+  icone         String
+  cor           CorDaCampanha
+  proximaSessao DateTime?     @map("proxima_sessao")
+  /// Arquivada some da lista, mas os dados ficam.
+  arquivadaEm   DateTime?     @map("arquivada_em")
+  criadoEm      DateTime      @default(now()) @map("criado_em")
+  atualizadoEm  DateTime      @updatedAt @map("atualizado_em")
+
+  participacoes Participacao[]
+  convites      Convite[]
+
+  @@map("campanhas")
+}
+
+model Participacao {
+  campanhaId String   @map("campanha_id")
+  usuarioId  String   @map("usuario_id")
+  papel      Papel
+  entrouEm   DateTime @default(now()) @map("entrou_em")
+
+  campanha Campanha @relation(fields: [campanhaId], references: [id], onDelete: Cascade)
+  usuario  Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([campanhaId, usuarioId])
+  @@index([usuarioId])
+  @@map("participacoes")
+}
+
+model Convite {
+  codigo     String   @id
+  campanhaId String   @map("campanha_id")
+  papel      Papel    @default(jogador)
+  criadoPor  String   @map("criado_por")
+  expiraEm   DateTime @map("expira_em")
+  criadoEm   DateTime @default(now()) @map("criado_em")
+
+  campanha Campanha @relation(fields: [campanhaId], references: [id], onDelete: Cascade)
+  autor    Usuario  @relation(fields: [criadoPor], references: [id], onDelete: Cascade)
+
+  @@index([campanhaId])
+  @@map("convites")
+}

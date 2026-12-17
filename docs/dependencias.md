@@ -31,7 +31,8 @@ Os estados possíveis são: **Adotar** (entra no MVP), **Avaliar** (precisa de p
 | Colyseus | colyseus/colyseus | Salas autoritativas em tempo real | MIT | 0.18.12 / 12/12/2026 | Adotar | Versão 0.x; fixar a versão | Aviso MIT |
 | NestJS | nestjs/nest | API | MIT | 12.6.3 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
 | Fastify | fastify/fastify | Servidor HTTP | MIT | 5.12.9 / 14/12/2026 | Adotar | Baixo | Aviso MIT |
-| Prisma ORM | prisma/orm | Acesso ao banco e migrações | Apache-2.0 | 7.10.1 (8.0 em RC) | Adotar 7.x | Não usar a RC | Aviso Apache |
+| Prisma ORM | prisma/orm | Acesso ao banco e migrações | Apache-2.0 | 7.10.1 (8.0 em RC) | Adotado no @vtt/db (prisma, @prisma/client, @prisma/adapter-pg) | Não usar a RC | Aviso Apache |
+| node-postgres (pg) | brianc/node-postgres | Driver do PostgreSQL usado pelo adaptador do Prisma e pelas migrações de descida | MIT | 8.23.1 / 16/12/2026 | Adotado no @vtt/db | Baixo | Aviso MIT |
 | Better Auth | better-auth/better-auth | Autenticação | MIT | 1.7.30 / 14/12/2026 | Adotar | Biblioteca jovem | Aviso MIT |
 | Zod | colinhacks/zod | Validação | MIT | 4.6.7 / 14/12/2026 | Adotado (contratos no protocol e formulários do cliente) | Baixo | Aviso MIT |
 | Yjs | yjs/yjs | Edição colaborativa | MIT | 13.6.33 / 14/12/2026 | Depois (Etapa 11) | Baixo | Aviso MIT |
@@ -105,6 +106,10 @@ O `pnpm licenses list` só lista as licenças e não falha sozinho. Por isso o p
 - **Produto** (`dependencies`): só licenças permissivas da lista, mais a SIL OFL 1.1 das fontes (permite embutir as fontes em qualquer software, desde que a licença as acompanhe). GPL, AGPL, LGPL, licenças desconhecidas ou ausentes fazem o CI falhar.
 - **Desenvolvimento** (`devDependencies`): a mesma lista, mais MPL-2.0 e CC-BY-3.0.
 - **Exceções:** só com o nome do pacote, o motivo e uma linha neste inventário.
+
+| Pacote | Licença | Chega por | Análise | Data |
+| --- | --- | --- | --- | --- |
+| elkjs 0.11.1 | EPL-2.0 | `prisma` → `@prisma/studio-core` (o `@prisma/client` declara o `prisma` como dependência par, por isso aparece também no produto) | Usado só para desenhar o diagrama do Prisma Studio, uma ferramenta local de desenvolvimento. O app, a API e o servidor de jogo nunca carregam o pacote, e ele não é modificado nem empacotado. A EPL-2.0 é copyleft fraco por arquivo e só pede o código-fonte de arquivos EPL modificados e distribuídos, o que não acontece aqui | 16/12/2026 |
 
 ## Dados de regras
 
