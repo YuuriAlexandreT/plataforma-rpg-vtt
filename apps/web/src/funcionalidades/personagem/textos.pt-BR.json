@@ -123,7 +123,12 @@
       "robustezAna_one": "Robustez anã (1 nível)",
       "robustezAna_other": "Robustez anã × {{count}} níveis",
       "proficienciaPorNivel": "Nível {{nivel}}",
-      "deslocamentoDaRaca": "{{raca}}"
+      "deslocamentoDaRaca": "{{raca}}",
+      "deslocamentoDaLinhagem": "Elfo da floresta",
+      "proficienciaDaRaca": "Proficiência ({{raca}})",
+      "especializacao": "Especialização",
+      "ordemTaumaturgo": "Ordem Divina: Taumaturgo",
+      "estiloDefesa": "Estilo de luta Defesa"
     },
     "rotulos": {
       "destaque": "{{valor}} {{rotulo}}",
