@@ -1,0 +1,63 @@
+[
+ {
+  "id": "life-domain",
+  "idDoSrd": "life-domain",
+  "nome": "Domínio da Vida",
+  "classe": "clerigo",
+  "resumo": "Alivie as Dores do Mundo",
+  "descricao": "O Domínio da Vida se concentra na energia positiva que ajuda a sustentar toda a vida no multiverso. Os Clérigos que acessam este domínio são mestres da cura, usando essa força vital para curar muitos males.\n  A própria existência depende da energia positiva associada a este domínio, então um Clérigo de quase qualquer tradição religiosa pode escolhê-lo. Este domínio é particularmente associado a divindades da agricultura, deuses da cura ou da resistência e deuses do lar e da comunidade. Ordens religiosas de cura também buscam a magia deste domínio.",
+  "caracteristicas": [
+   "life-disciple-of-life",
+   "life-domain-spells",
+   "life-preserve-life",
+   "life-blessed-healer",
+   "life-supreme-healing"
+  ]
+ },
+ {
+  "id": "champion",
+  "idDoSrd": "champion",
+  "nome": "Campeão",
+  "classe": "guerreiro",
+  "resumo": "Busque a Excelência Física em Combate",
+  "descricao": "Um Campeão se concentra no desenvolvimento da proeza marcial em uma busca implacável pela vitória. Os Campeões combinam treinamento rigoroso com excelência física para desferir golpes devastadores, resistir ao perigo e conquistar a glória. Seja em competições atléticas ou em batalhas sangrentas, os Campeões lutam pela coroa do vencedor.",
+  "caracteristicas": [
+   "champion-improved-critical",
+   "champion-remarkable-athlete",
+   "champion-additional-fighting-style",
+   "champion-heroic-warrior",
+   "champion-superior-critical",
+   "champion-survivor"
+  ]
+ },
+ {
+  "id": "thief",
+  "idDoSrd": "thief",
+  "nome": "Ladrão",
+  "classe": "ladino",
+  "resumo": "Cace Tesouros como um Aventureiro Clássico",
+  "descricao": "Uma mistura de assaltante, caçador de tesouros e explorador, você é a personificação do aventureiro. Além de melhorar sua agilidade e furtividade, você adquire habilidades úteis para explorar ruínas e obter o máximo proveito dos itens mágicos que encontrar nelas.",
+  "caracteristicas": [
+   "thief-fast-hands",
+   "thief-second-story-work",
+   "thief-supreme-sneak",
+   "thief-use-magic-device",
+   "thief-thiefs-reflexes"
+  ]
+ },
+ {
+  "id": "evoker",
+  "idDoSrd": "evoker",
+  "nome": "Evocador",
+  "classe": "mago",
+  "resumo": "Crie Efeitos Elementais Explosivos",
+  "descricao": "Seus estudos se concentram na magia que cria poderosos efeitos elementais, como frio intenso, chamas escaldantes, trovão retumbante, relâmpagos crepitantes e ácido corrosivo. Alguns Evocadores encontram emprego em forças militares, servindo como artilharia para bombardear exércitos à distância. Outros usam seu poder para proteger os demais, enquanto há os que buscam o próprio ganho.",
+  "caracteristicas": [
+   "evoker-evocation-savant",
+   "evoker-potent-cantrip",
+   "evoker-sculpt-spells",
+   "evoker-empowered-evocation",
+   "evoker-overchannel"
+  ]
+ }
+]

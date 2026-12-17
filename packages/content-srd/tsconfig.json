@@ -4,5 +4,5 @@
     "noEmit": true,
     "customConditions": ["fonte"]
   },
-  "include": ["src", "vitest.config.ts"]
+  "include": ["src", "ferramentas", "vitest.config.ts"]
 }
