@@ -1,0 +1,629 @@
+[
+ {
+  "id": "clerigo",
+  "idDoSrd": "cleric",
+  "nome": "Clérigo",
+  "dadoDeVida": 8,
+  "atributoPrincipal": [
+   "sabedoria"
+  ],
+  "salvaguardas": [
+   "sabedoria",
+   "carisma"
+  ],
+  "proficiencias": [
+   "Armadura Leve",
+   "Armaduras Médias",
+   "Escudos",
+   "Armas Simples"
+  ],
+  "pericias": {
+   "escolha": 2,
+   "opcoes": [
+    "História",
+    "Intuição",
+    "Medicina",
+    "Persuasão",
+    "Religião"
+   ]
+  },
+  "conjuracao": "sabedoria",
+  "subclasses": [
+   "life-domain"
+  ],
+  "niveis": [
+   {
+    "nivel": 1,
+    "caracteristicas": [
+     "cleric-divine-order",
+     "cleric-spellcasting"
+    ]
+   },
+   {
+    "nivel": 2,
+    "caracteristicas": [
+     "cleric-channel-divinity"
+    ]
+   },
+   {
+    "nivel": 3,
+    "caracteristicas": [
+     "cleric-subclass"
+    ]
+   },
+   {
+    "nivel": 4,
+    "caracteristicas": [
+     "cleric-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 5,
+    "caracteristicas": [
+     "cleric-sear-undead"
+    ]
+   },
+   {
+    "nivel": 6,
+    "caracteristicas": [
+     "cleric-subclass"
+    ]
+   },
+   {
+    "nivel": 7,
+    "caracteristicas": [
+     "cleric-blessed-strikes"
+    ]
+   },
+   {
+    "nivel": 8,
+    "caracteristicas": [
+     "cleric-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 9,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 10,
+    "caracteristicas": [
+     "cleric-divine-intervention"
+    ]
+   },
+   {
+    "nivel": 11,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 12,
+    "caracteristicas": [
+     "cleric-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 13,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 14,
+    "caracteristicas": [
+     "cleric-improved-blessed-strikes"
+    ]
+   },
+   {
+    "nivel": 15,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 16,
+    "caracteristicas": [
+     "cleric-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 17,
+    "caracteristicas": [
+     "cleric-subclass"
+    ]
+   },
+   {
+    "nivel": 18,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 19,
+    "caracteristicas": [
+     "cleric-epic-boon"
+    ]
+   },
+   {
+    "nivel": 20,
+    "caracteristicas": [
+     "cleric-greater-divine-intervention"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "guerreiro",
+  "idDoSrd": "fighter",
+  "nome": "Guerreiro",
+  "dadoDeVida": 10,
+  "atributoPrincipal": [
+   "forca",
+   "destreza"
+  ],
+  "salvaguardas": [
+   "forca",
+   "constituicao"
+  ],
+  "proficiencias": [
+   "Todas as armaduras",
+   "Escudos",
+   "Armas Simples",
+   "Armas Marciais"
+  ],
+  "pericias": {
+   "escolha": 2,
+   "opcoes": [
+    "Acrobacia",
+    "Adestrar Animais",
+    "Atletismo",
+    "História",
+    "Intuição",
+    "Intimidação",
+    "Persuasão",
+    "Percepção",
+    "Sobrevivência"
+   ]
+  },
+  "conjuracao": null,
+  "subclasses": [
+   "champion"
+  ],
+  "niveis": [
+   {
+    "nivel": 1,
+    "caracteristicas": [
+     "fighter-fighting-style",
+     "fighter-second-wind",
+     "fighter-weapon-mastery"
+    ]
+   },
+   {
+    "nivel": 2,
+    "caracteristicas": [
+     "fighter-action-surge",
+     "fighter-tactical-mind"
+    ]
+   },
+   {
+    "nivel": 3,
+    "caracteristicas": [
+     "fighter-subclass"
+    ]
+   },
+   {
+    "nivel": 4,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 5,
+    "caracteristicas": [
+     "fighter-extra-attack",
+     "fighter-tactical-shift"
+    ]
+   },
+   {
+    "nivel": 6,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 7,
+    "caracteristicas": [
+     "fighter-subclass"
+    ]
+   },
+   {
+    "nivel": 8,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 9,
+    "caracteristicas": [
+     "fighter-indomitable",
+     "fighter-tactical-master"
+    ]
+   },
+   {
+    "nivel": 10,
+    "caracteristicas": [
+     "fighter-subclass"
+    ]
+   },
+   {
+    "nivel": 11,
+    "caracteristicas": [
+     "fighter-two-extra-attacks"
+    ]
+   },
+   {
+    "nivel": 12,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 13,
+    "caracteristicas": [
+     "fighter-indomitable",
+     "fighter-studied-attacks"
+    ]
+   },
+   {
+    "nivel": 14,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 15,
+    "caracteristicas": [
+     "fighter-subclass"
+    ]
+   },
+   {
+    "nivel": 16,
+    "caracteristicas": [
+     "fighter-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 17,
+    "caracteristicas": [
+     "fighter-action-surge",
+     "fighter-indomitable"
+    ]
+   },
+   {
+    "nivel": 18,
+    "caracteristicas": [
+     "fighter-subclass"
+    ]
+   },
+   {
+    "nivel": 19,
+    "caracteristicas": [
+     "fighter-epic-boon"
+    ]
+   },
+   {
+    "nivel": 20,
+    "caracteristicas": [
+     "fighter-three-extra-attacks"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ladino",
+  "idDoSrd": "rogue",
+  "nome": "Ladino",
+  "dadoDeVida": 8,
+  "atributoPrincipal": [
+   "destreza"
+  ],
+  "salvaguardas": [
+   "destreza",
+   "inteligencia"
+  ],
+  "proficiencias": [
+   "Armadura Leve",
+   "Armas Simples",
+   "Rapieiras",
+   "Cimitarras",
+   "Espadas Curtas",
+   "Chicotes",
+   "Bestas de mão",
+   "Ferramenta: Ferramentas de Ladrão"
+  ],
+  "pericias": {
+   "escolha": 4,
+   "opcoes": [
+    "Acrobacia",
+    "Atletismo",
+    "Enganação",
+    "Intuição",
+    "Intimidação",
+    "Investigação",
+    "Percepção",
+    "Persuasão",
+    "Prestidigitação",
+    "Furtividade"
+   ]
+  },
+  "conjuracao": null,
+  "subclasses": [
+   "thief"
+  ],
+  "niveis": [
+   {
+    "nivel": 1,
+    "caracteristicas": [
+     "rogue-expertise",
+     "rogue-sneak-attack",
+     "rogue-thieves-cant",
+     "rogue-weapon-mastery"
+    ]
+   },
+   {
+    "nivel": 2,
+    "caracteristicas": [
+     "rogue-cunning-action"
+    ]
+   },
+   {
+    "nivel": 3,
+    "caracteristicas": [
+     "rogue-subclass",
+     "rogue-steady-aim"
+    ]
+   },
+   {
+    "nivel": 4,
+    "caracteristicas": [
+     "rogue-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 5,
+    "caracteristicas": [
+     "rogue-cunning-strike",
+     "rogue-uncanny-dodge"
+    ]
+   },
+   {
+    "nivel": 6,
+    "caracteristicas": [
+     "rogue-expertise"
+    ]
+   },
+   {
+    "nivel": 7,
+    "caracteristicas": [
+     "rogue-evasion",
+     "rogue-reliable-talent"
+    ]
+   },
+   {
+    "nivel": 8,
+    "caracteristicas": [
+     "rogue-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 9,
+    "caracteristicas": [
+     "rogue-subclass"
+    ]
+   },
+   {
+    "nivel": 10,
+    "caracteristicas": [
+     "rogue-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 11,
+    "caracteristicas": [
+     "rogue-improved-cunning-strike"
+    ]
+   },
+   {
+    "nivel": 12,
+    "caracteristicas": [
+     "rogue-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 13,
+    "caracteristicas": [
+     "rogue-subclass"
+    ]
+   },
+   {
+    "nivel": 14,
+    "caracteristicas": [
+     "rogue-devious-strikes"
+    ]
+   },
+   {
+    "nivel": 15,
+    "caracteristicas": [
+     "rogue-slippery-mind"
+    ]
+   },
+   {
+    "nivel": 16,
+    "caracteristicas": [
+     "rogue-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 17,
+    "caracteristicas": [
+     "rogue-subclass"
+    ]
+   },
+   {
+    "nivel": 18,
+    "caracteristicas": [
+     "rogue-elusive"
+    ]
+   },
+   {
+    "nivel": 19,
+    "caracteristicas": [
+     "rogue-epic-boon"
+    ]
+   },
+   {
+    "nivel": 20,
+    "caracteristicas": [
+     "rogue-stroke-of-luck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mago",
+  "idDoSrd": "wizard",
+  "nome": "Mago",
+  "dadoDeVida": 6,
+  "atributoPrincipal": [
+   "inteligencia"
+  ],
+  "salvaguardas": [
+   "inteligencia",
+   "sabedoria"
+  ],
+  "proficiencias": [
+   "Armas Simples"
+  ],
+  "pericias": {
+   "escolha": 2,
+   "opcoes": [
+    "Arcanismo",
+    "História",
+    "Intuição",
+    "Investigação",
+    "Medicina",
+    "Natureza",
+    "Religião"
+   ]
+  },
+  "conjuracao": "inteligencia",
+  "subclasses": [
+   "evoker"
+  ],
+  "niveis": [
+   {
+    "nivel": 1,
+    "caracteristicas": [
+     "wizard-arcane-recovery",
+     "wizard-ritual-adept",
+     "wizard-spellcasting"
+    ]
+   },
+   {
+    "nivel": 2,
+    "caracteristicas": [
+     "wizard-scholar"
+    ]
+   },
+   {
+    "nivel": 3,
+    "caracteristicas": [
+     "wizard-subclass"
+    ]
+   },
+   {
+    "nivel": 4,
+    "caracteristicas": [
+     "wizard-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 5,
+    "caracteristicas": [
+     "wizard-memorize-spell"
+    ]
+   },
+   {
+    "nivel": 6,
+    "caracteristicas": [
+     "wizard-subclass"
+    ]
+   },
+   {
+    "nivel": 7,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 8,
+    "caracteristicas": [
+     "wizard-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 9,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 10,
+    "caracteristicas": [
+     "wizard-subclass"
+    ]
+   },
+   {
+    "nivel": 11,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 12,
+    "caracteristicas": [
+     "wizard-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 13,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 14,
+    "caracteristicas": [
+     "wizard-subclass"
+    ]
+   },
+   {
+    "nivel": 15,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 16,
+    "caracteristicas": [
+     "wizard-ability-score-improvement"
+    ]
+   },
+   {
+    "nivel": 17,
+    "caracteristicas": []
+   },
+   {
+    "nivel": 18,
+    "caracteristicas": [
+     "wizard-spell-mastery"
+    ]
+   },
+   {
+    "nivel": 19,
+    "caracteristicas": [
+     "wizard-epic-boon"
+    ]
+   },
+   {
+    "nivel": 20,
+    "caracteristicas": [
+     "wizard-signature-spells"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,677 @@
+[
+ {
+  "id": "cleric-spellcasting",
+  "idDoSrd": "cleric-spellcasting",
+  "nome": "Conjuração",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você aprendeu a conjurar magias através de orações e meditação. Veja \"Magias\" para as regras de conjuração. As informações abaixo detalham como você usa essas regras com as magias de Clérigo, que aparecem na lista de magias de Clérigo mais adiante na descrição da classe.\n  Truques. Você conhece três truques à sua escolha da lista de magias de Clérigo. Orientação, Chama Sagrada e Taumaturgia são recomendados.\n  Sempre que ganhar um nível de Clérigo, você pode substituir um dos seus truques por outro truque à sua escolha da lista de magias de Clérigo.\n  Quando atingir os níveis 4 e 10 de Clérigo, você aprende outro truque à sua escolha da lista de magias de Clérigo, como mostrado na coluna Truques da tabela Características de Clérigo.\n  Espaços de Magia. A tabela Características de Clérigo mostra quantos espaços de magia você tem para conjurar suas magias de nível 1 ou superior. Você recupera todos os espaços gastos quando terminar um Descanso Longo.\n  Magias Preparadas de Nível 1+. Você prepara a lista de magias de nível 1 ou superior que estão disponíveis para conjurar com esta característica. Para começar, escolha quatro magias de nível 1 da lista de magias de Clérigo. Bênção, Curar Ferimentos, Raio Guiador e Escudo da Fé são recomendadas.\n  O número de magias na sua lista aumenta conforme você ganha níveis de Clérigo, como mostrado na coluna Magias Preparadas da tabela Características de Clérigo. Sempre que esse número aumentar, escolha magias adicionais da lista de magias de Clérigo até que o número de magias na sua lista corresponda ao número na tabela. As magias escolhidas devem ser de um nível para o qual você tenha espaços de magia. Por exemplo, se você for um Clérigo de nível 3, sua lista de magias preparadas pode incluir seis magias de níveis 1 e 2 em qualquer combinação.\n  Se outra característica de Clérigo lhe conceder magias que você sempre tem preparadas, essas magias não contam no número de magias que você pode preparar com esta característica, mas essas magias, de resto, contam como magias de Clérigo para você.\n  Mudando Suas Magias Preparadas. Sempre que terminar um Descanso Longo, você pode mudar sua lista de magias preparadas, substituindo qualquer uma delas por outras magias de Clérigo para as quais tenha espaços de magia.\n  Habilidade de Conjuração. Sabedoria é a sua habilidade de conjuração para suas magias de Clérigo.\n  Foco de Conjuração. Você pode usar um Símbolo Sagrado como Foco de Conjuração para suas magias de Clérigo."
+ },
+ {
+  "id": "cleric-divine-order",
+  "idDoSrd": "cleric-divine-order",
+  "nome": "Ordem Divina",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você se dedicou a um dos seguintes papéis sagrados, à sua escolha.\n  Protetor. Treinado para a batalha, você ganha proficiência com armas Marciais e treinamento com armaduras Pesadas.\n  Taumaturgo. Você conhece um truque extra da lista de magias de Clérigo. Além disso, sua conexão mística com o divino concede a você um bônus em seus testes de Inteligência (Arcanismo ou Religião). O bônus é igual ao seu modificador de Sabedoria (mínimo de +1)."
+ },
+ {
+  "id": "cleric-channel-divinity",
+  "idDoSrd": "cleric-channel-divinity",
+  "nome": "Canalizar Divindade",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 2,
+  "descricao": "Você pode canalizar energia divina diretamente dos Planos Exteriores para alimentar efeitos mágicos. Você começa com dois desses efeitos: Centelha Divina e Expulsar Mortos-vivos, cada um descrito abaixo. Cada vez que usar Canalizar Divindade desta classe, escolha qual efeito de Canalizar Divindade desta classe criar. Você ganha opções de efeitos adicionais em níveis mais altos de Clérigo.\nVocê pode usar Canalizar Divindade desta classe duas vezes. Você recupera um dos usos gastos quando terminar um Descanso Curto e recupera todos os usos gastos quando terminar um Descanso Longo. Você ganha usos adicionais quando atingir determinados níveis de Clérigo, como mostrado na coluna Canalizar Divindade da tabela Características de Clérigo.\n  Se um efeito de Canalizar Divindade exigir um teste de resistência, a CD é igual à CD de resistência de magia da característica Conjuração desta classe.\n  Centelha Divina. Com uma ação Magia, você aponta seu Símbolo Sagrado para outra criatura que possa ver a até 9 metros de você e concentra energia divina nela.\nRole 1d8 e adicione seu modificador de Sabedoria. Você restaura Pontos de Vida da criatura iguais a esse total ou força a criatura a fazer um teste de resistência de Constituição. Em uma falha no teste, a criatura sofre dano necrótico ou radiante (à sua escolha) igual a esse total. Em um sucesso, a criatura sofre metade do dano (arredondado para baixo).\n  Você rola um d8 adicional quando atingir os níveis 7 (2d8), 13 (3d8) e 18 (4d8) de Clérigo.\n  Expulsar Mortos-vivos. Com uma ação Magia, você apresenta seu Símbolo Sagrado e repreende criaturas Mortas-vivas. Cada Morto-vivo à sua escolha a até 9 metros de você deve fazer um teste de resistência de Sabedoria. Se a criatura falhar no teste, ela fica com as condições Amedrontado e Incapacitado por 1 minuto. Durante esse tempo, ela tenta\nse afastar o máximo que puder de você em seus turnos. Este efeito termina antes na criatura se ela sofrer qualquer dano, se você tiver a condição Incapacitado ou se você morrer."
+ },
+ {
+  "id": "cleric-subclass",
+  "idDoSrd": "cleric-subclass",
+  "nome": "Subclasse de Clérigo",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 3,
+  "descricao": "Você ganha uma subclasse de Clérigo à sua escolha. A subclasse Domínio da Vida é detalhada após a descrição desta classe. Uma subclasse é uma especialização que concede a você características em determinados níveis de Clérigo. Pelo resto da sua carreira, você ganha cada uma das características da sua subclasse que sejam do seu nível de Clérigo ou inferior."
+ },
+ {
+  "id": "cleric-ability-score-improvement",
+  "idDoSrd": "cleric-ability-score-improvement",
+  "nome": "Incremento no Valor de Habilidade",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 4,
+  "descricao": "Você ganha o talento Incremento no Valor de Habilidade (veja \"Talentos\") ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16 de Clérigo."
+ },
+ {
+  "id": "cleric-sear-undead",
+  "idDoSrd": "cleric-sear-undead",
+  "nome": "Calcinar Mortos-vivos",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Sempre que usar Expulsar Mortos-vivos, você pode rolar uma quantidade de d8 igual ao seu modificador de Sabedoria (mínimo de 1d8) e somar os resultados. Cada Morto-vivo que falhar no teste de resistência contra esse uso de Expulsar Mortos-vivos sofre dano radiante igual ao total da jogada. Esse dano não encerra o efeito de expulsão."
+ },
+ {
+  "id": "cleric-blessed-strikes",
+  "idDoSrd": "cleric-blessed-strikes",
+  "nome": "Golpes Abençoados",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 7,
+  "descricao": "O poder divino o imbui em batalha. Você ganha uma das seguintes opções à sua escolha (se você receber qualquer uma das opções de uma subclasse de Clérigo de um livro mais antigo, use apenas a opção que escolher para esta característica).\n  Golpe Divino. Uma vez em cada um dos seus turnos, quando atingir uma criatura com uma jogada de ataque usando uma arma, você pode fazer com que o alvo sofra 1d8 de dano necrótico ou radiante extra (à sua escolha).\n  Conjuração Potente. Adicione seu modificador de Sabedoria ao dano que causar com qualquer truque de Clérigo."
+ },
+ {
+  "id": "cleric-divine-intervention",
+  "idDoSrd": "cleric-divine-intervention",
+  "nome": "Intervenção Divina",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 10,
+  "descricao": "Você pode invocar sua divindade ou panteão para intervir em seu favor. Com uma ação Magia, escolha qualquer magia de Clérigo de nível 5 ou inferior que não exija uma\nReação para ser conjurada. Como parte da mesma ação, você conjura essa magia sem gastar um espaço de magia nem precisar de componentes Materiais. Você não pode usar esta característica novamente até terminar um Descanso Longo."
+ },
+ {
+  "id": "cleric-improved-blessed-strikes",
+  "idDoSrd": "cleric-improved-blessed-strikes",
+  "nome": "Golpes Abençoados Aprimorados",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 14,
+  "descricao": "A opção que você escolheu para Golpes Abençoados fica mais poderosa.\n  Golpe Divino. O dano extra do seu Golpe Divino aumenta para 2d8.\n  Conjuração Potente. Quando conjurar um truque de Clérigo e causar dano a uma criatura com ele, você pode conceder vitalidade a si mesmo ou a outra criatura a até 18 metros de você, concedendo uma quantidade de Pontos de Vida Temporários igual ao dobro do seu modificador de Sabedoria."
+ },
+ {
+  "id": "cleric-epic-boon",
+  "idDoSrd": "cleric-epic-boon",
+  "nome": "Dádiva Épica",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 19,
+  "descricao": "Você ganha um talento de Dádiva Épica (veja \"Talentos\") ou outro talento à sua escolha para o qual se qualifique. A Dádiva do Destino é recomendada."
+ },
+ {
+  "id": "cleric-greater-divine-intervention",
+  "idDoSrd": "cleric-greater-divine-intervention",
+  "nome": "Intervenção Divina Maior",
+  "classe": "clerigo",
+  "subclasse": null,
+  "nivel": 20,
+  "descricao": "Você pode invocar uma intervenção divina ainda mais poderosa. Quando usar sua característica Intervenção Divina, você pode escolher Desejo ao selecionar uma magia.\nSe fizer isso, não poderá usar Intervenção Divina novamente até terminar 2d4 Descansos Longos."
+ },
+ {
+  "id": "life-disciple-of-life",
+  "idDoSrd": "life-disciple-of-life",
+  "nome": "Discípulo da Vida",
+  "classe": "clerigo",
+  "subclasse": "life-domain",
+  "nivel": 3,
+  "descricao": "Quando uma magia que você conjurar com um espaço de magia restaurar Pontos de Vida de uma criatura, essa criatura recupera Pontos de Vida adicionais no turno em que você conjurar a magia. Os Pontos de Vida adicionais são iguais a 2 mais o nível do espaço de magia."
+ },
+ {
+  "id": "life-domain-spells",
+  "idDoSrd": "life-domain-spells",
+  "nome": "Magias do Domínio da Vida",
+  "classe": "clerigo",
+  "subclasse": "life-domain",
+  "nivel": 3,
+  "descricao": "Sua conexão com este domínio divino garante que você sempre tenha certas magias prontas. Quando atingir um nível de Clérigo especificado na tabela Magias do Domínio da Vida, você passa a ter sempre preparadas as magias listadas.\nMagias do Domínio da Vida\nNível de Clérigo | Magias Preparadas\n3 | Ajuda, Bênção, Curar Ferimentos, Restauração Menor\n5 | Palavra Curativa em Massa, Revivificar\n7 | Aura de Vida, Proteção contra a Morte\n9 | Restauração Maior, Curar Ferimentos em Massa"
+ },
+ {
+  "id": "life-preserve-life",
+  "idDoSrd": "life-preserve-life",
+  "nome": "Preservar a Vida",
+  "classe": "clerigo",
+  "subclasse": "life-domain",
+  "nivel": 3,
+  "descricao": "Com uma ação Magia, você apresenta seu Símbolo Sagrado e gasta um uso de Canalizar Divindade para evocar energia curativa capaz de restaurar uma quantidade de Pontos de Vida igual a cinco vezes o seu nível de Clérigo. Escolha criaturas Ensanguentadas a até 9 metros de você (o que pode incluir você) e divida esses Pontos de Vida entre elas. Esta característica não pode restaurar uma criatura a mais da metade do seu máximo de Pontos de Vida."
+ },
+ {
+  "id": "life-blessed-healer",
+  "idDoSrd": "life-blessed-healer",
+  "nome": "Curandeiro Abençoado",
+  "classe": "clerigo",
+  "subclasse": "life-domain",
+  "nivel": 6,
+  "descricao": "As magias de cura que você conjura em outros também curam você. Imediatamente após conjurar com um espaço de magia uma magia que restaure Pontos de Vida de uma ou mais criaturas além de você, você recupera Pontos de Vida iguais a 2 mais o nível do espaço de magia."
+ },
+ {
+  "id": "life-supreme-healing",
+  "idDoSrd": "life-supreme-healing",
+  "nome": "Cura Suprema",
+  "classe": "clerigo",
+  "subclasse": "life-domain",
+  "nivel": 17,
+  "descricao": "Quando normalmente rolaria um ou mais dados para restaurar Pontos de Vida de uma criatura com uma magia ou Canalizar Divindade, não role esses dados para a cura; em vez disso, use o maior número possível de cada dado. Por exemplo, em vez de restaurar 2d6 Pontos de Vida de uma criatura com uma magia, você restaura 12."
+ },
+ {
+  "id": "fighter-fighting-style",
+  "idDoSrd": "fighter-fighting-style",
+  "nome": "Estilo de Luta",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você aprimorou suas proezas marciais e ganha um talento de Estilo de Luta à sua escolha (veja \"Talentos\"). Defesa é recomendado.\n  Sempre que ganhar um nível de Guerreiro, você pode substituir o talento escolhido por outro talento de Estilo de Luta."
+ },
+ {
+  "id": "fighter-second-wind",
+  "idDoSrd": "fighter-second-wind",
+  "nome": "Retomar o Fôlego",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você tem uma reserva limitada de vigor físico e mental à qual pode recorrer. Com uma Ação Bônus, você pode usá-la para recuperar Pontos de Vida iguais a 1d10 mais o seu nível de Guerreiro.\n  Você pode usar esta característica duas vezes. Você recupera um uso gasto quando terminar um Descanso Curto e recupera todos os usos gastos quando terminar um Descanso Longo.\n  Quando atingir determinados níveis de Guerreiro, você ganha mais usos desta característica, como mostrado na coluna Retomar o Fôlego da tabela Características de Guerreiro."
+ },
+ {
+  "id": "fighter-weapon-mastery",
+  "idDoSrd": "fighter-weapon-mastery",
+  "nome": "Maestria em Arma",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Seu treinamento com armas permite que você use as propriedades de maestria de três tipos de armas Simples ou Marciais à sua escolha. Sempre que terminar\num Descanso Longo, você pode praticar exercícios com armas e trocar uma dessas escolhas.\n  Quando atingir determinados níveis de Guerreiro, você ganha a habilidade de usar as propriedades de maestria de mais tipos de armas, como mostrado na coluna Maestria em Arma da tabela Características de Guerreiro."
+ },
+ {
+  "id": "fighter-action-surge",
+  "idDoSrd": "fighter-action-surge",
+  "nome": "Surto de Ação",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 2,
+  "descricao": "Você pode se esforçar além dos seus limites normais por um momento. No seu turno, você pode realizar uma ação adicional, exceto a ação Magia.\n  Após usar esta característica, você não pode fazer isso novamente até terminar um Descanso Curto ou Longo. A partir do nível 17, você pode usá-la duas vezes antes de um descanso, mas apenas uma vez por turno."
+ },
+ {
+  "id": "fighter-tactical-mind",
+  "idDoSrd": "fighter-tactical-mind",
+  "nome": "Mente Tática",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 2,
+  "descricao": "Você tem uma mente voltada para táticas dentro e fora do campo de batalha. Quando falhar em um teste de habilidade, você pode gastar um uso de Retomar o Fôlego para se impulsionar rumo ao sucesso. Em vez de recuperar Pontos de Vida, você rola 1d10 e adiciona o número obtido ao teste de habilidade, potencialmente transformando-o em um sucesso. Se o teste ainda falhar, esse uso de Retomar o Fôlego não é gasto."
+ },
+ {
+  "id": "fighter-subclass",
+  "idDoSrd": "fighter-subclass",
+  "nome": "Subclasse de Guerreiro",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 3,
+  "descricao": "Você ganha uma subclasse de Guerreiro à sua escolha. A subclasse Campeão é detalhada após a descrição desta classe. Uma subclasse é uma especialização que concede a você características em determinados níveis de Guerreiro. Pelo resto da sua carreira, você ganha cada uma das características da sua subclasse que sejam do seu nível de Guerreiro ou inferior."
+ },
+ {
+  "id": "fighter-ability-score-improvement",
+  "idDoSrd": "fighter-ability-score-improvement",
+  "nome": "Incremento no Valor de Habilidade",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 4,
+  "descricao": "Você ganha o talento Incremento no Valor de Habilidade (veja \"Talentos\") ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 6, 8, 12, 14 e 16 de Guerreiro."
+ },
+ {
+  "id": "fighter-extra-attack",
+  "idDoSrd": "fighter-extra-attack",
+  "nome": "Ataque Extra",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Ataque no seu turno."
+ },
+ {
+  "id": "fighter-tactical-shift",
+  "idDoSrd": "fighter-tactical-shift",
+  "nome": "Deslocamento Tático",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Sempre que ativar Retomar o Fôlego com uma Ação Bônus, você pode se mover até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
+ },
+ {
+  "id": "fighter-indomitable",
+  "idDoSrd": "fighter-indomitable",
+  "nome": "Indomável",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 9,
+  "descricao": "Se falhar em um teste de resistência, você pode rolá-lo novamente com um bônus igual ao seu nível de Guerreiro. Você deve usar o novo resultado e não pode usar esta característica novamente até terminar um Descanso Longo.\n  Você pode usar esta característica duas vezes antes de um Descanso Longo a partir do nível 13 e três vezes antes de um Descanso Longo a partir do nível 17."
+ },
+ {
+  "id": "fighter-tactical-master",
+  "idDoSrd": "fighter-tactical-master",
+  "nome": "Mestre Tático",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 9,
+  "descricao": "Quando atacar com uma arma cuja propriedade de maestria você possa usar, você pode substituir essa propriedade pela propriedade Empurrar, Drenar ou Lentidão para esse ataque."
+ },
+ {
+  "id": "fighter-two-extra-attacks",
+  "idDoSrd": "fighter-two-extra-attacks",
+  "nome": "Dois Ataques Extras",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 11,
+  "descricao": "Você pode atacar três vezes, em vez de uma, sempre que realizar a ação Ataque no seu turno."
+ },
+ {
+  "id": "fighter-studied-attacks",
+  "idDoSrd": "fighter-studied-attacks",
+  "nome": "Ataques Estudados",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 13,
+  "descricao": "Você estuda seus oponentes e aprende com cada ataque que faz. Se fizer uma jogada de ataque contra uma criatura e errar, você tem Vantagem na sua próxima jogada de ataque contra essa criatura antes do final do seu próximo turno."
+ },
+ {
+  "id": "fighter-epic-boon",
+  "idDoSrd": "fighter-epic-boon",
+  "nome": "Dádiva Épica",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 19,
+  "descricao": "Você ganha um talento de Dádiva Épica (veja \"Talentos\") ou outro talento à sua escolha para o qual se qualifique. A Dádiva da Proeza em Combate é recomendada."
+ },
+ {
+  "id": "fighter-three-extra-attacks",
+  "idDoSrd": "fighter-three-extra-attacks",
+  "nome": "Três Ataques Extras",
+  "classe": "guerreiro",
+  "subclasse": null,
+  "nivel": 20,
+  "descricao": "Você pode atacar quatro vezes, em vez de uma, sempre que realizar a ação Ataque no seu turno."
+ },
+ {
+  "id": "champion-improved-critical",
+  "idDoSrd": "champion-improved-critical",
+  "nome": "Crítico Aprimorado",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 3,
+  "descricao": "Suas jogadas de ataque com armas e Ataques Desarmados podem obter um Acerto Crítico com um resultado 19 ou 20 no d20."
+ },
+ {
+  "id": "champion-remarkable-athlete",
+  "idDoSrd": "champion-remarkable-athlete",
+  "nome": "Atleta Extraordinário",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 3,
+  "descricao": "Graças ao seu porte atlético, você tem Vantagem em jogadas de Iniciativa e testes de Força (Atletismo).\n  Além disso, imediatamente após obter um Acerto Crítico, você pode se mover até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
+ },
+ {
+  "id": "champion-additional-fighting-style",
+  "idDoSrd": "champion-additional-fighting-style",
+  "nome": "Estilo de Luta Adicional",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 7,
+  "descricao": "Você ganha outro talento de Estilo de Luta à sua escolha."
+ },
+ {
+  "id": "champion-heroic-warrior",
+  "idDoSrd": "champion-heroic-warrior",
+  "nome": "Guerreiro Heroico",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 10,
+  "descricao": "A emoção da batalha impulsiona você rumo à vitória. Durante um combate, você pode conceder a si mesmo Inspiração Heroica sempre que começar seu turno sem ela."
+ },
+ {
+  "id": "champion-superior-critical",
+  "idDoSrd": "champion-superior-critical",
+  "nome": "Crítico Superior",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 15,
+  "descricao": "Suas jogadas de ataque com armas e Ataques Desarmados agora podem obter um Acerto Crítico com um resultado de 18 a 20 no d20."
+ },
+ {
+  "id": "champion-survivor",
+  "idDoSrd": "champion-survivor",
+  "nome": "Sobrevivente",
+  "classe": "guerreiro",
+  "subclasse": "champion",
+  "nivel": 18,
+  "descricao": "Você atinge o ápice da resiliência em batalha, recebendo estes benefícios.\n  Desafiar a Morte. Você tem Vantagem em Testes de Resistência contra a Morte. Além disso, quando obtiver de 18 a 20 em um Teste de Resistência contra a Morte, você recebe o benefício de ter obtido um 20.\n  Recuperação Heroica. No começo de cada um dos seus turnos, você recupera Pontos de Vida iguais a 5 mais seu modificador de Constituição se estiver Ensanguentado e tiver pelo menos 1 Ponto de Vida."
+ },
+ {
+  "id": "rogue-expertise",
+  "idDoSrd": "rogue-expertise",
+  "nome": "Especialização",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você ganha Especialização em duas das suas proficiências em perícias à sua escolha. Prestidigitação e Furtividade são recomendadas se você tiver proficiência nelas.\n No nível 6 de Ladino, você ganha Especialização em mais duas das suas proficiências em perícias à sua escolha."
+ },
+ {
+  "id": "rogue-sneak-attack",
+  "idDoSrd": "rogue-sneak-attack",
+  "nome": "Ataque Furtivo",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você sabe como golpear sutilmente e explorar a distração de um inimigo. Uma vez por turno, você pode causar 1d6 de dano extra a uma criatura que atingir com uma jogada de ataque, se tiver Vantagem na jogada e o ataque usar uma arma com Acuidade ou uma arma À Distância. O tipo do dano extra é o mesmo tipo da arma.\n Você não precisa de Vantagem na jogada de ataque se pelo menos um dos seus aliados estiver a até 1,5 metro do alvo, o aliado não estiver com a condição Incapacitado e você não tiver Desvantagem na jogada de ataque.\n O dano extra aumenta conforme você ganha níveis de Ladino, como mostrado na coluna Ataque Furtivo da tabela Características de Ladino."
+ },
+ {
+  "id": "rogue-thieves-cant",
+  "idDoSrd": "rogue-thieves-cant",
+  "nome": "Gíria de Ladrão",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você aprendeu vários idiomas nas comunidades onde exerceu seus talentos de ladino. Você conhece a Gíria de Ladrão e um outro idioma à sua escolha, que você escolhe das tabelas de idiomas em \"Criação de Personagem\"."
+ },
+ {
+  "id": "rogue-weapon-mastery",
+  "idDoSrd": "rogue-weapon-mastery",
+  "nome": "Maestria em Arma",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Seu treinamento com armas permite que você use as propriedades de maestria de dois tipos de armas à sua escolha com as quais tenha proficiência, como Adagas e Arcos Curtos.\n Sempre que terminar um Descanso Longo, você pode mudar os tipos de armas que escolheu. Por exemplo, você poderia passar a usar as propriedades de maestria de Cimitarras e Espadas Curtas."
+ },
+ {
+  "id": "rogue-cunning-action",
+  "idDoSrd": "rogue-cunning-action",
+  "nome": "Ação Ardilosa",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 2,
+  "descricao": "Seu raciocínio rápido e agilidade permitem que você se mova e aja rapidamente. No seu turno, você pode realizar uma das seguintes ações como uma Ação Bônus: Disparada, Desengajar ou Esconder."
+ },
+ {
+  "id": "rogue-subclass",
+  "idDoSrd": "rogue-subclass",
+  "nome": "Subclasse de Ladino",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 3,
+  "descricao": "Você ganha uma subclasse de Ladino à sua escolha. Uma subclasse é uma especialização que concede a você características em certos níveis de Ladino. Pelo resto de sua carreira, você ganha cada uma das características da sua subclasse que sejam do seu nível de Ladino ou inferior."
+ },
+ {
+  "id": "rogue-steady-aim",
+  "idDoSrd": "rogue-steady-aim",
+  "nome": "Mira Firme",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 3,
+  "descricao": "Como uma Ação Bônus, você concede a si mesmo Vantagem na sua próxima jogada de ataque no turno atual. Você só pode usar esta característica se não tiver se movido durante este turno e, depois de usá-la, seu Deslocamento é 0 até o final do turno atual."
+ },
+ {
+  "id": "rogue-ability-score-improvement",
+  "idDoSrd": "rogue-ability-score-improvement",
+  "nome": "Incremento no Valor de Habilidade",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 4,
+  "descricao": "Você ganha o talento Incremento no Valor de Habilidade (veja \"Talentos\") ou outro talento à sua escolha para o qual você se qualifique. Você ganha esta característica novamente nos níveis 8, 10, 12 e 16 de Ladino."
+ },
+ {
+  "id": "rogue-cunning-strike",
+  "idDoSrd": "rogue-cunning-strike",
+  "nome": "Golpe Ardiloso",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Você desenvolveu maneiras astutas de usar seu Ataque Furtivo. Quando causar dano de Ataque Furtivo, você pode adicionar um dos seguintes efeitos de Golpe Ardiloso.\n Cada efeito tem um custo em dados, que é o número de dados de dano de Ataque Furtivo dos quais você deve abrir mão para adicionar o efeito. Você remove o dado antes de rolar, e o efeito ocorre imediatamente depois que o dano do ataque é causado. Por exemplo, se adicionar o efeito Envenenar, remova 1d6 do dano do Ataque Furtivo antes de rolar.\n Se um efeito de Golpe Ardiloso exigir um teste de resistência, a CD é igual a 8 mais seu modificador de Destreza e Bônus de Proficiência.\n Envenenar (Custo: 1d6). Você adiciona uma toxina ao seu golpe, forçando o alvo a fazer um teste de resistência de Constituição. Em uma falha, o alvo fica com a condição Envenenado por 1 minuto. No final de cada um dos turnos dele, o alvo Envenenado repete o teste de resistência, encerrando o efeito sobre si com um sucesso.\n Para usar este efeito, você deve ter um Kit de Envenenador consigo.\n Rasteira (Custo: 1d6). Se o alvo for Grande ou menor, ele deve ser bem-sucedido em um teste de resistência de Destreza ou ficará com a condição Caído.\n Retirada (Custo: 1d6). Imediatamente após o ataque, você se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
+ },
+ {
+  "id": "rogue-uncanny-dodge",
+  "idDoSrd": "rogue-uncanny-dodge",
+  "nome": "Esquiva Sobrenatural",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Quando um atacante que você possa ver atingir você com uma jogada de ataque, você pode usar uma Reação para reduzir à metade o dano do ataque contra você (arredondado para baixo)."
+ },
+ {
+  "id": "rogue-evasion",
+  "idDoSrd": "rogue-evasion",
+  "nome": "Evasão",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 7,
+  "descricao": "Você pode se esquivar agilmente de certos perigos.\n Quando for submetido a um efeito que permita fazer um teste de resistência de Destreza para sofrer apenas metade do dano, em vez disso você não sofre dano se for bem-sucedido no teste de resistência e sofre apenas metade do dano se falhar. Você não pode usar esta característica se estiver com a condição Incapacitado."
+ },
+ {
+  "id": "rogue-reliable-talent",
+  "idDoSrd": "rogue-reliable-talent",
+  "nome": "Talento Confiável",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 7,
+  "descricao": "Sempre que fizer um teste de habilidade que use uma das suas proficiências em perícias ou ferramentas, você pode tratar um resultado de 9 ou menor no d20 como 10."
+ },
+ {
+  "id": "rogue-improved-cunning-strike",
+  "idDoSrd": "rogue-improved-cunning-strike",
+  "nome": "Golpe Ardiloso Aprimorado",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 11,
+  "descricao": "Você pode usar até dois efeitos de Golpe Ardiloso quando causar dano de Ataque Furtivo, pagando o custo em dados de cada efeito."
+ },
+ {
+  "id": "rogue-devious-strikes",
+  "idDoSrd": "rogue-devious-strikes",
+  "nome": "Golpes Traiçoeiros",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 14,
+  "descricao": "Você praticou novas maneiras de usar seu Ataque Furtivo de forma traiçoeira. Os seguintes efeitos agora estão entre suas opções de Golpe Ardiloso.\n Aturdir (Custo: 2d6). O alvo deve ser bem-sucedido em um teste de resistência de Constituição ou, no próximo turno dele, poderá fazer apenas uma das seguintes coisas: mover-se ou realizar uma ação ou uma Ação Bônus.\n Nocautear (Custo: 6d6). O alvo deve ser bem-sucedido em um teste de resistência de Constituição ou ficará com a condição Inconsciente por 1 minuto ou até sofrer qualquer dano. O alvo Inconsciente repete o teste de resistência no final de cada um dos turnos dele, encerrando o efeito sobre si com um sucesso.\n Obscurecer (Custo: 3d6). O alvo deve ser bem-sucedido em um teste de resistência de Destreza ou ficará com a condição Cego até o final do próximo turno dele."
+ },
+ {
+  "id": "rogue-slippery-mind",
+  "idDoSrd": "rogue-slippery-mind",
+  "nome": "Mente Escorregadia",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 15,
+  "descricao": "Sua mente astuta é excepcionalmente difícil de controlar.\n Você ganha proficiência em testes de resistência de Sabedoria e Carisma."
+ },
+ {
+  "id": "rogue-elusive",
+  "idDoSrd": "rogue-elusive",
+  "nome": "Elusivo",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 18,
+  "descricao": "Você é tão evasivo que os atacantes raramente conseguem levar vantagem sobre você. Nenhuma jogada de ataque pode ter Vantagem contra você, a menos que você esteja com a condição Incapacitado."
+ },
+ {
+  "id": "rogue-epic-boon",
+  "idDoSrd": "rogue-epic-boon",
+  "nome": "Dádiva Épica",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 19,
+  "descricao": "Você ganha um talento de Dádiva Épica (veja \"Talentos\") ou outro talento à sua escolha para o qual você se qualifique. Dádiva do Espírito da Noite é recomendada."
+ },
+ {
+  "id": "rogue-stroke-of-luck",
+  "idDoSrd": "rogue-stroke-of-luck",
+  "nome": "Golpe de Sorte",
+  "classe": "ladino",
+  "subclasse": null,
+  "nivel": 20,
+  "descricao": "Você tem um talento maravilhoso para ter sucesso quando precisa. Se falhar em um Teste de D20, você pode transformar a rolagem em um 20.\n Após usar esta característica, você não pode usá-la novamente até terminar um Descanso Curto ou Longo."
+ },
+ {
+  "id": "thief-fast-hands",
+  "idDoSrd": "thief-fast-hands",
+  "nome": "Mãos Rápidas",
+  "classe": "ladino",
+  "subclasse": "thief",
+  "nivel": 3,
+  "descricao": "Como uma Ação Bônus, você pode fazer uma das seguintes coisas.\n Prestidigitação. Faça um teste de Destreza (Prestidigitação) para abrir uma fechadura ou desarmar uma armadilha com Ferramentas de Ladrão, ou para bater uma carteira.\n Usar um Objeto. Realize a ação Utilizar, ou realize a ação Magia para usar um item mágico que exija essa ação."
+ },
+ {
+  "id": "thief-second-story-work",
+  "idDoSrd": "thief-second-story-work",
+  "nome": "Trabalho no Segundo Andar",
+  "classe": "ladino",
+  "subclasse": "thief",
+  "nivel": 3,
+  "descricao": "Você treinou para chegar a lugares especialmente difíceis de alcançar, o que lhe concede estes benefícios.\n Escalador. Você ganha um Deslocamento de Escalada igual ao seu Deslocamento.\n Saltador. Você pode determinar sua distância de salto usando sua Destreza em vez da sua Força."
+ },
+ {
+  "id": "thief-supreme-sneak",
+  "idDoSrd": "thief-supreme-sneak",
+  "nome": "Furtividade Suprema",
+  "classe": "ladino",
+  "subclasse": "thief",
+  "nivel": 9,
+  "descricao": "Você ganha a seguinte opção de Golpe Ardiloso.\n Ataque Sorrateiro (Custo: 1d6). Se você tiver a condição Invisível da ação Esconder, este ataque não encerra essa condição em você se você terminar o turno atrás de três quartos de cobertura ou cobertura total."
+ },
+ {
+  "id": "thief-use-magic-device",
+  "idDoSrd": "thief-use-magic-device",
+  "nome": "Usar Instrumento Mágico",
+  "classe": "ladino",
+  "subclasse": "thief",
+  "nivel": 13,
+  "descricao": "Você aprendeu a maximizar o uso de itens mágicos, o que lhe concede os seguintes benefícios.\n Sintonia. Você pode se sintonizar com até quatro itens mágicos ao mesmo tempo.\n Cargas. Sempre que usar uma propriedade de item mágico que gaste cargas, role 1d6. Com um resultado 6, você usa a propriedade sem gastar as cargas.\n Pergaminhos. Você pode usar qualquer Pergaminho de Magia, usando Inteligência como sua habilidade de conjuração para a magia. Se a magia for um truque ou uma magia de nível 1, você pode conjurá-la sem risco de falha.\n Se o pergaminho contiver uma magia de nível superior, você deve primeiro ser bem-sucedido em um teste de Inteligência (Arcanismo) (CD 10 mais o nível da magia). Em um sucesso, você conjura a magia do pergaminho. Em uma falha, o pergaminho se desintegra."
+ },
+ {
+  "id": "thief-thiefs-reflexes",
+  "idDoSrd": "thief-thiefs-reflexes",
+  "nome": "Reflexos de Ladrão",
+  "classe": "ladino",
+  "subclasse": "thief",
+  "nivel": 17,
+  "descricao": "Você é perito em armar emboscadas e escapar rapidamente do perigo. Você pode realizar dois turnos durante a primeira rodada de qualquer combate. Você realiza seu primeiro turno na sua Iniciativa normal e seu segundo turno na sua Iniciativa menos 10."
+ },
+ {
+  "id": "wizard-spellcasting",
+  "idDoSrd": "wizard-spellcasting",
+  "nome": "Conjuração",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Como estudante de magia arcana, você aprendeu a conjurar magias. Veja \"Magias\" para as regras de conjuração.\nAs informações abaixo detalham como você usa essas regras com magias de Mago, que aparecem na lista de magias de Mago mais adiante na descrição da classe.\nTruques. Você conhece três truques de Mago à sua escolha. Luz, Mãos Mágicas e Raio de Gelo são recomendados.\nSempre que terminar um Descanso Longo, você pode substituir um dos seus truques desta característica por outro truque de Mago à sua escolha.\nQuando alcançar os níveis 4 e 10 de Mago, você aprende outro truque de Mago à sua escolha, como mostrado na coluna Truques da tabela Características de Mago.\nGrimório. Seu aprendizado como mago culminou na criação de um livro único: seu grimório. Ele é um objeto Miúdo que pesa 1,5 kg, contém 100 páginas e só pode ser lido por você ou por alguém que conjure Identificação. Você determina a aparência e os materiais do livro, como um tomo com bordas douradas ou uma coleção de velinos amarrados com barbante.\nO livro contém as magias de nível 1+ que você conhece. Ele começa com seis magias de Mago de nível 1 à sua escolha.\nDetectar Magia, Queda Suave, Armadura Arcana, Mísseis Mágicos, Sono e Onda Trovejante são recomendadas.\nSempre que ganhar um nível de Mago após o 1º, adicione duas magias de Mago à sua escolha ao seu grimório. Cada uma dessas magias deve ser de um nível para o qual você tenha espaços de magia, como mostrado na tabela Características de Mago.\nAs magias são o ápice da pesquisa arcana que você realiza regularmente.\nEspaços de Magia. A tabela Características de Mago mostra quantos espaços de magia você tem para conjurar suas magias de nível 1+. Você recupera todos os espaços gastos quando terminar um Descanso Longo.\nMagias Preparadas de Nível 1+. Você prepara a lista de magias de nível 1+ que estão disponíveis para você conjurar com esta característica. Para isso, escolha quatro magias do seu grimório. As magias escolhidas devem ser de um nível para o qual você tenha espaços de magia.\nO número de magias na sua lista aumenta conforme você ganha níveis de Mago, como mostrado na coluna Magias Preparadas da tabela Características de Mago. Sempre que esse número aumentar, escolha magias de Mago adicionais até que o número de magias na sua lista corresponda ao número na tabela. As magias escolhidas devem ser de um nível para o qual você tenha espaços de magia. Por exemplo, se você for um Mago de nível 3, sua lista de magias preparadas pode incluir seis magias de níveis 1 e 2 em qualquer combinação, escolhidas do seu grimório.\nSe outra característica de Mago lhe der magias que você sempre tem preparadas, essas magias não contam para o número de magias que você pode preparar com esta característica, mas, fora isso, contam como magias de Mago para você.\nMudando Suas Magias Preparadas. Sempre que terminar um Descanso Longo, você pode mudar sua lista de magias preparadas, substituindo quaisquer magias nela por magias do seu grimório.\nHabilidade de Conjuração. Inteligência é sua habilidade de conjuração para suas magias de Mago.\nFoco de Conjuração. Você pode usar um Foco Arcano ou seu grimório como Foco de Conjuração para suas magias de Mago."
+ },
+ {
+  "id": "wizard-ritual-adept",
+  "idDoSrd": "wizard-ritual-adept",
+  "nome": "Adepto de Rituais",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você pode conjurar qualquer magia como um Ritual se essa magia tiver o descritor Ritual e estiver no seu grimório. Você não precisa ter a magia preparada, mas deve ler do livro para conjurar uma magia dessa forma."
+ },
+ {
+  "id": "wizard-arcane-recovery",
+  "idDoSrd": "wizard-arcane-recovery",
+  "nome": "Recuperação Arcana",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 1,
+  "descricao": "Você pode recuperar parte da sua energia mágica estudando seu grimório. Quando terminar um Descanso Curto, você pode escolher espaços de magia gastos para recuperar.\nOs espaços de magia podem ter um nível combinado igual a no máximo metade do seu nível de Mago (arredondado para cima), e nenhum dos espaços pode ser de nível 6 ou superior.\nPor exemplo, se você for um Mago de nível 4, pode recuperar até dois níveis de espaços de magia, recuperando um espaço de magia de nível 2 ou dois espaços de magia de nível 1.\nApós usar esta característica, você não pode fazê-lo novamente até terminar um Descanso Longo."
+ },
+ {
+  "id": "wizard-scholar",
+  "idDoSrd": "wizard-scholar",
+  "nome": "Erudito",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 2,
+  "descricao": "Enquanto estudava magia, você também se especializou em outro campo de estudo. Escolha uma das seguintes perícias na qual você tenha proficiência: Arcanismo, História, Investigação, Medicina, Natureza ou Religião.\nVocê tem Especialização na perícia escolhida."
+ },
+ {
+  "id": "wizard-subclass",
+  "idDoSrd": "wizard-subclass",
+  "nome": "Subclasse de Mago",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 3,
+  "descricao": "Você ganha uma subclasse de Mago à sua escolha. A subclasse Evocador é detalhada após a descrição desta classe.\nUma subclasse é uma especialização que concede a você características em certos níveis de Mago. Pelo resto de sua carreira, você ganha cada uma das características da sua subclasse que sejam do seu nível de Mago ou inferior."
+ },
+ {
+  "id": "wizard-ability-score-improvement",
+  "idDoSrd": "wizard-ability-score-improvement",
+  "nome": "Incremento no Valor de Habilidade",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 4,
+  "descricao": "Você ganha o talento Incremento no Valor de Habilidade (veja \"Talentos\") ou outro talento à sua escolha para o qual você se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16 de Mago."
+ },
+ {
+  "id": "wizard-memorize-spell",
+  "idDoSrd": "wizard-memorize-spell",
+  "nome": "Memorizar Magia",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 5,
+  "descricao": "Sempre que terminar um Descanso Curto, você pode estudar seu grimório e substituir uma das magias de Mago de nível 1+ que preparou para sua característica Conjuração por outra magia de nível 1+ do livro."
+ },
+ {
+  "id": "wizard-spell-mastery",
+  "idDoSrd": "wizard-spell-mastery",
+  "nome": "Maestria em Magia",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 18,
+  "descricao": "Você alcançou tal maestria sobre certas magias que pode conjurá-las à vontade. Escolha uma magia de nível 1 e uma de nível 2 no seu grimório que tenham tempo de conjuração de uma ação. Você sempre tem essas magias preparadas e pode conjurá-las no nível mais baixo delas sem gastar um espaço de magia. Para conjurar qualquer uma delas em um nível superior, você deve gastar um espaço de magia.\nSempre que terminar um Descanso Longo, você pode estudar seu grimório e substituir uma dessas magias por uma magia elegível do mesmo nível do livro."
+ },
+ {
+  "id": "wizard-epic-boon",
+  "idDoSrd": "wizard-epic-boon",
+  "nome": "Dádiva Épica",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 19,
+  "descricao": "Você ganha um talento de Dádiva Épica (veja \"Talentos\") ou outro talento à sua escolha para o qual se qualifique. A Dádiva da Recordação Magia é recomendada."
+ },
+ {
+  "id": "wizard-signature-spells",
+  "idDoSrd": "wizard-signature-spells",
+  "nome": "Assinaturas Mágicas",
+  "classe": "mago",
+  "subclasse": null,
+  "nivel": 20,
+  "descricao": "Escolha duas magias de nível 3 no seu grimório como suas assinaturas mágicas. Você sempre tem essas magias preparadas e pode conjurar cada uma delas uma vez no nível 3 sem gastar um espaço de magia. Quando fizer isso, você não pode conjurá-las dessa forma novamente até terminar um Descanso Curto ou Longo. Para conjurar qualquer uma delas em um nível superior, você deve gastar um espaço de magia."
+ },
+ {
+  "id": "evoker-evocation-savant",
+  "idDoSrd": "evoker-evocation-savant",
+  "nome": "Especialista em Evocação",
+  "classe": "mago",
+  "subclasse": "evoker",
+  "nivel": 3,
+  "descricao": "Escolha duas magias de Mago da escola de Evocação, cada uma delas de no máximo nível 2, e adicione-as ao seu grimório gratuitamente.\nAlém disso, sempre que ganhar acesso a um novo nível de espaços de magia nesta classe, você pode adicionar gratuitamente uma magia de Mago da escola de Evocação ao seu grimório. A magia escolhida deve ser de um nível para o qual você tenha espaços de magia."
+ },
+ {
+  "id": "evoker-potent-cantrip",
+  "idDoSrd": "evoker-potent-cantrip",
+  "nome": "Truque Potente",
+  "classe": "mago",
+  "subclasse": "evoker",
+  "nivel": 3,
+  "descricao": "Seus truques que causam dano afetam até mesmo criaturas que evitam o grosso do efeito. Quando você conjurar um truque em uma criatura e errar a jogada de ataque, ou o alvo for bem-sucedido em um teste de resistência contra o truque, o alvo sofre metade do dano do truque (se houver), mas não sofre nenhum efeito adicional do truque."
+ },
+ {
+  "id": "evoker-sculpt-spells",
+  "idDoSrd": "evoker-sculpt-spells",
+  "nome": "Esculpir Magias",
+  "classe": "mago",
+  "subclasse": "evoker",
+  "nivel": 6,
+  "descricao": "Você pode criar bolsões de relativa segurança dentro dos efeitos das suas evocações. Quando conjurar uma magia de Evocação que afete outras criaturas que você possa ver, você pode escolher um número delas igual a 1 mais o nível da magia. As criaturas escolhidas são automaticamente bem-sucedidas nos testes de resistência contra a magia e não sofrem dano se normalmente sofreriam metade do dano em um sucesso."
+ },
+ {
+  "id": "evoker-empowered-evocation",
+  "idDoSrd": "evoker-empowered-evocation",
+  "nome": "Evocação Potencializada",
+  "classe": "mago",
+  "subclasse": "evoker",
+  "nivel": 10,
+  "descricao": "Sempre que conjurar uma magia de Mago da escola de Evocação, você pode adicionar seu modificador de Inteligência a uma jogada de dano dessa magia."
+ },
+ {
+  "id": "evoker-overchannel",
+  "idDoSrd": "evoker-overchannel",
+  "nome": "Sobrecanalizar",
+  "classe": "mago",
+  "subclasse": "evoker",
+  "nivel": 14,
+  "descricao": "Você pode aumentar o poder das suas magias. Quando conjurar uma magia de Mago com um espaço de magia de níveis 1–5 que cause dano, você pode causar o dano máximo com essa magia no turno em que a conjurar.\nNa primeira vez que fizer isso, você não sofre nenhum efeito adverso.\nSe usar esta característica novamente antes de terminar um Descanso Longo, você sofre 2d12 de dano necrótico para cada nível do espaço de magia imediatamente após conjurá-la.\nEste dano ignora Resistência e Imunidade.\nCada vez que usar esta característica novamente antes de terminar um Descanso Longo, o dano necrótico por nível de magia aumenta em 1d12."
+ }
+]
