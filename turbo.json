@@ -9,10 +9,12 @@
       "dependsOn": ["^typecheck"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["DATABASE_URL_TESTE"]
     },
     "test:coverage": {
       "dependsOn": ["^build"],
+      "passThroughEnv": ["DATABASE_URL_TESTE"],
       "outputs": ["coverage/**"]
     }
   }
