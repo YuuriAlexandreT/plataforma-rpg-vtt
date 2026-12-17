@@ -10,7 +10,7 @@ Tudo sai de `src/index.ts`.
 
 - `carregarConteudo(tipo)`: todos os registros de um tipo (`racas`, `classes`, `subclasses`, `caracteristicas`, `antecedentes`, `magias`, `equipamentos`, `itensMagicos`, `criaturas`), no formato de `RegistroDe<tipo>` do protocolo. Cada tipo é carregado sob demanda.
 - `buscarNoConteudo(tipo, id)`: um registro pelo identificador.
-- A atribuição exigida pela licença é `ATRIBUICAO_DO_SRD`, no protocolo.
+- `ATRIBUICAO_DO_SRD`: o texto de atribuição exigido pela licença (vem do protocolo). A página de Créditos do web mostra esse texto.
 
 Classes, subclasses, características e magias são só as das 4 classes do MVP. Raças, antecedentes, equipamento, itens mágicos e criaturas vêm inteiros.
 

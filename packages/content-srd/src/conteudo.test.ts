@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CLASSES, ESQUEMAS_DE_CONTEUDO, RACAS, TIPOS_DE_CONTEUDO } from "@vtt/protocol";
-import { buscarNoConteudo, carregarConteudo } from "./index.js";
+import { ATRIBUICAO_DO_SRD, buscarNoConteudo, carregarConteudo } from "./index.js";
 import fonte from "./dados/fonte.json" with { type: "json" };
 
 describe("conteúdo do SRD importado", () => {
@@ -68,6 +68,10 @@ describe("conteúdo do SRD importado", () => {
 
   it("devolve undefined para um identificador desconhecido", async () => {
     expect(await buscarNoConteudo("magias", "nao-existe")).toBeUndefined();
+  });
+
+  it("traz a atribuição exigida pela licença", () => {
+    expect(ATRIBUICAO_DO_SRD).toContain("Creative Commons Attribution 4.0");
   });
 
   it("registra o commit da fonte", () => {
