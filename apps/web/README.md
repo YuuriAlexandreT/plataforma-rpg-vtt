@@ -30,6 +30,16 @@ As telas de conta e campanhas usam só a interface `FonteDeDados` (`nucleo/dados
 
 Para rodar com a API: suba a API (veja `apps/api/README.md`) e então `VITE_FONTE_DE_DADOS=api VITE_CONTA_DE_TESTE=sim pnpm --filter @vtt/web dev`.
 
+Os fluxos de ponta a ponta com a API e o banco de verdade ficam em `e2e-api/` e rodam com `playwright.api.config.ts`, que sobe a API e o web sozinho. Precisam de um banco descartável (a preparação aplica as migrações e regrava os exemplos):
+
+```
+docker compose up -d banco
+pnpm turbo run build --filter @vtt/api...
+DATABASE_URL=postgresql://vtt:vtt_local@localhost:5432/vtt pnpm --filter @vtt/web e2e:api
+```
+
+No CI, o job "Fluxos de ponta a ponta com a API" roda isso na imagem do Playwright com um PostgreSQL de serviço.
+
 O que é demonstrativo: personagens, inventário, magias, mesa e as ferramentas do Mestre ainda usam só os adaptadores de `nucleo/demo` e a amostra do `@vtt/content-srd`. Com a API, as campanhas chegam sem personagens até o M6 v2.
 
 ## Dependências
