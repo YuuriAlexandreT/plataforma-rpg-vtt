@@ -211,5 +211,7 @@ describe("inventário", () => {
       cargaTotal({ equipados: { maoSecundaria: escudo }, mochila: [anel, null], ouro: 0 }),
     ).toBe(2);
     expect(capacidadeDeCarga(15)).toBe(112.5);
+    expect(capacidadeDeCarga(15, "anao")).toBe(112.5);
+    expect(capacidadeDeCarga(15, "golias")).toBe(225);
   });
 });

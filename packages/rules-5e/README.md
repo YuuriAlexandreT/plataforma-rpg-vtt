@@ -13,7 +13,7 @@ Tudo sai de `src/index.ts`.
 - Raças: `visaoNoEscuro(raca, linhagem?)`, `soproDraconico(nivel)` e o elfo da floresta a 10,5 m.
 - A ficha considera as escolhas opcionais do personagem: perícias da raça, Especialização, Ordem Divina Taumaturgo (Arcanismo e Religião) e estilo de luta Defesa na CA.
 - Magias: `ehConjurador`, `ATRIBUTO_DE_CONJURACAO`, `espacosDeMagia`, `maiorCirculo`, `limiteDePreparadas`, `quantosTruques`.
-- Inventário: `cabeNoEspaco`, `espacoParaEquipar`, `moverItem`, `destinoAutomatico`, `cargaTotal`, `capacidadeDeCarga`.
+- Inventário: `cabeNoEspaco`, `espacoParaEquipar`, `moverItem`, `destinoAutomatico`, `cargaTotal`, `capacidadeDeCarga(forca, raca?)` (o golias carrega o dobro).
 - Dados: `lerExpressao`, `danoMedio`, `rolarExpressao(expressao, sortear)`, `rolarDano`, `rolarD20(sortear, modo)` com vantagem e desvantagem. O `Sorteio` é sempre injetado; `sorteioDeAleatorio(fonte)` adapta uma fonte uniforme e `criarGerador(semente)` dá uma sequência repetível para testes. O teste estatístico rola 100 mil vezes cada dado (d4 a d100), a vantagem e 2d6 e aplica o qui-quadrado a 0,1%.
 - Mesa: `ehChao`, `distancia`, `chanceDeAcerto`, `ordemDeIniciativa`.
 - Encontros: `orcamentoDoGrupo`, `dificuldade`, `xpDoEncontro(encontro, xpDe)`.
