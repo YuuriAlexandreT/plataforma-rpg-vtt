@@ -53,6 +53,14 @@ export type Papel = (typeof PAPEIS)[number];
 export const CORES_DE_CAMPANHA = ["vida", "magia", "cura", "ouro"] as const;
 export type CorDaCampanha = (typeof CORES_DE_CAMPANHA)[number];
 
+/** Estilos de luta do SRD 5.2.1 (talentos que o Guerreiro ganha no nível 1). */
+export const ESTILOS_DE_LUTA = ["arquearia", "defesa", "armasGrandes", "duasArmas"] as const;
+export type EstiloDeLuta = (typeof ESTILOS_DE_LUTA)[number];
+
+/** Ordem Divina do Clérigo no nível 1. */
+export const ORDENS_DIVINAS = ["protetor", "taumaturgo"] as const;
+export type OrdemDivina = (typeof ORDENS_DIVINAS)[number];
+
 const nivel = z.number().int().min(1).max(20);
 const valorDeAtributo = z.number().int().min(1).max(30);
 
@@ -74,6 +82,23 @@ export const esquemaDePersonagem = z.object({
   /** Perícias escolhidas na classe; as do antecedente vêm dele. */
   pericias: z.array(z.string()).readonly(),
   equipamento: z.enum(["pacote", "ouro"]),
+  /*
+   * Escolhas que a ficha completa usa. São opcionais para as fichas antigas
+   * continuarem válidas; quem não escolheu ainda simplesmente não tem o campo.
+   * Os atributos acima já são os finais (com antecedente e aumentos de nível).
+   */
+  /** Subclasse, pelo identificador do SRD (como "champion"), a partir do nível 3. */
+  subclasse: z.string().min(1).optional(),
+  /** Linhagem ou ancestral da raça, pelo identificador do SRD (como "draconic-ancestor-red"). */
+  linhagem: z.string().min(1).optional(),
+  /** Tamanho escolhido, para as raças que deixam escolher (humano e tiefling). */
+  tamanho: z.enum(["pequeno", "medio"]).optional(),
+  /** Perícias que a raça dá por escolha (Sentidos Aguçados do elfo, Habilidoso do humano). */
+  periciasDaRaca: z.array(z.string()).readonly().optional(),
+  /** Perícias com Especialização (Ladino nos níveis 1 e 6, Erudito do Mago no 2). */
+  especializacoes: z.array(z.string()).readonly().optional(),
+  estiloDeLuta: z.enum(ESTILOS_DE_LUTA).optional(),
+  ordemDivina: z.enum(ORDENS_DIVINAS).optional(),
 });
 
 export type Personagem<Icone extends string = string> = Omit<
