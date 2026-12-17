@@ -1,16 +1,9 @@
+import type { ESCOLAS_DE_MAGIA } from "../conteudo.js";
 import type { IdDaClasse } from "./personagem.js";
 
 /* Magias e livro de magias. Só formato de dados. */
 
-export type Escola =
-  | "abjuracao"
-  | "adivinhacao"
-  | "conjuracao"
-  | "encantamento"
-  | "evocacao"
-  | "ilusao"
-  | "necromancia"
-  | "transmutacao";
+export type Escola = (typeof ESCOLAS_DE_MAGIA)[number];
 
 /** Classes do MVP que conjuram magias. */
 export type ClasseConjuradora = Extract<IdDaClasse, "clerigo" | "mago">;
