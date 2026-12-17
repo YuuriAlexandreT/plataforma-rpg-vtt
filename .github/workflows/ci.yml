@@ -59,6 +59,22 @@ jobs:
     needs: escopo
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # PostgreSQL real para os testes do @vtt/db e de quem usa o banco.
+    services:
+      banco:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: vtt
+          POSTGRES_PASSWORD: vtt_local
+          POSTGRES_DB: vtt
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vtt -d vtt"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_TESTE: postgresql://vtt:vtt_local@localhost:5432/vtt
     steps:
       - uses: actions/checkout@v7
         with:
