@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { agruparIconesPorAutor, creditosDeFontes, Icone, Painel, type NomeDoIcone } from "@vtt/ui";
+import { ATRIBUICAO_DO_SRD } from "@vtt/protocol";
 import { Trans, useTranslation } from "react-i18next";
 
 /*
  * Créditos e licenças. Gerada a partir dos dados dos ícones e das fontes,
  * então um ícone novo aparece aqui sem edição manual.
- * O texto de atribuição do SRD 5.2.1 entra quando o conteúdo de regras chegar (Etapa 9a).
  */
 
 const enderecoDaLicenca = {
@@ -19,6 +19,19 @@ function tituloOriginal(origem: string): string {
 }
 
 const classeDoLink = "text-ouro-claro underline";
+
+/** Troca cada endereço do texto por um link, sem levar o ponto final junto. */
+function comEnderecos(texto: string) {
+  return texto.split(/(https:\/\/\S+?)(?=\.?(?:\s|$))/).map((parte, i) =>
+    parte.startsWith("https://") ? (
+      <a key={i} className={classeDoLink} href={parte}>
+        {parte}
+      </a>
+    ) : (
+      parte
+    ),
+  );
+}
 
 /*
  * Nomes de autores, títulos originais e textos de licença são dados, não textos
@@ -129,18 +142,16 @@ export function Creditos() {
       <Painel titulo={t("creditos.srd.titulo")}>
         <p className="mb-3">{t("creditos.srd.texto")}</p>
         {/* Texto de atribuição exigido pela licença, mantido em inglês como no original. */}
-        <p data-sem-traducao lang="en" className="text-sm text-pergaminho-suave">
-          This work includes material from the System Reference Document 5.2.1 (&quot;SRD
-          5.2.1&quot;) by Wizards of the Coast LLC, available at{" "}
-          <a className={classeDoLink} href="https://www.dndbeyond.com/srd">
-            https://www.dndbeyond.com/srd
-          </a>
-          . The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International
-          License, available at{" "}
-          <a className={classeDoLink} href="https://creativecommons.org/licenses/by/4.0/legalcode">
-            https://creativecommons.org/licenses/by/4.0/legalcode
-          </a>
-          .
+        <p data-sem-traducao lang="en" className="mb-3 text-sm text-pergaminho-suave">
+          {comEnderecos(ATRIBUICAO_DO_SRD)}
+        </p>
+        <p>
+          <Trans
+            i18nKey="creditos.srd.traducao"
+            components={{
+              projeto: <a className={classeDoLink} href="https://github.com/5e-bits/5e-srd-api" />,
+            }}
+          />
         </p>
       </Painel>
 

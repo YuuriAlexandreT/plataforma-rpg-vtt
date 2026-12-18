@@ -9,12 +9,14 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import type { CampanhaDemo, PersonagemDemo } from "../../nucleo/demo/campanhas.ts";
+import { dadosAnimados, useConfiguracoes } from "../../nucleo/demo/configuracoes.ts";
 import {
   distancia,
   ehChao,
   METROS_POR_QUADRADO,
   montarCena,
   previsaoDoAtaque,
+  sortearDado,
   useMesa,
   type Quadrado,
   type TokenDemo,
@@ -29,6 +31,7 @@ import { ColunaDoGrupo } from "./ColunaDoGrupo.tsx";
 import { useAtalhoDeDesfazer } from "./FaixaDoMestre.tsx";
 import { abrirFichas, nenhumaFicha, type FichasAbertas } from "./PainelDeFichas.tsx";
 import { PainelLateral, type EstadoDoPainel } from "./PainelLateral.tsx";
+import { RolagemDoD20 } from "./RolagemDoD20.tsx";
 
 /**
  * Mesa de jogo do protótipo, na organização escolhida na revisão de UX (opção C):
@@ -54,6 +57,19 @@ export function Mesa({
   const [motorPronto, setMotorPronto] = useState(false);
   const [alvo, setAlvo] = useState<string | null>(null);
   const [mira, setMira] = useState(false);
+  const [rolagem, setRolagem] = useState<{
+    /** Muda a cada ataque; é a key que monta um quadro novo. */
+    id: number;
+    /** O d20 já sorteado; o ataque só se resolve quando o dado para. */
+    natural: number;
+    alvoId: string;
+    /** O resultado fica na tela até o fim do turno em que saiu. */
+    rodada: number;
+    vez: number;
+  } | null>(null);
+  const rodada = useMesa((estado) => estado.rodada);
+  const vez = useMesa((estado) => estado.vez);
+  const animarDados = useConfiguracoes(dadosAnimados);
   const mestre = personagem === undefined;
   /** Fichas abertas em abas no painel da direita. */
   const [fichas, setFichas] = useState<FichasAbertas>(nenhumaFicha);
@@ -192,18 +208,40 @@ export function Mesa({
     );
   }, [cena, meu?.posicao, recursos.movimento, motorPronto, mestre]);
 
-  function atacar(alvoId: string) {
-    const resultado = useMesa.getState().atacar(alvoId);
-    setAlvo(null);
-    if (!resultado.ok) {
-      useMesa.getState().anotar("emBreve", { motivo: t(`mesa.motivos.${resultado.motivo}`) });
-      return;
-    }
+  /** Resolve o ataque no estado e mostra o dano no alvo. */
+  function resolverAtaque(alvoId: string, sortear?: (lados: number) => number) {
+    const ca = useMesa.getState().cena?.tokens.find((token) => token.id === alvoId)?.ca ?? 0;
+    const resultado = useMesa.getState().atacar(alvoId, sortear);
+    if (!resultado.ok) return null;
     motor.current?.numeroFlutuante(
       alvoId,
       resultado.acertou ? String(resultado.dano) : t("mesa.errou"),
       resultado.acertou ? "dano" : "erro",
     );
+    return {
+      natural: resultado.rolagem,
+      bonus: resultado.total - resultado.rolagem,
+      total: resultado.total,
+      ca,
+      acertou: resultado.acertou,
+    };
+  }
+
+  function atacar(alvoId: string) {
+    setAlvo(null);
+    const motivo = useMesa.getState().motivoParaNaoAtacar(alvoId);
+    if (motivo !== null) {
+      useMesa.getState().anotar("emBreve", { motivo: t(`mesa.motivos.${motivo}`) });
+      return;
+    }
+    if (!animarDados) {
+      resolverAtaque(alvoId);
+      return;
+    }
+    // O d20 sai já sorteado; o ataque se resolve com ele quando o dado para.
+    const natural = sortearDado(20);
+    const { rodada, vez } = useMesa.getState();
+    setRolagem((anterior) => ({ id: (anterior?.id ?? 0) + 1, natural, alvoId, rodada, vez }));
   }
 
   const tokenDoAlvo = cena?.tokens.find((token) => token.id === alvo);
@@ -296,6 +334,13 @@ export function Mesa({
                       },
                     }
                   : {})}
+              />
+            )}
+
+            {rolagem !== null && rolagem.rodada === rodada && rolagem.vez === vez && (
+              <RolagemDoD20
+                key={rolagem.id}
+                aoParar={() => resolverAtaque(rolagem.alvoId, comD20(rolagem.natural))}
               />
             )}
           </main>
@@ -704,4 +749,16 @@ function BarraDeAcoes({
       </Botao>
     </section>
   );
+}
+
+/** Sorteio que devolve o d20 já mostrado na primeira rolagem de d20 e sorteia o resto (o dano). */
+function comD20(natural: number): (lados: number) => number {
+  let usado = false;
+  return (lados) => {
+    if (lados === 20 && !usado) {
+      usado = true;
+      return natural;
+    }
+    return sortearDado(lados);
+  };
 }

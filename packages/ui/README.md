@@ -8,6 +8,8 @@ Tudo sai de `src/index.ts` (componentes, `icones`, `nomesDosIcones`, `recursosDa
 
 Estado: Funcional: é o tema usado em todas as telas, com testes de cada componente.
 
+Preferências de acessibilidade aplicadas por atributos no `<html>`: `data-alto-contraste` (troca as variáveis de cor; textos com pelo menos 7:1, conferido em `tema.test.ts`), `data-tamanho-do-texto` (`grande` ou `muito-grande`) e `data-reduzir-animacoes`. Quem liga os atributos é o app.
+
 ## Dependências
 
 Pacotes externos de interface (React, Radix, fontes); nenhum módulo interno.

@@ -1,7 +1,8 @@
-import { act, screen, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { useMesa } from "../estado/mesa.ts";
+import { useConfiguracoes } from "../../nucleo/demo/configuracoes.ts";
 import { useSessao } from "../../nucleo/demo/sessao.ts";
 import { MotorDaMesa } from "../../../teste/motorFalso.ts";
 import { renderizarRota } from "../../../teste/renderizar.tsx";
@@ -63,6 +64,7 @@ describe("Mesa de jogo", () => {
   });
 
   it("andar mostra o caminho, gasta movimento e permite atacar quem está ao lado", async () => {
+    useConfiguracoes.getState().alterar({ dados: "rapidos" });
     const usuario = userEvent.setup();
     await abrirMesa();
     act(() => {
@@ -88,6 +90,7 @@ describe("Mesa de jogo", () => {
     await usuario.click(within(menu).getByRole("menuitem", { name: "Atacar" }));
     expect(screen.getByRole("log")).toHaveTextContent(/ataca Goblin 2 com Espada grande/);
     expect(motor().chamadas.some((chamada) => chamada.startsWith("número goblin-2"))).toBe(true);
+    expect(screen.queryByTestId("rolagem-do-d20")).not.toBeInTheDocument();
     expect(screen.getByText("Ação")).toHaveTextContent("Ação usada");
 
     await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
@@ -114,6 +117,60 @@ describe("Mesa de jogo", () => {
     await screen.findByRole("menu");
     await usuario.keyboard("{Escape}");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("com dados animados, o d20 gira e o dano só aparece quando ele para", async () => {
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    act(() => {
+      motor().opcoes.aoClicarChao({ x: 10, y: 7 });
+    });
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-2");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 2" });
+    await usuario.click(within(menu).getByRole("menuitem", { name: "Atacar" }));
+    const quadro = screen.getByTestId("rolagem-do-d20");
+    expect(quadro).toHaveAttribute("aria-hidden", "true");
+    expect(quadro).toHaveAttribute("data-parado", "nao");
+    const temNumero = () =>
+      motor().chamadas.some((chamada) => chamada.startsWith("número goblin-2"));
+    expect(temNumero()).toBe(false);
+    // O ataque só se resolve quando o dado para: nada no registro nem na ação ainda.
+    expect(screen.getByRole("log")).not.toHaveTextContent(/ataca Goblin 2/);
+    expect(screen.getByText("Ação")).toHaveTextContent("Ação disponível");
+
+    await waitFor(
+      () => {
+        expect(quadro).toHaveAttribute("data-parado", "sim");
+      },
+      { timeout: 3000 },
+    );
+    expect(temNumero()).toBe(true);
+    expect(screen.getByRole("log")).toHaveTextContent(/ataca Goblin 2 com Espada grande/);
+    expect(screen.getByText("Ação")).toHaveTextContent("Ação usada");
+    expect(quadro).toHaveTextContent(/contra CA 15/);
+    // O resultado fica na tela até o fim do turno.
+    await new Promise((pronto) => setTimeout(pronto, 1500));
+    expect(screen.getByTestId("rolagem-do-d20")).toHaveAttribute("data-parado", "sim");
+    await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
+    expect(screen.queryByTestId("rolagem-do-d20")).not.toBeInTheDocument();
+  });
+
+  it("com animações reduzidas, o resultado aparece na hora mesmo com dados animados", async () => {
+    useConfiguracoes.getState().alterar({ reduzirAnimacoes: true });
+    const usuario = userEvent.setup();
+    await abrirMesa();
+    act(() => {
+      motor().opcoes.aoClicarChao({ x: 10, y: 7 });
+    });
+    act(() => {
+      motor().opcoes.aoClicarToken("goblin-2");
+    });
+    const menu = await screen.findByRole("menu", { name: "Ações sobre Goblin 2" });
+    await usuario.click(within(menu).getByRole("menuitem", { name: "Atacar" }));
+    expect(screen.queryByTestId("rolagem-do-d20")).not.toBeInTheDocument();
+    expect(motor().chamadas.some((chamada) => chamada.startsWith("número goblin-2"))).toBe(true);
   });
 
   it("o botão Atacar da barra mira: o próximo inimigo clicado é atacado", async () => {

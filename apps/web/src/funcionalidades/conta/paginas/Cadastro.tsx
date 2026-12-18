@@ -4,7 +4,9 @@ import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertaDeErro } from "../../nucleo/componentes/AlertaDeErro.tsx";
 import { TelaDeConta } from "../componentes/TelaDeConta.tsx";
-import { cadastrarDemo, EMAIL_JA_CADASTRADO, FalhaDeConta } from "../../nucleo/demo/contas.ts";
+import { EMAIL_JA_CADASTRADO } from "../../nucleo/demo/contas.ts";
+import { dados } from "../../nucleo/dados/fonte.ts";
+import { FalhaDeConta } from "../../nucleo/dados/tipos.ts";
 import { useSessao } from "../../nucleo/demo/sessao.ts";
 import {
   errosPorCampo,
@@ -33,7 +35,11 @@ export function Cadastro() {
     if (!resultado.success) return;
     setEnviando(true);
     try {
-      const conta = await cadastrarDemo(resultado.data.nome, resultado.data.email);
+      const conta = await dados().contas.cadastrar(
+        resultado.data.nome,
+        resultado.data.email,
+        resultado.data.senha,
+      );
       entrarNaSessao(conta);
       await navegar({ to: "/campanhas" });
     } catch (falha) {
@@ -51,9 +57,11 @@ export function Cadastro() {
   return (
     <TelaDeConta titulo={t("cadastro.titulo")}>
       <form noValidate onSubmit={(evento) => void enviar(evento)} className="flex flex-col gap-4">
-        <p className="text-sm text-pergaminho-suave">
-          {t("cadastro.dicaDemo", { email: EMAIL_JA_CADASTRADO })}
-        </p>
+        {dados().tipo === "demo" && (
+          <p className="text-sm text-pergaminho-suave">
+            {t("cadastro.dicaDemo", { email: EMAIL_JA_CADASTRADO })}
+          </p>
+        )}
         <AlertaDeErro mensagem={erroGeral} />
         <CampoDeTexto
           rotulo={t("cadastro.nome")}

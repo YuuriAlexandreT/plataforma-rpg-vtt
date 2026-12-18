@@ -19,9 +19,23 @@
         "grande": "Grande",
         "muito-grande": "Muito grande"
       },
+      "altoContraste": "Alto contraste",
+      "altoContrasteAjuda": "Fundos pretos, textos brancos e molduras mais claras em todas as telas.",
       "reduzirAnimacoes": "Reduzir animações",
       "reduzirAnimacoesAjuda": "Desliga transições e efeitos de movimento.",
       "idioma": "Idioma: português do Brasil. Outros idiomas virão depois do lançamento."
+    },
+    "dados": {
+      "titulo": "Dados",
+      "rolagens": "Rolagens na mesa",
+      "modos": {
+        "animados": "Animados",
+        "rapidos": "Rápidos"
+      },
+      "ajuda": {
+        "animados": "Um d20 gira e para no resultado antes do dano aparecer. Com animações reduzidas, o resultado aparece na hora.",
+        "rapidos": "O resultado aparece na hora, sem animação."
+      }
     },
     "audio": {
       "titulo": "Áudio",
