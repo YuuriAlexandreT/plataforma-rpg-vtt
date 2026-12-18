@@ -16,7 +16,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "importar": "node ferramentas/importar.ts"
   },
   "dependencies": {
     "@vtt/protocol": "workspace:*"

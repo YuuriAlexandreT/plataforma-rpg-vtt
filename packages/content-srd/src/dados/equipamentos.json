@@ -1,0 +1,3595 @@
+[
+ {
+  "id": "acid",
+  "idDoSrd": "acid",
+  "nome": "Ácido",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Quando você realiza a ação Ataque, pode substituir um dos seus ataques por arremessar um frasco de Ácido. Escolha como alvo uma criatura ou objeto que você possa ver a até 6 metros de você. O alvo deve ser bem-sucedido em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e Bônus de Proficiência) ou sofrerá 2d6 de dano ácido.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "alchemists-fire",
+  "idDoSrd": "alchemists-fire",
+  "nome": "Fogo Alquímico",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Quando você realiza a ação Ataque, pode substituir um dos seus ataques por arremessar um frasco de Fogo Alquímico. Escolha como alvo uma criatura ou objeto que você possa ver a até 6 metros de você. O alvo deve ser bem-sucedido em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e Bônus de Proficiência) ou sofrerá 1d4 de dano de fogo e começará a queimar (veja “Glossário de Regras”).",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "alchemists-supplies",
+  "idDoSrd": "alchemists-supplies",
+  "nome": "Suprimentos de Alquimista",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 4,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "amulet",
+  "idDoSrd": "amulet",
+  "nome": "Amuleto",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Símbolo Sagrado"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Um Símbolo Sagrado assume uma das formas da tabela de Símbolo Sagrado e é adornado com joias ou pintado para canalizar magia divina. Um Clérigo ou Paladino pode usar um Símbolo Sagrado como Foco de Conjuração.\nA tabela indica se um Símbolo Sagrado precisa ser segurado, usado junto ao corpo ou ostentado em um tecido (como um tabardo ou estandarte) ou em um Escudo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "antitoxin",
+  "idDoSrd": "antitoxin",
+  "nome": "Antitoxina",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Com uma Ação Bônus, você pode beber um frasco de Antitoxina para ganhar Vantagem em testes de resistência para evitar ou encerrar a condição Envenenado por 1 hora.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "arrows",
+  "idDoSrd": "arrows",
+  "nome": "Flechas",
+  "categorias": [
+   "Munição"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "backpack",
+  "idDoSrd": "backpack",
+  "nome": "Mochila",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Uma Mochila comporta até 15 quilos em 30 litros. Ela também pode servir como alforje.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bagpipes",
+  "idDoSrd": "bagpipes",
+  "nome": "Gaita de Foles",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ball-bearings",
+  "idDoSrd": "ball-bearings",
+  "nome": "Esferas",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Com uma ação Utilizar, você pode derramar as Esferas da algibeira. Elas se espalham para cobrir uma área quadrada e plana com 3 metros de lado a até 3 metros de você. Uma criatura que entre nesta área pela primeira vez em um turno deve ser bem-sucedida em um teste de resistência de Destreza CD 10 ou ficará Caída. Leva 10 minutos para recolher as Esferas.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "barrel",
+  "idDoSrd": "barrel",
+  "nome": "Barril",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 35,
+  "descricao": "Um Barril comporta até 160 litros de líquido ou até 120 litros de produtos secos.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "basket",
+  "idDoSrd": "basket",
+  "nome": "Cesto",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 4,
+   "moeda": "pp"
+  },
+  "peso": 1,
+  "descricao": "Um Cesto comporta até 20 quilos em 60 litros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "battleaxe",
+  "idDoSrd": "battleaxe",
+  "nome": "Machado de Batalha",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": "1d10",
+   "propriedades": [
+    "Versátil"
+   ],
+   "maestria": "Derrubar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "bedroll",
+  "idDoSrd": "bedroll",
+  "nome": "Saco de dormir",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 3.5,
+  "descricao": "Um Saco de Dormir acomoda uma criatura Pequena ou Média. Enquanto estiver em um Saco de Dormir, você é automaticamente bem-sucedido em testes de resistência contra frio extremo (veja “Ferramentas de Jogo”).",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bell",
+  "idDoSrd": "bell",
+  "nome": "Sino",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Quando tocado com uma ação Utilizar, um Sino produz um som que pode ser ouvido a até 18 metros de distância.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "blanket",
+  "idDoSrd": "blanket",
+  "nome": "Cobertor",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 1.5,
+  "descricao": "Enquanto estiver enrolado em um cobertor, você tem Vantagem em testes de resistência contra frio extremo (veja “Ferramentas de Jogo”).",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "block-and-tackle",
+  "idDoSrd": "block-and-tackle",
+  "nome": "Roldanas e Polias",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "As Roldanas e Polias permitem que você erga até quatro vezes o peso que normalmente consegue levantar.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "blowgun",
+  "idDoSrd": "blowgun",
+  "nome": "Zarabatana",
+  "categorias": [
+   "Armas Marciais",
+   "Armas Marciais à Distância",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Recarga"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    7.5,
+    30
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "book",
+  "idDoSrd": "book",
+  "nome": "Livro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Um Livro contém ficção ou não ficção. Se você consultar um Livro de não ficção preciso sobre o tema dele, ganha um bônus de +5 em testes de Inteligência (Arcanismo, História, Natureza ou Religião) que fizer sobre esse tema.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bolts",
+  "idDoSrd": "bolts",
+  "nome": "Virotes",
+  "categorias": [
+   "Munição"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.75,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bottle-glass",
+  "idDoSrd": "bottle-glass",
+  "nome": "Garrafa, de vidro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Uma Garrafa de Vidro comporta até 0,75 litro.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "breastplate",
+  "idDoSrd": "breastplate",
+  "nome": "Peitoral",
+  "categorias": [
+   "Armadura",
+   "Armaduras Médias"
+  ],
+  "custo": {
+   "quantidade": 400,
+   "moeda": "po"
+  },
+  "peso": 10,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 14,
+   "somaDestreza": true,
+   "destrezaMaxima": 2,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "brewers-supplies",
+  "idDoSrd": "brewers-supplies",
+  "nome": "Suprimentos de Cervejeiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 20,
+   "moeda": "po"
+  },
+  "peso": 4.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bucket",
+  "idDoSrd": "bucket",
+  "nome": "Balde",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pc"
+  },
+  "peso": 1,
+  "descricao": "Um Balde comporta até 15 litros de conteúdo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bullets-firearm",
+  "idDoSrd": "bullets-firearm",
+  "nome": "Balas, Arma de Fogo",
+  "categorias": [
+   "Munição"
+  ],
+  "custo": {
+   "quantidade": 3,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "bullets-sling",
+  "idDoSrd": "bullets-sling",
+  "nome": "Balas, Funda",
+  "categorias": [
+   "Munição"
+  ],
+  "custo": {
+   "quantidade": 4,
+   "moeda": "pc"
+  },
+  "peso": 0.75,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "burglars-pack",
+  "idDoSrd": "burglars-pack",
+  "nome": "Pacote de Assaltante",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 16,
+   "moeda": "po"
+  },
+  "peso": 21,
+  "descricao": "Um Pacote de Assaltante contém os seguintes itens: Mochila, Esferas, Sino, 10 Velas, Pé de Cabra, Lanterna Coberta, 7 frascos de Óleo, 5 dias de Rações, Corda, Caixa de Fogo e Odre.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "calligraphers-supplies",
+  "idDoSrd": "calligraphers-supplies",
+  "nome": "Suprimentos de Calígrafo",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "caltrops",
+  "idDoSrd": "caltrops",
+  "nome": "Estrepes",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Com uma ação Utilizar, você pode espalhar os Estrepes do saco para cobrir uma área quadrada de 1,5 metro a até 1,5 metro de você. Uma criatura que entre nesta área pela primeira vez em um turno deve ser bem-sucedida em um teste de resistência de Destreza CD 15 ou sofrerá 1 de dano perfurante e terá o Deslocamento reduzido a 0 até o início do próximo turno dela. Leva 10 minutos para recolher os Estrepes.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "candle",
+  "idDoSrd": "candle",
+  "nome": "Vela",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pc"
+  },
+  "peso": 0,
+  "descricao": "Por 1 hora, uma Vela acesa emite Luz Plena em um raio de 1,5 metro e Penumbra por mais 1,5 metro.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "carpenters-tools",
+  "idDoSrd": "carpenters-tools",
+  "nome": "Ferramentas de Carpinteiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 8,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "cartographer-tools",
+  "idDoSrd": "cartographer-tools",
+  "nome": "Ferramentas de Cartógrafo",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "case-crossbow-bolt",
+  "idDoSrd": "case-crossbow-bolt",
+  "nome": "Estojo, Virotes de Besta",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Um Estojo de Virotes de Besta comporta até 20 Virotes.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "case-map-or-scroll",
+  "idDoSrd": "case-map-or-scroll",
+  "nome": "Estojo, Mapa ou Pergaminho",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Um Estojo de Mapas ou Pergaminhos comporta até 10 folhas de papel ou 5 folhas de pergaminho.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "chain",
+  "idDoSrd": "chain",
+  "nome": "Corrente",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "Com uma ação Utilizar, você pode enrolar uma Corrente em uma criatura não voluntária a até 1,5 metro de você que esteja com a condição Agarrado, Incapacitado ou Impedido, se for bem-sucedido em um teste de Força (Atletismo) CD 13. Se as pernas da criatura estiverem presas, ela fica com a condição Impedido até escapar. Escapar da Corrente exige que a criatura seja bem-sucedida em um teste de Destreza (Acrobacia) CD 18 com uma ação. Romper a Corrente exige um teste de Força (Atletismo) CD 20 bem-sucedido com uma ação.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "chain-mail",
+  "idDoSrd": "chain-mail",
+  "nome": "Cota de Malha",
+  "categorias": [
+   "Armadura",
+   "Armaduras Pesadas"
+  ],
+  "custo": {
+   "quantidade": 75,
+   "moeda": "po"
+  },
+  "peso": 27.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 16,
+   "somaDestreza": false,
+   "destrezaMaxima": 0,
+   "forcaMinima": 13,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "chain-shirt",
+  "idDoSrd": "chain-shirt",
+  "nome": "Camisão de Malha",
+  "categorias": [
+   "Armadura",
+   "Armaduras Médias"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 10,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 13,
+   "somaDestreza": true,
+   "destrezaMaxima": 2,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "chest",
+  "idDoSrd": "chest",
+  "nome": "Baú",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 12.5,
+  "descricao": "Um Baú comporta até 360 litros de conteúdo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "climbers-kit",
+  "idDoSrd": "climbers-kit",
+  "nome": "Kit de Escalada",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 6,
+  "descricao": "Um Kit de Escalada inclui ponteiras para botas, luvas, pítons e um arnês. Com uma ação Utilizar, você pode usar o Kit de Escalada para se ancorar; quando o fizer, não poderá cair mais de 7,5 metros do ponto de ancoragem e não poderá se mover mais de 7,5 metros dali sem desfazer a ancoragem com uma Ação Bônus.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "clothes-fine",
+  "idDoSrd": "clothes-fine",
+  "nome": "Roupas, finas",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "Roupas Finas são feitas de tecidos caros e adornadas com detalhes habilmente elaborados. Alguns eventos e locais só admitem pessoas vestindo essas roupas.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "clothes-travelers",
+  "idDoSrd": "clothes-travelers",
+  "nome": "Roupas, de viajante",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "Roupas de Viajante são vestimentas resistentes projetadas para viagens em diversos ambientes.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "club",
+  "idDoSrd": "club",
+  "nome": "Clava",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Leve"
+   ],
+   "maestria": "Lentidão",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "cobblers-tools",
+  "idDoSrd": "cobblers-tools",
+  "nome": "Ferramentas de Sapateiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "component-pouch",
+  "idDoSrd": "component-pouch",
+  "nome": "Bolsa de Componentes",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Uma Bolsa de Componentes é impermeável e cheia de compartimentos que guardam todos os componentes Materiais sem custo das suas magias.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "cooks-utensils",
+  "idDoSrd": "cooks-utensils",
+  "nome": "Utensílios de Cozinheiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 4,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "costume",
+  "idDoSrd": "costume",
+  "nome": "Fantasia",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "Enquanto estiver usando uma Fantasia, você tem Vantagem em qualquer teste de habilidade que fizer para se passar pela pessoa ou pelo tipo de pessoa que ela representa.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "crowbar",
+  "idDoSrd": "crowbar",
+  "nome": "Pé de cabra",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Usar um Pé de Cabra concede Vantagem em testes de Força nos quais a alavanca do Pé de Cabra possa ser aplicada.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "crystal",
+  "idDoSrd": "crystal",
+  "nome": "Cristal",
+  "categorias": [
+   "Focos Arcanos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "dagger",
+  "idDoSrd": "dagger",
+  "nome": "Adaga",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade",
+    "Leve",
+    "Arremesso"
+   ],
+   "maestria": "Talho",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "dart",
+  "idDoSrd": "dart",
+  "nome": "Dardo",
+  "categorias": [
+   "Armas à Distância",
+   "Armas Simples à Distância",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pc"
+  },
+  "peso": 0.13,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade",
+    "Arremesso"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "dice",
+  "idDoSrd": "dice",
+  "nome": "Dados",
+  "categorias": [
+   "Conjuntos de Jogo",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "diplomat-pack",
+  "idDoSrd": "diplomat-pack",
+  "nome": "Pacote de Diplomata",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 39,
+   "moeda": "po"
+  },
+  "peso": 19.5,
+  "descricao": "Um Pacote de Diplomata contém os seguintes itens: Baú, Roupas Finas, Tinta, 5 Canetas Tinteiro, Lâmpada, 2 Estojos de Mapas ou Pergaminhos, 4 frascos de Óleo, 5 folhas de Papel, 5 folhas de Pergaminho, Perfume e Caixa de Fogo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "disguise-kit",
+  "idDoSrd": "disguise-kit",
+  "nome": "Kit de Disfarce",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Outras Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "dragonchess",
+  "idDoSrd": "dragonchess",
+  "nome": "Xadrez Dracônico",
+  "categorias": [
+   "Conjuntos de Jogo",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "drum",
+  "idDoSrd": "drum",
+  "nome": "Tambor",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 6,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "dulcimer",
+  "idDoSrd": "dulcimer",
+  "nome": "Dulcimer",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "dungeoneer-pack",
+  "idDoSrd": "dungeoneer-pack",
+  "nome": "Pacote de Explorador",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 12,
+   "moeda": "po"
+  },
+  "peso": 27.5,
+  "descricao": "Um Pacote de Explorador contém os seguintes itens: Mochila, Estrepes, Pé de Cabra, 2 frascos de Óleo, 10 dias de Rações, Corda, Caixa de Fogo, 10 Tochas e Odre.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "emblem",
+  "idDoSrd": "emblem",
+  "nome": "Emblema",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Símbolo Sagrado"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Um Símbolo Sagrado assume uma das formas da tabela de Símbolo Sagrado e é adornado com joias ou pintado para canalizar magia divina. Um Clérigo ou Paladino pode usar um Símbolo Sagrado como Foco de Conjuração.\nA tabela indica se um Símbolo Sagrado precisa ser segurado, usado junto ao corpo ou ostentado em um tecido (como um tabardo ou estandarte) ou em um Escudo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "entertainers-pack",
+  "idDoSrd": "entertainers-pack",
+  "nome": "Pacote de Artista",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 40,
+   "moeda": "po"
+  },
+  "peso": 29.25,
+  "descricao": "Um Pacote de Artista contém os seguintes itens: Mochila, Saco de Dormir, Sino, Lanterna Furta-fogo, 3 Fantasias, Espelho, 8 frascos de Óleo, 9 dias de Rações, Caixa de Fogo e Odre.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "explorers-pack",
+  "idDoSrd": "explorers-pack",
+  "nome": "Pacote de Aventureiro",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 27.5,
+  "descricao": "Um Pacote de Aventureiro contém os seguintes itens: Mochila, Saco de Dormir, 2 frascos de Óleo, 10 dias de Rações, Corda, Caixa de Fogo, 10 Tochas e Odre.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "flail",
+  "idDoSrd": "flail",
+  "nome": "Mangual",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [],
+   "maestria": "Drenar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "flask",
+  "idDoSrd": "flask",
+  "nome": "Frasco",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pc"
+  },
+  "peso": 0.5,
+  "descricao": "Um Frasco comporta até 0,5 litro.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "flute",
+  "idDoSrd": "flute",
+  "nome": "Flauta",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "forgery-kit",
+  "idDoSrd": "forgery-kit",
+  "nome": "Kit de Falsificação",
+  "categorias": [
+   "Outras Ferramentas",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "glaive",
+  "idDoSrd": "glaive",
+  "nome": "Glaive",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 20,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Alcance",
+    "Duas Mãos"
+   ],
+   "maestria": "Raspão",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "glassblowers-tools",
+  "idDoSrd": "glassblowers-tools",
+  "nome": "Ferramentas de Vidreiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "grappling-hook",
+  "idDoSrd": "grappling-hook",
+  "nome": "Arpéu",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "Com uma ação Utilizar, você pode arremessar o Arpéu em um parapeito, uma saliência ou outro apoio a até 15 metros de você, e o gancho se prende se você for bem-sucedido em um teste de Destreza (Acrobacia) CD 13. Se você tiver amarrado uma Corda ao gancho, poderá então escalá-la.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "greataxe",
+  "idDoSrd": "greataxe",
+  "nome": "Machado Grande",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 3.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d12",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Duas Mãos"
+   ],
+   "maestria": "Trespassar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "greatclub",
+  "idDoSrd": "greatclub",
+  "nome": "Clava Grande",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pp"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Duas Mãos"
+   ],
+   "maestria": "Empurrar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "greatsword",
+  "idDoSrd": "greatsword",
+  "nome": "Montante",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": {
+   "dano": "2d6",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Duas Mãos"
+   ],
+   "maestria": "Raspão",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "halberd",
+  "idDoSrd": "halberd",
+  "nome": "Alabarda",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 20,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Alcance",
+    "Duas Mãos"
+   ],
+   "maestria": "Trespassar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "half-plate-armor",
+  "idDoSrd": "half-plate-armor",
+  "nome": "Meia-Armadura",
+  "categorias": [
+   "Armadura",
+   "Armaduras Médias"
+  ],
+  "custo": {
+   "quantidade": 750,
+   "moeda": "po"
+  },
+  "peso": 20,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 15,
+   "somaDestreza": true,
+   "destrezaMaxima": 2,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "hand-crossbow",
+  "idDoSrd": "hand-crossbow",
+  "nome": "Besta de Mão",
+  "categorias": [
+   "Armas Marciais à Distância",
+   "Armas Marciais",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 75,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Leve",
+    "Recarga"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    9,
+    36
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "handaxe",
+  "idDoSrd": "handaxe",
+  "nome": "Machadinha",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Leve",
+    "Arremesso"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "healers-kit",
+  "idDoSrd": "healers-kit",
+  "nome": "Kit de Curandeiro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "Um Kit de Curandeiro tem dez usos. Com uma ação Utilizar, você pode gastar um dos usos para estabilizar uma criatura Inconsciente com 0 Pontos de Vida sem precisar fazer um teste de Sabedoria (Medicina).",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "heavy-crossbow",
+  "idDoSrd": "heavy-crossbow",
+  "nome": "Besta Pesada",
+  "categorias": [
+   "Armas Marciais à Distância",
+   "Armas Marciais",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 9,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Pesada",
+    "Recarga",
+    "Duas Mãos"
+   ],
+   "maestria": "Empurrar",
+   "alcance": [
+    30,
+    120
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "herbalism-kit",
+  "idDoSrd": "herbalism-kit",
+  "nome": "Kit de Herbalismo",
+  "categorias": [
+   "Outras Ferramentas",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "hide-armor",
+  "idDoSrd": "hide-armor",
+  "nome": "Gibão de Peles",
+  "categorias": [
+   "Armadura",
+   "Armaduras Leves"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 6,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 12,
+   "somaDestreza": true,
+   "destrezaMaxima": 2,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "holy-water",
+  "idDoSrd": "holy-water",
+  "nome": "Água Benta",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Quando você realiza a ação Ataque, pode substituir um dos seus ataques por arremessar um frasco de Água Benta. Escolha como alvo uma criatura que você possa ver a até 6 metros de você. O alvo deve ser bem-sucedido em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e Bônus de Proficiência) ou sofrerá 2d8 de dano radiante se for um Corruptor ou um Morto-vivo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "horn",
+  "idDoSrd": "horn",
+  "nome": "Trompa",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 3,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "hunting-trap",
+  "idDoSrd": "hunting-trap",
+  "nome": "Armadilha de Caça",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 12.5,
+  "descricao": "Com uma ação Utilizar, você pode armar uma Armadilha de Caça, que é um anel de aço serrilhado que se fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é presa por uma corrente pesada a um objeto imóvel, como uma árvore ou uma estaca cravada no chão. Uma criatura que pise na placa deve ser bem-sucedida em um teste de resistência de Destreza CD 13 ou sofrerá 1d4 de dano perfurante e terá o Deslocamento reduzido a 0 até o início do próximo turno dela. Depois disso, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 90 centímetros). Uma criatura pode usar a ação dela para realizar um teste de Força (Atletismo) CD 13, libertando a si mesma ou outra criatura ao seu alcance com um sucesso. Cada teste que falhar causa 1 de dano perfurante à criatura presa.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ink",
+  "idDoSrd": "ink",
+  "nome": "Tinta",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "A Tinta vem em um frasco de 30 mililitros, que fornece tinta suficiente para escrever cerca de 500 páginas.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ink-pen",
+  "idDoSrd": "ink-pen",
+  "nome": "Caneta Tinteiro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pc"
+  },
+  "peso": 0,
+  "descricao": "Usando Tinta, uma Caneta Tinteiro serve para escrever ou desenhar.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "javelin",
+  "idDoSrd": "javelin",
+  "nome": "Azagaia",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Arremesso"
+   ],
+   "maestria": "Lentidão",
+   "alcance": [
+    9,
+    36
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "jewelers-tools",
+  "idDoSrd": "jewelers-tools",
+  "nome": "Ferramentas de Joalheiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "jug",
+  "idDoSrd": "jug",
+  "nome": "Jarra",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pc"
+  },
+  "peso": 2,
+  "descricao": "Uma Jarra comporta até 4 litros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ladder",
+  "idDoSrd": "ladder",
+  "nome": "Escada",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 12.5,
+  "descricao": "Uma Escada tem 3 metros de altura. Você precisa escalar para subir ou descer por ela. Lâmpada (5 pp)",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "lamp",
+  "idDoSrd": "lamp",
+  "nome": "Lâmpada",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Lâmpada queima Óleo como combustível para emitir Luz Plena em um raio de 4,5 metros e Penumbra por mais 9 metros",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "lance",
+  "idDoSrd": "lance",
+  "nome": "Lança de Montaria",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Alcance",
+    "Duas Mãos"
+   ],
+   "maestria": "Derrubar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "lantern-bullseye",
+  "idDoSrd": "lantern-bullseye",
+  "nome": "Lanterna, Furta-fogo",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Uma Lanterna Furta-fogo queima Óleo como combustível para emitir Luz Plena em um Cone de 18 metros e Penumbra por mais 18 metros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "lantern-hooded",
+  "idDoSrd": "lantern-hooded",
+  "nome": "Lanterna, Coberta",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Uma Lanterna Coberta queima Óleo como combustível para emitir Luz Plena em um raio de 9 metros e Penumbra por mais 9 metros. Com uma Ação Bônus, você pode baixar a cobertura, reduzindo a luz a Penumbra em um raio de 1,5 metro, ou levantá-la novamente.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "leather-armor",
+  "idDoSrd": "leather-armor",
+  "nome": "Armadura de Couro",
+  "categorias": [
+   "Armadura",
+   "Armaduras Leves"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 11,
+   "somaDestreza": true,
+   "destrezaMaxima": null,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "leatherworkers-tools",
+  "idDoSrd": "leatherworkers-tools",
+  "nome": "Ferramentas de Coureiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "light-crossbow",
+  "idDoSrd": "light-crossbow",
+  "nome": "Besta Leve",
+  "categorias": [
+   "Armas à Distância",
+   "Armas Simples à Distância",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Recarga",
+    "Duas Mãos"
+   ],
+   "maestria": "Lentidão",
+   "alcance": [
+    24,
+    96
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "light-hammer",
+  "idDoSrd": "light-hammer",
+  "nome": "Martelo Leve",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Leve",
+    "Arremesso"
+   ],
+   "maestria": "Talho",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "lock",
+  "idDoSrd": "lock",
+  "nome": "Fechadura",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Fechadura vem com uma chave. Sem a chave, uma criatura pode usar Ferramentas de Ladrão para abrir esta Fechadura com um teste de Destreza (Prestidigitação) CD 15 bem-sucedido.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "longbow",
+  "idDoSrd": "longbow",
+  "nome": "Arco Longo",
+  "categorias": [
+   "Armas Marciais à Distância",
+   "Armas Marciais",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Pesada",
+    "Duas Mãos"
+   ],
+   "maestria": "Lentidão",
+   "alcance": [
+    45,
+    180
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "longsword",
+  "idDoSrd": "longsword",
+  "nome": "Espada Longa",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": "1d10",
+   "propriedades": [
+    "Versátil"
+   ],
+   "maestria": "Drenar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "lute",
+  "idDoSrd": "lute",
+  "nome": "Alaúde",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 35,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "lyre",
+  "idDoSrd": "lyre",
+  "nome": "Lira",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "mace",
+  "idDoSrd": "mace",
+  "nome": "Maça",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [],
+   "maestria": "Drenar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "magnifying-glass",
+  "idDoSrd": "magnifying-glass",
+  "nome": "Lente de Aumento",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 100,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Uma Lente de Aumento concede Vantagem em qualquer teste de habilidade feito para avaliar ou inspecionar um item muito detalhado. Acender um fogo com uma Lente de Aumento exige luz tão intensa quanto a luz solar para focar, material inflamável para pegar fogo e cerca de 5 minutos para o fogo se acender.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "manacles",
+  "idDoSrd": "manacles",
+  "nome": "Grilhões",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "Com uma ação Utilizar, você pode usar Grilhões para prender uma criatura não voluntária Pequena ou Média a até 1,5 metro de você que esteja com a condição Agarrado, Incapacitado ou Impedido, se for bem-sucedido em um teste de Destreza (Prestidigitação) CD 13. Enquanto presa, a criatura tem Desvantagem em jogadas de ataque e fica Impedida se os Grilhões estiverem presos a uma corrente ou gancho fixo. Escapar dos Grilhões exige um teste de Destreza (Prestidigitação) CD 20 bem-sucedido com uma ação. Rompê-los exige um teste de Força (Atletismo) CD 25 bem-sucedido com uma ação.\nCada par de Grilhões vem com uma chave. Sem a chave, uma criatura pode usar Ferramentas de Ladrão para abrir a fechadura dos Grilhões com um teste de Destreza (Prestidigitação) CD 15 bem-sucedido.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "masons-tools",
+  "idDoSrd": "masons-tools",
+  "nome": "Ferramentas de Pedreiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 4,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "map",
+  "idDoSrd": "map",
+  "nome": "Mapa",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Se você consultar um Mapa preciso, ganha um bônus de +5 em testes de Sabedoria (Sobrevivência) que fizer para encontrar o caminho no lugar representado nele.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "mirror",
+  "idDoSrd": "mirror",
+  "nome": "Espelho",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 0.25,
+  "descricao": "Um Espelho de mão de aço é útil para cuidados pessoais, mas também para espiar atrás de cantos e refletir luz como sinal.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "maul",
+  "idDoSrd": "maul",
+  "nome": "Malho",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": {
+   "dano": "2d6",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Duas Mãos"
+   ],
+   "maestria": "Derrubar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "morningstar",
+  "idDoSrd": "morningstar",
+  "nome": "Maça Estrela",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [],
+   "maestria": "Drenar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "musket",
+  "idDoSrd": "musket",
+  "nome": "Mosquete",
+  "categorias": [
+   "Armas Marciais à Distância",
+   "Armas Marciais",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 500,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d12",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Recarga",
+    "Duas Mãos"
+   ],
+   "maestria": "Lentidão",
+   "alcance": [
+    12,
+    36
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "navigators-tools",
+  "idDoSrd": "navigators-tools",
+  "nome": "Ferramentas de Navegador",
+  "categorias": [
+   "Outras Ferramentas",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "needles",
+  "idDoSrd": "needles",
+  "nome": "Agulhas",
+  "categorias": [
+   "Munição"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "net",
+  "idDoSrd": "net",
+  "nome": "Rede",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "Quando você realiza a ação Ataque, pode substituir um dos seus ataques por arremessar uma Rede. Escolha como alvo uma criatura que você possa ver a até 4,5 metros de você. O alvo deve ser bem-sucedido em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e Bônus de Proficiência) ou ficará com a condição Impedido até escapar. O alvo é automaticamente bem-sucedido se for Enorme ou maior.\nPara escapar, o alvo ou uma criatura a até 1,5 metro dele deve usar uma ação para realizar um teste de Força (Atletismo) CD 10, libertando a criatura Impedida com um sucesso. Destruir a Rede (CA 10; 5 PV; Imunidade a dano de concussão, veneno e psíquico) também liberta o alvo, encerrando o efeito.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "oil",
+  "idDoSrd": "oil",
+  "nome": "Óleo",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 0.5,
+  "descricao": "Você pode encharcar uma criatura, objeto ou espaço com Óleo ou usá-lo como combustível, conforme detalhado abaixo.\n**Encharcar uma Criatura ou um Objeto.** Quando você realiza a ação Ataque, pode substituir um dos seus ataques por arremessar um frasco de Óleo. Escolha como alvo uma criatura ou objeto a até 6 metros de você. O alvo deve ser bem-sucedido em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e Bônus de Proficiência) ou ficará coberto de óleo. Se o alvo sofrer dano de fogo antes que o óleo seque (após 1 minuto), ele sofre 5 de dano de fogo adicional do óleo em chamas.\n**Encharcar um Espaço.** Você pode realizar a ação Utilizar para despejar um frasco de Óleo em um solo plano e cobrir uma área quadrada de 1,5 metro a até 1,5 metro de você. Se aceso, o óleo queima até o final do turno 2 rodadas após ter sido aceso (ou 12 segundos) e causa 5 de dano de fogo a qualquer criatura que entre na área ou termine o turno nela. Uma criatura pode sofrer esse dano apenas uma vez por turno.\n**Combustível.**  O Óleo serve como combustível para Lâmpadas e Lanternas. Uma vez aceso, um frasco de Óleo queima por 6 horas em uma Lâmpada ou Lanterna. Essa duração não precisa ser consecutiva; você pode apagar o Óleo em chamas (com uma ação Utilizar) e reacendê-lo até que tenha queimado por um total de 6 horas",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "orb",
+  "idDoSrd": "orb",
+  "nome": "Orbe",
+  "categorias": [
+   "Focos Arcanos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 20,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "padded-armor",
+  "idDoSrd": "padded-armor",
+  "nome": "Armadura Acolchoada",
+  "categorias": [
+   "Armadura",
+   "Armaduras Leves"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 4,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 11,
+   "somaDestreza": true,
+   "destrezaMaxima": null,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "painters-supplies",
+  "idDoSrd": "painters-supplies",
+  "nome": "Suprimentos de Pintor",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "pan-flute",
+  "idDoSrd": "pan-flute",
+  "nome": "Flauta de Pã",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 12,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "paper",
+  "idDoSrd": "paper",
+  "nome": "Papel",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "Uma folha de Papel comporta cerca de 250 palavras escritas à mão.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "parchment",
+  "idDoSrd": "parchment",
+  "nome": "Pergaminho",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "Uma folha de Pergaminho comporta cerca de 250 palavras escritas à mão.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "perfume",
+  "idDoSrd": "perfume",
+  "nome": "Perfume",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "O Perfume vem em um frasco de 120 mililitros. Por 1 hora após aplicar o Perfume em si mesmo, você tem Vantagem em testes de Carisma (Persuasão) feitos para influenciar um Humanoide Indiferente a até 1,5 metro de você.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "pike",
+  "idDoSrd": "pike",
+  "nome": "Lança Longa",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 9,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Pesada",
+    "Alcance",
+    "Duas Mãos"
+   ],
+   "maestria": "Empurrar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "pistol",
+  "idDoSrd": "pistol",
+  "nome": "Pistola",
+  "categorias": [
+   "Armas Marciais à Distância",
+   "Armas Marciais",
+   "Armas à Distância",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 250,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d10",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Recarga"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    9,
+    27
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "poisoners-kit",
+  "idDoSrd": "poisoners-kit",
+  "nome": "Kit de Envenenador",
+  "categorias": [
+   "Outras Ferramentas",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "plate-armor",
+  "idDoSrd": "plate-armor",
+  "nome": "Armadura de Placas",
+  "categorias": [
+   "Armadura",
+   "Armaduras Pesadas"
+  ],
+  "custo": {
+   "quantidade": 1500,
+   "moeda": "po"
+  },
+  "peso": 32.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 18,
+   "somaDestreza": false,
+   "destrezaMaxima": 0,
+   "forcaMinima": 15,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "playing-cards",
+  "idDoSrd": "playing-cards",
+  "nome": "Baralho",
+  "categorias": [
+   "Conjuntos de Jogo",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "poison-basic",
+  "idDoSrd": "poison-basic",
+  "nome": "Veneno, Básico",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 100,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Com uma Ação Bônus, você pode usar um frasco de Veneno Básico para revestir uma arma ou até três peças de munição. Uma criatura que sofra dano perfurante ou cortante da arma ou munição envenenada sofre 1d4 de dano de veneno adicional. Uma vez aplicado, o veneno mantém a potência por 1 minuto ou até que seu dano seja causado, o que ocorrer primeiro.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "pole",
+  "idDoSrd": "pole",
+  "nome": "Vara",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pc"
+  },
+  "peso": 3.5,
+  "descricao": "Uma Vara tem 3 metros de comprimento. Você pode usá-la para tocar algo a até 3 metros de distância. Se precisar fazer um teste de Força (Atletismo) como parte de um Salto em Altura ou em Distância, pode usar a Vara para saltar com apoio, concedendo a si mesmo Vantagem no teste.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "pot-iron",
+  "idDoSrd": "pot-iron",
+  "nome": "Panela, de Ferro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "Uma Panela de Ferro comporta até 4 litros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "potion-of-healing",
+  "idDoSrd": "potion-of-healing",
+  "nome": "Poção de Cura",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 0.25,
+  "descricao": "Esta poção é um item mágico. Com uma Ação Bônus, você pode bebê-la ou administrá-la a outra criatura a até 1,5 metro de você. A criatura que beber o líquido vermelho mágico deste frasco recupera 2d4 + 2 Pontos de Vida.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "potters-tools",
+  "idDoSrd": "potters-tools",
+  "nome": "Ferramentas de Oleiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "pouch",
+  "idDoSrd": "pouch",
+  "nome": "Algibeira",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Algibeira comporta até 3 quilos em 6 litros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "priests-pack",
+  "idDoSrd": "priests-pack",
+  "nome": "Pacote de Sacerdote",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 33,
+   "moeda": "po"
+  },
+  "peso": 14.5,
+  "descricao": "Um Pacote de Sacerdote contém os seguintes itens: Mochila, Cobertor, Água Benta, Lâmpada, 7 dias de Rações, Manto e Caixa de Fogo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "quarterstaff",
+  "idDoSrd": "quarterstaff",
+  "nome": "Bordão",
+  "categorias": [
+   "Focos Arcanos",
+   "Focos Druídicos",
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pp"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": "1d8",
+   "propriedades": [
+    "Versátil"
+   ],
+   "maestria": "Derrubar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "quiver",
+  "idDoSrd": "quiver",
+  "nome": "Aljava",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Aljava comporta até 20 Flechas.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ram-portable",
+  "idDoSrd": "ram-portable",
+  "nome": "Aríete, Portátil",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 4,
+   "moeda": "po"
+  },
+  "peso": 17.5,
+  "descricao": "Você pode usar um Aríete Portátil para arrombar portas. Ao fazer isso, você ganha um bônus de +4 no teste de Força. Outro personagem pode ajudá-lo a usar o aríete, concedendo-lhe Vantagem nesse teste.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "rapier",
+  "idDoSrd": "rapier",
+  "nome": "Rapieira",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade"
+   ],
+   "maestria": "Afligir",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "rations",
+  "idDoSrd": "rations",
+  "nome": "Rações",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 1,
+  "descricao": "As Rações consistem em alimentos prontos para viagem, incluindo carne seca, frutas desidratadas, biscoitos duros e nozes. Veja “Desnutrição” no “Glossário de Regras” para os riscos de não comer.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "reliquary",
+  "idDoSrd": "reliquary",
+  "nome": "Relicário",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Símbolo Sagrado"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "Um Símbolo Sagrado assume uma das formas da tabela de Símbolo Sagrado e é adornado com joias ou pintado para canalizar magia divina. Um Clérigo ou Paladino pode usar um Símbolo Sagrado como Foco de Conjuração.\nA tabela indica se um Símbolo Sagrado precisa ser segurado, usado junto ao corpo ou ostentado em um tecido (como um tabardo ou estandarte) ou em um Escudo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "ring-mail",
+  "idDoSrd": "ring-mail",
+  "nome": "Cota de Anéis",
+  "categorias": [
+   "Armadura",
+   "Armaduras Pesadas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 20,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 14,
+   "somaDestreza": false,
+   "destrezaMaxima": 0,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "robe",
+  "idDoSrd": "robe",
+  "nome": "Manto",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "Um Manto tem significado profissional ou cerimonial. Alguns eventos e locais só admitem pessoas vestindo um Manto com certas cores ou símbolos.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "rod",
+  "idDoSrd": "rod",
+  "nome": "Bastão",
+  "categorias": [
+   "Focos Arcanos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "rope",
+  "idDoSrd": "rope",
+  "nome": "Corda",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Com uma ação Utilizar, você pode fazer um nó com a Corda se for bem-sucedido em um teste de Destreza (Prestidigitação) CD 10. A Corda pode ser rompida com um teste de Força (Atletismo) CD 20 bem-sucedido.\n Você só pode prender uma criatura não voluntária com a Corda se ela estiver com a condição Agarrado, Incapacitado ou Impedido. Se as pernas da criatura estiverem presas, ela fica com a condição Impedido até escapar. Escapar da Corda exige que a criatura seja bem-sucedida em um teste de Destreza (Acrobacia) CD 15 com uma ação.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "sack",
+  "idDoSrd": "sack",
+  "nome": "Saco",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pc"
+  },
+  "peso": 0.25,
+  "descricao": "Um Saco comporta até 15 quilos em 30 litros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "scale-mail",
+  "idDoSrd": "scale-mail",
+  "nome": "Brunea",
+  "categorias": [
+   "Armadura",
+   "Armaduras Médias"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 22.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 14,
+   "somaDestreza": true,
+   "destrezaMaxima": 2,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "scholars-pack",
+  "idDoSrd": "scholars-pack",
+  "nome": "Pacote de Estudioso",
+  "categorias": [
+   "Equipamento de Aventura",
+   "Pacotes de Equipamento"
+  ],
+  "custo": {
+   "quantidade": 40,
+   "moeda": "po"
+  },
+  "peso": 11,
+  "descricao": "Um Pacote de Estudioso contém os seguintes itens: Mochila, Livro, Tinta, Caneta Tinteiro, Lâmpada, 10 frascos de Óleo, 10 folhas de Pergaminho e Caixa de Fogo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "scimitar",
+  "idDoSrd": "scimitar",
+  "nome": "Cimitarra",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade",
+    "Leve"
+   ],
+   "maestria": "Talho",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "shawm",
+  "idDoSrd": "shawm",
+  "nome": "Charamela",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "shield",
+  "idDoSrd": "shield",
+  "nome": "Escudo",
+  "categorias": [
+   "Armadura",
+   "Escudos"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 3,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 2,
+   "somaDestreza": false,
+   "destrezaMaxima": 0,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "shortbow",
+  "idDoSrd": "shortbow",
+  "nome": "Arco Curto",
+  "categorias": [
+   "Armas à Distância",
+   "Armas Simples à Distância",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição",
+    "Duas Mãos"
+   ],
+   "maestria": "Afligir",
+   "alcance": [
+    24,
+    96
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "shortsword",
+  "idDoSrd": "shortsword",
+  "nome": "Espada Curta",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade",
+    "Leve"
+   ],
+   "maestria": "Afligir",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "shovel",
+  "idDoSrd": "shovel",
+  "nome": "Pá",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Trabalhando por 1 hora, você pode usar uma Pá para cavar um buraco com 1,5 metro de cada lado em solo ou material semelhante.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "sickle",
+  "idDoSrd": "sickle",
+  "nome": "Foice Curta",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Leve"
+   ],
+   "maestria": "Talho",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "signal-whistle",
+  "idDoSrd": "signal-whistle",
+  "nome": "Apito",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pc"
+  },
+  "peso": 0,
+  "descricao": "Quando soprado com uma ação Utilizar, um Apito produz um som que pode ser ouvido a até 180 metros de distância.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "sling",
+  "idDoSrd": "sling",
+  "nome": "Funda",
+  "categorias": [
+   "Armas à Distância",
+   "Armas Simples à Distância",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Munição"
+   ],
+   "maestria": "Lentidão",
+   "alcance": [
+    9,
+    36
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "smiths-tools",
+  "idDoSrd": "smiths-tools",
+  "nome": "Ferramentas de Ferreiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 20,
+   "moeda": "po"
+  },
+  "peso": 4,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "spear",
+  "idDoSrd": "spear",
+  "nome": "Lança",
+  "categorias": [
+   "Armas Corpo a Corpo",
+   "Armas Simples Corpo a Corpo",
+   "Armas Simples",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d6",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": "1d8",
+   "propriedades": [
+    "Arremesso",
+    "Versátil"
+   ],
+   "maestria": "Drenar",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "spellbook",
+  "idDoSrd": "spellbook",
+  "nome": "Grimório",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "Essencial para os magos, um grimório é um tomo encadernado em couro com 100 páginas de velino em branco, próprias para registrar magias.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "spell-scroll-cantrip",
+  "idDoSrd": "spell-scroll-cantrip",
+  "nome": "Pergaminho de Magia, Truque",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Um *Pergaminho de Magia* (Truque) ou *Pergaminho de Magia* (1º Nível) é um item mágico que traz as palavras de um truque ou de uma magia de 1º nível, respectivamente, determinados pelo criador do pergaminho. Se a magia estiver na lista de magias da sua classe, você pode ler o pergaminho e conjurar a magia usando o tempo de conjuração normal dela e sem fornecer quaisquer componentes Materiais.\nSe a magia exigir um teste de resistência ou uma jogada de ataque, a CD de resistência à magia é 13 e o bônus de ataque é +5. O pergaminho se desintegra quando a conjuração é concluída.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "spell-scroll-level-1",
+  "idDoSrd": "spell-scroll-level-1",
+  "nome": "Pergaminho de Magia, Nível 1",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Um *Pergaminho de Magia* (Truque) ou *Pergaminho de Magia* (1º Nível) é um item mágico que traz as palavras de um truque ou de uma magia de 1º nível, respectivamente, determinados pelo criador do pergaminho. Se a magia estiver na lista de magias da sua classe, você pode ler o pergaminho e conjurar a magia usando o tempo de conjuração normal dela e sem fornecer quaisquer componentes Materiais.\nSe a magia exigir um teste de resistência ou uma jogada de ataque, a CD de resistência à magia é 13 e o bônus de ataque é +5. O pergaminho se desintegra quando a conjuração é concluída.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "spikes-iron",
+  "idDoSrd": "spikes-iron",
+  "nome": "Cravos, de Ferro",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "Cravos de Ferro vêm em pacotes de dez. Com uma ação Utilizar, você pode usar um objeto contundente, como um Martelo Leve, para cravar um deles em madeira, terra ou material semelhante. Você pode fazer isso para travar uma porta ou para depois amarrar uma Corda ou Corrente ao Cravo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "splint-armor",
+  "idDoSrd": "splint-armor",
+  "nome": "Cota de Talas",
+  "categorias": [
+   "Armadura",
+   "Armaduras Pesadas"
+  ],
+  "custo": {
+   "quantidade": 200,
+   "moeda": "po"
+  },
+  "peso": 30,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 17,
+   "somaDestreza": false,
+   "destrezaMaxima": 0,
+   "forcaMinima": 15,
+   "desvantagemEmFurtividade": true
+  }
+ },
+ {
+  "id": "sprig-of-mistletoe",
+  "idDoSrd": "sprig-of-mistletoe",
+  "nome": "Ramo de Visco",
+  "categorias": [
+   "Focos Druídicos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "spyglass",
+  "idDoSrd": "spyglass",
+  "nome": "Luneta",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1000,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "Objetos vistos através de uma Luneta são ampliados para o dobro do tamanho.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "staff",
+  "idDoSrd": "staff",
+  "nome": "Cajado",
+  "categorias": [
+   "Focos Arcanos",
+   "Equipamento de Aventura",
+   "Focos Druídicos"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "string",
+  "idDoSrd": "string",
+  "nome": "Barbante",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pp"
+  },
+  "peso": 0,
+  "descricao": "O Barbante tem 3 metros de comprimento. Você pode fazer um nó nele com uma ação Utilizar.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "studded-leather-armor",
+  "idDoSrd": "studded-leather-armor",
+  "nome": "Armadura de Couro Batido",
+  "categorias": [
+   "Armadura",
+   "Armaduras Leves"
+  ],
+  "custo": {
+   "quantidade": 45,
+   "moeda": "po"
+  },
+  "peso": 6.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": {
+   "ca": 12,
+   "somaDestreza": true,
+   "destrezaMaxima": null,
+   "forcaMinima": 0,
+   "desvantagemEmFurtividade": false
+  }
+ },
+ {
+  "id": "tent",
+  "idDoSrd": "tent",
+  "nome": "Tenda",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 10,
+  "descricao": "Uma Tenda acomoda até duas criaturas Pequenas ou Médias para dormir.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "thieves-tools",
+  "idDoSrd": "thieves-tools",
+  "nome": "Ferramentas de Ladrão",
+  "categorias": [
+   "Outras Ferramentas",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 25,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "three-dragon-ante",
+  "idDoSrd": "three-dragon-ante",
+  "nome": "Aposta dos Três Dragões",
+  "categorias": [
+   "Conjuntos de Jogo",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "tinderbox",
+  "idDoSrd": "tinderbox",
+  "nome": "Caixa de fogo",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "pp"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Caixa de Fogo é um pequeno recipiente que contém pederneira, pedaço de aço e material inflamável (normalmente tecido seco embebido em óleo leve) usados para acender um fogo. Usá-la para acender uma Vela, Lâmpada, Lanterna ou Tocha — ou qualquer outra coisa com combustível exposto — requer uma Ação Bônus. Acender qualquer outro fogo leva 1 minuto.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "tinkers-tools",
+  "idDoSrd": "tinkers-tools",
+  "nome": "Ferramentas de Funileiro",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 50,
+   "moeda": "po"
+  },
+  "peso": 5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "torch",
+  "idDoSrd": "torch",
+  "nome": "Tocha",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "pc"
+  },
+  "peso": 0.5,
+  "descricao": "Uma Tocha queima por 1 hora, emitindo Luz Plena em um raio de 6 metros e Penumbra por mais 6 metros. Quando você realiza a ação Ataque, pode atacar com a Tocha, usando-a como uma arma Simples Corpo a Corpo. Ao ser atingido, o alvo sofre 1 de dano de fogo.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "trident",
+  "idDoSrd": "trident",
+  "nome": "Tridente",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 2,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": "1d10",
+   "propriedades": [
+    "Arremesso",
+    "Versátil"
+   ],
+   "maestria": "Derrubar",
+   "alcance": [
+    6,
+    18
+   ]
+  },
+  "armadura": null
+ },
+ {
+  "id": "vial",
+  "idDoSrd": "vial",
+  "nome": "Ampola",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 0,
+  "descricao": "Um Frasco comporta até 120 mililitros.",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "viol",
+  "idDoSrd": "viol",
+  "nome": "Viola",
+  "categorias": [
+   "Instrumentos Musicais",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 30,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "wand",
+  "idDoSrd": "wand",
+  "nome": "Varinha",
+  "categorias": [
+   "Focos Arcanos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "warhammer",
+  "idDoSrd": "warhammer",
+  "nome": "Martelo de Guerra",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 15,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Concussão",
+   "danoComDuasMaos": "1d10",
+   "propriedades": [
+    "Versátil"
+   ],
+   "maestria": "Empurrar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "war-pick",
+  "idDoSrd": "war-pick",
+  "nome": "Picareta de Guerra",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 5,
+   "moeda": "po"
+  },
+  "peso": 1,
+  "descricao": "",
+  "arma": {
+   "dano": "1d8",
+   "tipoDeDano": "Perfurante",
+   "danoComDuasMaos": "1d10",
+   "propriedades": [
+    "Versátil"
+   ],
+   "maestria": "Drenar",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "waterskin",
+  "idDoSrd": "waterskin",
+  "nome": "Odre",
+  "categorias": [
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "pp"
+  },
+  "peso": 2.5,
+  "descricao": "Um Odre comporta até 2 litros. Se não beber água suficiente, você corre risco de desidratação (veja “Glossário de Regras”).",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "weavers-tools",
+  "idDoSrd": "weavers-tools",
+  "nome": "Ferramentas de Tecelão",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "whip",
+  "idDoSrd": "whip",
+  "nome": "Chicote",
+  "categorias": [
+   "Armas Marciais Corpo a Corpo",
+   "Armas Marciais",
+   "Armas Corpo a Corpo",
+   "Armas"
+  ],
+  "custo": {
+   "quantidade": 2,
+   "moeda": "po"
+  },
+  "peso": 1.5,
+  "descricao": "",
+  "arma": {
+   "dano": "1d4",
+   "tipoDeDano": "Cortante",
+   "danoComDuasMaos": null,
+   "propriedades": [
+    "Acuidade",
+    "Alcance"
+   ],
+   "maestria": "Lentidão",
+   "alcance": null
+  },
+  "armadura": null
+ },
+ {
+  "id": "woodcarvers-tools",
+  "idDoSrd": "woodcarvers-tools",
+  "nome": "Ferramentas de Entalhador",
+  "categorias": [
+   "Ferramentas de Artesão",
+   "Ferramentas"
+  ],
+  "custo": {
+   "quantidade": 1,
+   "moeda": "po"
+  },
+  "peso": 2.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ },
+ {
+  "id": "yew-wand",
+  "idDoSrd": "yew-wand",
+  "nome": "Varinha de Teixo",
+  "categorias": [
+   "Focos Druídicos",
+   "Equipamento de Aventura"
+  ],
+  "custo": {
+   "quantidade": 10,
+   "moeda": "po"
+  },
+  "peso": 0.5,
+  "descricao": "",
+  "arma": null,
+  "armadura": null
+ }
+]
