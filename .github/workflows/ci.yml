@@ -14,6 +14,9 @@ concurrency:
 
 env:
   TURBO_TELEMETRY_DISABLED: "1"
+  # O checkout só cria a branch do PR; a base existe como origin/<base>. Sem isso,
+  # o turbo --affected não acha a base e roda tudo.
+  TURBO_SCM_BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
 
 # Num PR de tarefa, tipos, testes e interface rodam só nos módulos que o PR
 # afeta (e nos que dependem deles), pelo turbo --affected. Na main e no PR de
