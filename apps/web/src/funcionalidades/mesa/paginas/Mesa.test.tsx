@@ -140,19 +140,21 @@ describe("Mesa de jogo", () => {
     expect(screen.getByRole("log")).not.toHaveTextContent(/ataca Goblin 2/);
     expect(screen.getByText("Ação")).toHaveTextContent("Ação disponível");
 
-    await waitFor(() => {
-      expect(quadro).toHaveAttribute("data-parado", "sim");
-    });
+    await waitFor(
+      () => {
+        expect(quadro).toHaveAttribute("data-parado", "sim");
+      },
+      { timeout: 3000 },
+    );
     expect(temNumero()).toBe(true);
     expect(screen.getByRole("log")).toHaveTextContent(/ataca Goblin 2 com Espada grande/);
     expect(screen.getByText("Ação")).toHaveTextContent("Ação usada");
     expect(quadro).toHaveTextContent(/contra CA 15/);
-    await waitFor(
-      () => {
-        expect(screen.queryByTestId("rolagem-do-d20")).not.toBeInTheDocument();
-      },
-      { timeout: 3000 },
-    );
+    // O resultado fica na tela até o fim do turno.
+    await new Promise((pronto) => setTimeout(pronto, 1500));
+    expect(screen.getByTestId("rolagem-do-d20")).toHaveAttribute("data-parado", "sim");
+    await usuario.click(screen.getByRole("button", { name: "Fim do turno" }));
+    expect(screen.queryByTestId("rolagem-do-d20")).not.toBeInTheDocument();
   });
 
   it("com animações reduzidas, o resultado aparece na hora mesmo com dados animados", async () => {
