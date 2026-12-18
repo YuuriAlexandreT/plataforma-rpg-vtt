@@ -63,7 +63,12 @@ export function Mesa({
     /** O d20 já sorteado; o ataque só se resolve quando o dado para. */
     natural: number;
     alvoId: string;
+    /** O resultado fica na tela até o fim do turno em que saiu. */
+    rodada: number;
+    vez: number;
   } | null>(null);
+  const rodada = useMesa((estado) => estado.rodada);
+  const vez = useMesa((estado) => estado.vez);
   const animarDados = useConfiguracoes(dadosAnimados);
   const mestre = personagem === undefined;
   /** Fichas abertas em abas no painel da direita. */
@@ -235,7 +240,8 @@ export function Mesa({
     }
     // O d20 sai já sorteado; o ataque se resolve com ele quando o dado para.
     const natural = sortearDado(20);
-    setRolagem((anterior) => ({ id: (anterior?.id ?? 0) + 1, natural, alvoId }));
+    const { rodada, vez } = useMesa.getState();
+    setRolagem((anterior) => ({ id: (anterior?.id ?? 0) + 1, natural, alvoId, rodada, vez }));
   }
 
   const tokenDoAlvo = cena?.tokens.find((token) => token.id === alvo);
@@ -331,13 +337,10 @@ export function Mesa({
               />
             )}
 
-            {rolagem !== null && (
+            {rolagem !== null && rolagem.rodada === rodada && rolagem.vez === vez && (
               <RolagemDoD20
                 key={rolagem.id}
                 aoParar={() => resolverAtaque(rolagem.alvoId, comD20(rolagem.natural))}
-                aoTerminar={() => {
-                  setRolagem(null);
-                }}
               />
             )}
           </main>
