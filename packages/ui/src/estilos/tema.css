@@ -95,6 +95,33 @@
 }
 
 /*
+ * Alto contraste, ligado pela tela de configurações (atributo no <html>).
+ * Troca só as variáveis do tema: fundos pretos, textos brancos e molduras
+ * claras. Todo texto fica com pelo menos 7:1 sobre o fundo (WCAG AAA), e as
+ * molduras com pelo menos 3:1. O teste tema.test.ts confere esses números.
+ */
+@layer base {
+  html[data-alto-contraste] {
+    --color-pedra: #000000;
+    --color-couro: #0d0d0d;
+    --color-couro-claro: #1f1f1f;
+    --color-ouro: #ffd166;
+    --color-ouro-claro: #ffe4a3;
+    --color-ouro-escuro: #e3b34c;
+    --color-pergaminho: #ffffff;
+    --color-pergaminho-suave: #ece6da;
+
+    --color-vida: #a31f1f;
+    --color-vida-clara: #ff9a94;
+    --color-vida-intensa: #8a1414;
+    --color-magia: #24499a;
+    --color-magia-clara: #b3cbff;
+    --color-cura: #1f5c2b;
+    --color-cura-clara: #9fe8ae;
+  }
+}
+
+/*
  * Preferências de acessibilidade, ligadas pela tela de configurações
  * (atributos no <html>) ou pelo sistema operacional.
  */
