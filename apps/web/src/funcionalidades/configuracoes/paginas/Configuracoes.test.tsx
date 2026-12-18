@@ -66,6 +66,25 @@ describe("Configurações", () => {
     expect(screen.getByRole("radio", { name: "Normal" })).toBeChecked();
   });
 
+  it("liga o alto contraste no documento e escolhe o modo dos dados", async () => {
+    const usuario = userEvent.setup();
+    await renderizarRota("/configuracoes");
+    const html = document.documentElement;
+    const contraste = await screen.findByRole("switch", { name: "Alto contraste" });
+    await usuario.click(contraste);
+    expect(html).toHaveAttribute("data-alto-contraste");
+
+    expect(screen.getByRole("radio", { name: "Animados" })).toBeChecked();
+    expect(screen.getByText(/Um d20 gira e para no resultado/)).toBeInTheDocument();
+    await usuario.click(screen.getByRole("radio", { name: "Rápidos" }));
+    expect(useConfiguracoes.getState().dados).toBe("rapidos");
+    expect(screen.getByText("O resultado aparece na hora, sem animação.")).toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("button", { name: "Restaurar padrões" }));
+    expect(html).not.toHaveAttribute("data-alto-contraste");
+    expect(screen.getByRole("radio", { name: "Animados" })).toBeChecked();
+  });
+
   it("guarda os volumes no navegador", async () => {
     const usuario = userEvent.setup();
     await renderizarRota("/configuracoes");

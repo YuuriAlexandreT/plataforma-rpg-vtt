@@ -23,9 +23,10 @@ function Raiz() {
   }, [titulo]);
   const tamanhoDoTexto = useConfiguracoes((estado) => estado.tamanhoDoTexto);
   const reduzirAnimacoes = useConfiguracoes((estado) => estado.reduzirAnimacoes);
+  const altoContraste = useConfiguracoes((estado) => estado.altoContraste);
   useEffect(() => {
-    aplicarNoDocumento({ tamanhoDoTexto, reduzirAnimacoes });
-  }, [tamanhoDoTexto, reduzirAnimacoes]);
+    aplicarNoDocumento({ tamanhoDoTexto, reduzirAnimacoes, altoContraste });
+  }, [tamanhoDoTexto, reduzirAnimacoes, altoContraste]);
   return <Outlet />;
 }
 

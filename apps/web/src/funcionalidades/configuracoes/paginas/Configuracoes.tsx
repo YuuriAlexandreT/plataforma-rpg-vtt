@@ -4,6 +4,7 @@ import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Fundo } from "../../nucleo/componentes/Fundo.tsx";
 import {
+  modosDosDados,
   tamanhosDoTexto,
   useConfiguracoes,
   type Configuracoes,
@@ -60,6 +61,14 @@ export function Configuracoes() {
               }}
             />
             <Interruptor
+              rotulo={t("configuracoes.interface.altoContraste")}
+              descricao={t("configuracoes.interface.altoContrasteAjuda")}
+              ligado={configuracoes.altoContraste}
+              aoMudar={(altoContraste) => {
+                alterar({ altoContraste });
+              }}
+            />
+            <Interruptor
               rotulo={t("configuracoes.interface.reduzirAnimacoes")}
               descricao={t("configuracoes.interface.reduzirAnimacoesAjuda")}
               ligado={configuracoes.reduzirAnimacoes}
@@ -68,6 +77,25 @@ export function Configuracoes() {
               }}
             />
             <p className="text-sm text-pergaminho-suave">{t("configuracoes.interface.idioma")}</p>
+          </div>
+        </Painel>
+
+        <Painel titulo={t("configuracoes.dados.titulo")}>
+          <div className="flex flex-col gap-3">
+            <GrupoDeOpcoes
+              rotulo={t("configuracoes.dados.rolagens")}
+              opcoes={modosDosDados.map((valor) => ({
+                valor,
+                rotulo: t(`configuracoes.dados.modos.${valor}`),
+              }))}
+              valor={configuracoes.dados}
+              aoMudar={(dados) => {
+                alterar({ dados });
+              }}
+            />
+            <p className="text-sm text-pergaminho-suave">
+              {t(`configuracoes.dados.ajuda.${configuracoes.dados}`)}
+            </p>
           </div>
         </Painel>
 

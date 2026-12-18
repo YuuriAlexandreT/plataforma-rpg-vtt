@@ -27,6 +27,22 @@ test("a tela de configurações passa no axe e tem captura de referência", asyn
   await expect(page).toHaveScreenshot("configuracoes.png");
 });
 
+test("o alto contraste passa no axe e tem captura de referência", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await abrirConfiguracoes(page);
+  await page.getByRole("switch", { name: "Alto contraste" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-alto-contraste", "");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+    "rgb(0, 0, 0)",
+  );
+  await semViolacoes(page);
+  await expect(page).toHaveScreenshot("configuracoes-alto-contraste.png");
+
+  await page.getByRole("link", { name: "Voltar ao salão" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Salão das campanhas");
+  await semViolacoes(page);
+});
+
 test("as setas trocam o tamanho do texto e a página cresce", async ({ page }) => {
   await abrirConfiguracoes(page);
   const tamanhoDaFonte = () =>

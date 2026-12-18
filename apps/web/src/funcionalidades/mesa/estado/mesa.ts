@@ -192,8 +192,10 @@ export interface EntradaDoRegistro {
   params: Record<string, string | number>;
 }
 
+export type MotivoSemAtaque = "semAcao" | "longe" | "caido" | "naoEInimigo";
+
 export type ResultadoDoAtaque =
-  | { ok: false; motivo: "semAcao" | "longe" | "caido" | "naoEInimigo" }
+  | { ok: false; motivo: MotivoSemAtaque }
   | { ok: true; acertou: boolean; rolagem: number; total: number; dano: number; caiu: boolean };
 
 /** O que o Desfazer do Mestre restaura. */
@@ -223,6 +225,8 @@ interface EstadoDaMesa {
   /** meuToken null abre a mesa como Mestre. */
   abrir: (cena: CenaDemo, meuToken: string | null, salasReveladas?: boolean[]) => void;
   mover: (destino: Quadrado) => boolean;
+  /** Por que o jogador não pode atacar este alvo agora, ou null se pode. */
+  motivoParaNaoAtacar: (alvoId: string) => MotivoSemAtaque | null;
   atacar: (alvoId: string, sortear?: (lados: number) => number) => ResultadoDoAtaque;
   /** Passa a vez; os outros combatentes esperam, e a vez volta para o jogador. */
   encerrarTurno: () => void;
@@ -300,18 +304,24 @@ export const useMesa = create<EstadoDaMesa>((definir, ler) => ({
     ler().anotar("movimento", { nome: meu.nome, metros: custo * METROS_POR_QUADRADO });
     return true;
   },
+  motivoParaNaoAtacar: (alvoId) => {
+    const { cena, meuToken, recursos } = ler();
+    const meu = cena?.tokens.find((token) => token.id === meuToken);
+    const alvo = cena?.tokens.find((token) => token.id === alvoId);
+    if (meu === undefined || alvo === undefined || alvo.lado === meu.lado) return "naoEInimigo";
+    if (alvo.vida <= 0) return "caido";
+    if (!recursos.acao) return "semAcao";
+    if (distancia(meu.posicao, alvo.posicao) > meu.ataque.alcance) return "longe";
+    return null;
+  },
   atacar: (alvoId, sortear = sortearDado) => {
+    const motivo = ler().motivoParaNaoAtacar(alvoId);
+    if (motivo !== null) return { ok: false, motivo };
     const { cena, meuToken, recursos, anotar } = ler();
     const meu = cena?.tokens.find((token) => token.id === meuToken);
     const alvo = cena?.tokens.find((token) => token.id === alvoId);
     if (cena === null || meu === undefined || alvo === undefined) {
       return { ok: false, motivo: "naoEInimigo" };
-    }
-    if (alvo.lado === meu.lado) return { ok: false, motivo: "naoEInimigo" };
-    if (alvo.vida <= 0) return { ok: false, motivo: "caido" };
-    if (!recursos.acao) return { ok: false, motivo: "semAcao" };
-    if (distancia(meu.posicao, alvo.posicao) > meu.ataque.alcance) {
-      return { ok: false, motivo: "longe" };
     }
     const rolagem = sortear(20);
     const total = rolagem + meu.ataque.bonus;
