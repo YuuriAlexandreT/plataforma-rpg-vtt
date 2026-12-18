@@ -11,6 +11,13 @@
     "grupo": "Grupo",
     "centralizar": "{{nome}}, centralizar no mapa",
     "errou": "Errou",
+    "rolagem": {
+      "conta": "{{natural}} + {{bonus}} = {{total}} contra CA {{ca}}",
+      "critico": "Acerto crítico",
+      "falhaCritica": "Falha crítica",
+      "acerto": "Acerta",
+      "erro": "Erra"
+    },
     "barra": "Barra de ações",
     "fimDoTurno": "Fim do turno",
     "recursos": {
