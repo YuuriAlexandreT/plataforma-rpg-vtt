@@ -85,12 +85,14 @@ describe("estatística de 100 mil rolagens", () => {
   it.each([4, 6, 8, 10, 12, 20, 100])("o d%i é uniforme", (lados) => {
     const sortear = sorteioDeAleatorio(criarGerador(20261216 + lados));
     const contagens = new Array<number>(lados).fill(0);
+    // Um expect por rolagem deixava o teste lento demais com cobertura no CI: conta e confere no fim.
+    let foraDaFaixa = 0;
     for (let i = 0; i < ROLAGENS; i++) {
       const valor = sortear(lados);
-      expect(valor).toBeGreaterThanOrEqual(1);
-      expect(valor).toBeLessThanOrEqual(lados);
-      contagens[valor - 1] = (contagens[valor - 1] ?? 0) + 1;
+      if (!Number.isInteger(valor) || valor < 1 || valor > lados) foraDaFaixa++;
+      else contagens[valor - 1] = (contagens[valor - 1] ?? 0) + 1;
     }
+    expect(foraDaFaixa).toBe(0);
     const esperadas = new Array<number>(lados).fill(ROLAGENS / lados);
     expect(quiQuadrado(contagens, esperadas)).toBeLessThan(CRITICO[lados - 1] ?? 0);
   });
