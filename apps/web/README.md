@@ -16,7 +16,7 @@ O código fica em `src/funcionalidades/<nome>`, cada uma com `paginas/`, `compon
 | `magias` | Livro de magias |
 | `mesa` | Mesa de jogo, HUD, coluna do grupo, painel lateral, fichas em abas e a faixa do Mestre |
 | `mestre` | Editor de cena, painel do Mestre e espaço do Mestre (Roteiro) |
-| `configuracoes` | Configurações |
+| `configuracoes` | Configurações: nome de exibição, tamanho do texto, alto contraste, reduzir animações, dados animados ou rápidos e volumes |
 | `plataforma` | Catálogo de componentes, créditos, página não encontrada |
 
 Uma funcionalidade usa o `nucleo` à vontade e as outras só pelo `index.ts`, e só as que `tools/fronteiras/fronteiras.json` permite. O lint recusa o resto. `src/rotas.tsx` e `src/textos.ts` só juntam as rotas e os textos de todas.
@@ -39,6 +39,8 @@ DATABASE_URL=postgresql://vtt:vtt_local@localhost:5432/vtt pnpm --filter @vtt/we
 ```
 
 No CI, o job "Fluxos de ponta a ponta com a API" roda isso na imagem do Playwright com um PostgreSQL de serviço.
+
+As preferências das Configurações ficam no navegador (`nucleo/demo/configuracoes.ts`) e valem na hora. O alto contraste liga o tema do `@vtt/ui` pelo atributo `data-alto-contraste`. Com dados animados, a mesa mostra um d20 que gira e só resolve o ataque quando ele para; com dados rápidos ou animações reduzidas (na tela ou no sistema), o resultado aparece na hora. Os volumes ficam guardados, mas o som só chega com a mesa de jogo.
 
 O que é demonstrativo: personagens, inventário, magias, mesa e as ferramentas do Mestre ainda usam só os adaptadores de `nucleo/demo` e a amostra do `@vtt/content-srd`. Com a API, as campanhas chegam sem personagens até o M6 v2.
 
